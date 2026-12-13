@@ -445,7 +445,7 @@ body.dark .a4wrap{background:#1A2B3C}
    الهوية البصرية لرصد — طابع مؤسسي رسمي (أخضر حكومي داكن + برونزي + ورق)
    زوايا حادة، جداول مسطّرة، شرائط حالة جانبية، وواجهة هاتف أصلية
    ===================================================================== */
-:root{--pr:#12443E;--pr2:#0C332E;--ac:#A8823A;--ac2:#C9A54B;--card:#fff;--paper:#F7F5F0;--rule:#E4DFD4}
+:root{--nv:#2B2620;--s1:#4A4135;--s2:#7A6E5C;--mut:#7D7568;--pr:#8C5A24;--pr2:#6F4519;--ac:#A8823A;--ac2:#C9A54B;--card:#fff;--paper:#F7F5F0;--rule:#E4DFD4}
 body{font-family:"Tajawal","IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:15.5px;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,.pnl>.ph,.dh,.kpi .v,.hero h1,.logo b,.org b{font-family:"Noto Kufi Arabic","Tajawal",Tahoma,sans-serif;letter-spacing:0}
 h1{font-weight:700;font-size:22px}
@@ -460,14 +460,14 @@ select,input,textarea,.srch,.ib,.btn,.rn,.lk{border-radius:3px}
 .srch{background:var(--paper)}
 .ib{border-radius:3px}
 /* ---- القائمة الجانبية ---- */
-aside{background:var(--pr2);color:#D8DED9;box-shadow:inset -1px 0 0 rgba(255,255,255,.04)}
-.logo{border-bottom-color:rgba(201,165,75,.35)}
-.logo small{color:#AEBAB3}
-.navh{color:#C9A54B;font-weight:700;font-size:11.5px;letter-spacing:.02em;padding-top:16px}
-.nav button{border-radius:0;color:#C9D2CC;border-inline-start:3px solid transparent;min-height:42px}
-.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
-.nav button[aria-current=true]{background:rgba(255,255,255,.09);color:#fff;font-weight:700;border-inline-start-color:var(--ac2)}
-.nav .c{background:rgba(255,255,255,.1);border-radius:2px;padding:0 6px;line-height:20px;opacity:1;font-size:11.5px}
+aside{background:#F6F1E8;color:#3B3328;box-shadow:inset 1px 0 0 #E2D9C8}
+.logo{border-bottom-color:#E2D9C8}.logo b{color:#2E261C!important}.logo svg circle{stroke:#B89A6A}.logo svg path{stroke:var(--pr)}
+.logo small{color:#7A6E5C}
+.navh{color:#9A7A45;font-weight:700;font-size:11.5px;letter-spacing:.02em;padding-top:16px}
+.nav button{border-radius:0;color:#4A4135;border-inline-start:3px solid transparent;min-height:42px}
+.nav button:hover{background:#EDE5D6;color:#2E261C}
+.nav button[aria-current=true]{background:#fff;color:var(--pr2);font-weight:700;border-inline-start-color:var(--pr);box-shadow:0 0 0 1px #E2D9C8}
+.nav .c{background:#EAE1D0;color:#5A4E3C;border-radius:2px;padding:0 6px;line-height:20px;opacity:1;font-size:11.5px}
 /* ---- الأزرار ---- */
 .btn{background:var(--pr);border-color:var(--pr);font-weight:700;letter-spacing:0;transition:background .12s}
 .btn:hover{background:var(--pr2);border-color:var(--pr2)}
@@ -475,7 +475,7 @@ aside{background:var(--pr2);color:#D8DED9;box-shadow:inset -1px 0 0 rgba(255,255
 .btn.s:hover{background:var(--paper);border-color:var(--pr)}
 .btn.dg{background:var(--bad);border-color:var(--bad)}
 .btn.lock{background:transparent;color:#9C9A90;border:1px dashed #BDB7A8}
-.lk{color:var(--pr);text-decoration-color:rgba(18,68,62,.35);text-underline-offset:3px}
+.lk{color:var(--pr2);text-decoration-color:rgba(140,90,36,.35);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 /* ---- بطاقات المؤشرات: سجل مسطّر بدل البطاقات المنفصلة ---- */
 .kpis{gap:1px;padding:1px;background:transparent;margin-bottom:16px}
@@ -498,7 +498,7 @@ button.kpi:hover{background:var(--paper)}
 .alert.wa{border-inline-start-color:var(--wa)}.alert.in{border-inline-start-color:var(--info)}
 /* ---- الجداول ---- */
 .flt{background:var(--paper)}
-th{background:#EDE9E0;color:#3B4A44;border-bottom:2px solid #CFC8BA}
+th{background:#EFE8DB;color:#4A4135;border-bottom:2px solid #CFC8BA}
 th button{font-weight:700;font-size:13px}
 td{border-bottom-color:var(--rule)}
 tbody tr:hover td{background:#FAF8F3}
@@ -509,10 +509,10 @@ tbody tr:hover td{background:#FAF8F3}
 #modal{background:rgba(16,22,19,.55)}
 .dlg{border-top:0;box-shadow:0 18px 50px rgba(10,16,13,.35)}
 #modal.side .dlg{border-inline-start:0}
-.dh{background:var(--pr);color:#fff;border-bottom:3px solid var(--ac);position:sticky;top:0;z-index:3}
-.dh h2,.dh b{color:#fff}
-.dh .btn.s{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.dh .btn.s:hover{background:rgba(255,255,255,.12)}
+.dh{background:#F6F1E8;color:#2E261C;border-bottom:3px solid var(--pr);position:sticky;top:0;z-index:3}
+.dh h2,.dh b{color:#2E261C}
+.dh .btn.s{background:#fff;color:var(--pr2);border-color:#D8CCB6}
+.dh .btn.s:hover{background:#EDE5D6}
 .sec2>h2{font-size:15px;display:flex;align-items:center;gap:8px}
 .sec2>h2::before{content:"";width:3px;height:16px;background:var(--ac)}
 /* ---- متفرقات ---- */
@@ -525,14 +525,14 @@ tbody tr:hover td{background:#FAF8F3}
 .xstep .n{border-radius:0}
 .uchip .av{border-radius:2px!important;background:var(--pr)!important;color:#fff!important}
 /* ---- الوضع الليلي ---- */
-body.dark{--pr:#2C7A6B;--pr2:#1F5A4F;--card:#191F1C;--paper:#151A17;--rule:#29312D}
-body.dark aside{background:#0A0F0D}
+body.dark{--pr:#B07A3E;--pr2:#8C5A24;--card:#191F1C;--paper:#151A17;--rule:#29312D}
+body.dark aside{background:#14120F;color:#DCD3C4}body.dark .nav button{color:#CFC5B4}body.dark .nav button:hover{background:#221E18;color:#fff}body.dark .nav button[aria-current=true]{background:#221E18;color:#fff;box-shadow:none}body.dark .logo b{color:#F1EADD!important}body.dark .nav .c{background:#2A251E;color:#DCD3C4}
 body.dark th{background:#151A17;color:#C9D2CC;border-bottom-color:#323D37}
 body.dark tbody tr:hover td{background:#1E2521}
 body.dark .kpi{background:#191F1C}
 body.dark .btn.s{color:#CFE3DC;border-color:#323D37}
-body.dark .lk{color:#8FD0BF}
-body.dark .dh{background:#12302A}
+body.dark .lk{color:#E0B27A}
+body.dark .dh{background:#1E1A15;color:#F1EADD}body.dark .dh h2,body.dark .dh b{color:#F1EADD}body.dark .dh .btn.s{background:transparent;color:#F1EADD;border-color:#4A4034}
 
 /* =====================================================================
    الهاتف — تجربة أصلية
@@ -640,7 +640,7 @@ body.dark .dh{background:#12302A}
  .bnav button[aria-current=true]{color:var(--pr);font-weight:700}
  .bnav button[aria-current=true]::before{content:"";position:absolute;top:0;inset-inline:22%;height:3px;background:var(--ac)}
  body.dark .bnav{background:#191F1C}
- body.dark .bnav button[aria-current=true]{color:#8FD0BF}
+ body.dark .bnav button[aria-current=true]{color:#E0B27A}
  #toast{left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:none}
  /* القائمة الجانبية: درج منزلق */
  body.navopen aside{display:block;position:fixed;top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:min(320px,86vw);z-index:40;animation:xin .2s ease-out;box-shadow:0 0 40px rgba(0,0,0,.35);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
@@ -662,8 +662,8 @@ body.dark .dh{background:#12302A}
 @media print{.tw td::before{display:none}}
 /* ---- شاشة الدخول بنفس الهوية ---- */
 .lgc{border-radius:4px!important}
-.lgbtn{border-radius:3px!important;background:#12443E!important;box-shadow:inset 0 -3px 0 #A8823A!important}
-.lgbtn:hover{background:#0C332E!important}
+.lgbtn{border-radius:3px!important;background:#8C5A24!important;box-shadow:inset 0 -3px 0 #6F4519!important}
+.lgbtn:hover{background:#6F4519!important}
 .fw input,.dgrid button,.lerr{border-radius:3px!important}
 .seal{border-radius:6px!important}.seal.wide{border-radius:6px!important}
 .lgf .badge,.tk-c .ph{border-radius:2px!important}
@@ -672,7 +672,7 @@ body.dark .dh{background:#12302A}
 
 .xfb{display:none}
 </style>
-<meta name="theme-color" content="#12443E">
+<meta name="theme-color" content="#F6F1E8">
 </head>
 <body>
 <div id="login" hidden></div>
