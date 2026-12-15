@@ -673,6 +673,43 @@ body.dark .dh{background:#1E1A15;color:#F1EADD}body.dark .dh h2,body.dark .dh b{
 .xfb{display:none}
 </style>
 <meta name="theme-color" content="#F6F1E8">
+<style id="p5css">
+/* ===== تبسيط الاستخدام ===== */
+#nav .navh:empty{display:none}
+#nav{padding-top:10px}
+#nav button{min-height:46px;font-size:15px}
+.xtabs{display:flex;gap:0;border-bottom:2px solid var(--bd);margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.xtabs::-webkit-scrollbar{display:none}
+.xtabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;font:inherit;font-size:14.5px;font-weight:500;color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.xtabs button:hover{color:var(--nv)}
+.xtabs button[aria-current=true]{color:var(--pr2);border-bottom-color:var(--pr);font-weight:700}
+.xtabs .c{background:var(--bad);color:#fff;font-size:11px;line-height:18px;padding:0 6px;border-radius:2px;font-weight:700}
+.xmore{margin-top:6px;font-size:13.5px;color:var(--mut)}
+.xmore summary{cursor:pointer;color:var(--pr2);font-weight:500;width:max-content;list-style:none;display:flex;align-items:center;gap:6px}
+.xmore summary::-webkit-details-marker{display:none}
+.xmore summary::before{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid currentColor;font-size:12px;line-height:1}
+.xmore[open] summary::before{content:"−"}
+.xmore>div{margin-top:8px;padding:10px 12px;background:var(--paper);border-inline-start:3px solid var(--ac);max-width:880px}
+.xmore p{margin:0 0 6px;line-height:1.8}.xmore p:last-child{margin:0}
+.xal{margin-bottom:16px}
+.xal .alert{margin:0;border-inline-start-width:3px;border-bottom:1px solid var(--rule);padding:9px 14px;font-size:14px}
+.xal .alert:last-child{border-bottom:0}
+.row.xq>.pnl{flex:1 1 100%!important;max-width:none}
+.xsec{margin:6px 0 16px;border:1px solid var(--bd);background:var(--card)}
+.xsec>summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;color:var(--pr2)}
+.xsec>summary::-webkit-details-marker{display:none}
+.xsec>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;font-size:13px}
+.xsec[open]>summary::before{content:"−"}
+.xsec[open]>summary{border-bottom:1px solid var(--bd)}
+.xsec>*:not(summary){margin:14px}
+.xqc{display:block!important}
+.xqc .g{font-size:12px;font-weight:700;color:var(--ac);padding:10px 14px 4px;border-top:1px solid var(--rule)}
+.xqc .g:first-child{border-top:0}
+.xqc button{width:100%}
+@media(max-width:760px){.xtabs{margin:0 -12px 14px;padding:0 6px;background:var(--card)}.xtabs button{padding:12px 12px;font-size:14px}.xsec>*:not(summary){margin:10px}}
+
+@media(min-width:761px){.top{flex-wrap:nowrap}.top .grow{flex:1 1 auto;min-width:0}.top .lo .ltx{display:none}.top .lo{width:42px;padding:0;justify-content:center}.top #rst{min-height:32px!important;padding:0 10px;font-size:12.5px;border-style:dashed}.uchip .ut small{display:none}}
+</style>
 </head>
 <body>
 <div id="login" hidden></div>
@@ -1150,8 +1187,8 @@ function renderChrome(){
     c.push(`<b>${T?T.pl:PL[R.t]}</b>`)}
   else if(R.v==='project'){const p=prj(R.id),e=ent(p.entityId);c.push(`<button data-act="go" data-v="ministry">الوزارات</button>`,`<button data-act="drill" data-t="entity" data-m="${e.ministryId}">${esc(min(e.ministryId).name)}</button>`,`<button data-act="drill" data-t="project" data-m="${e.ministryId}" data-e="${e.id}">${esc(e.name)}</button>`,`<b>${esc(p.name)}</b>`)}
   $('#crumbs').innerHTML=c.join('<span>/</span>');
-  const BN=[['dash','الرئيسية'],['tender','العطاءات'],['task','التكليفات'],['msgs','المراسلات']];
-  $('#bnav').innerHTML=BN.map(([k,l])=>{const c=k==='msgs'?unreadIn():k==='task'?navCount('task'):k==='tender'?(+navCount('tender')||0):k==='approval'?D.contracts.filter(x=>apInfo(x).late).length:0;return `<button data-act="go" data-v="${k}" aria-current="${k===active}">${ic(IK[k]||k)}<span>${l}</span>${c?`<span class="bdg">${num(c)}</span>`:''}</button>`}).join('')+`<button data-act="navopen">${ic('more')}<span>المزيد</span></button>`;
+  const BN=[['dash','الرئيسية'],['tender','العطاءات'],['contract','العقود'],['msgs','التواصل']];
+  $('#bnav').innerHTML=BN.map(([k,l])=>{const c=k==='msgs'?unreadIn():k==='task'?navCount('task'):k==='contract'?D.contracts.filter(x=>apInfo(x).late).length:k==='tender'?(+navCount('tender')||0):k==='approval'?D.contracts.filter(x=>apInfo(x).late).length:0;return `<button data-act="go" data-v="${k}" aria-current="${k===active}">${ic(IK[k]||k)}<span>${l}</span>${c?`<span class="bdg">${num(c)}</span>`:''}</button>`}).join('')+`<button data-act="navopen">${ic('more')}<span>المزيد</span></button>`;
   const nn=notifs().filter(x=>!seenN().includes(x.k)).length,bc=$('#bellc');bc.hidden=!nn;bc.textContent=num(nn);$('#bell').setAttribute('aria-label',`الإشعارات${nn?'، '+num(nn)+' جديدة':''}`);
 }
 
@@ -2879,6 +2916,41 @@ body.dark .dh{background:#12302A}
 @media(max-width:380px){.kpi .v{font-size:18px}.top [data-act=qc]{padding:0 9px}.tw td{grid-template-columns:minmax(80px,36%) minmax(0,1fr)}}
 @media print{.tw td::before{display:none}}
 </style>
+<style id="p5css">
+/* ===== تبسيط الاستخدام ===== */
+#nav .navh:empty{display:none}
+#nav{padding-top:10px}
+#nav button{min-height:46px;font-size:15px}
+.xtabs{display:flex;gap:0;border-bottom:2px solid var(--bd);margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.xtabs::-webkit-scrollbar{display:none}
+.xtabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;font:inherit;font-size:14.5px;font-weight:500;color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.xtabs button:hover{color:var(--nv)}
+.xtabs button[aria-current=true]{color:var(--pr2);border-bottom-color:var(--pr);font-weight:700}
+.xtabs .c{background:var(--bad);color:#fff;font-size:11px;line-height:18px;padding:0 6px;border-radius:2px;font-weight:700}
+.xmore{margin-top:6px;font-size:13.5px;color:var(--mut)}
+.xmore summary{cursor:pointer;color:var(--pr2);font-weight:500;width:max-content;list-style:none;display:flex;align-items:center;gap:6px}
+.xmore summary::-webkit-details-marker{display:none}
+.xmore summary::before{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid currentColor;font-size:12px;line-height:1}
+.xmore[open] summary::before{content:"−"}
+.xmore>div{margin-top:8px;padding:10px 12px;background:var(--paper);border-inline-start:3px solid var(--ac);max-width:880px}
+.xmore p{margin:0 0 6px;line-height:1.8}.xmore p:last-child{margin:0}
+.xal{margin-bottom:16px}
+.xal .alert{margin:0;border-inline-start-width:3px;border-bottom:1px solid var(--rule);padding:9px 14px;font-size:14px}
+.xal .alert:last-child{border-bottom:0}
+.row.xq>.pnl{flex:1 1 100%!important;max-width:none}
+.xsec{margin:6px 0 16px;border:1px solid var(--bd);background:var(--card)}
+.xsec>summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px;color:var(--pr2)}
+.xsec>summary::-webkit-details-marker{display:none}
+.xsec>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;font-size:13px}
+.xsec[open]>summary::before{content:"−"}
+.xsec[open]>summary{border-bottom:1px solid var(--bd)}
+.xsec>*:not(summary){margin:14px}
+.xqc{display:block!important}
+.xqc .g{font-size:12px;font-weight:700;color:var(--ac);padding:10px 14px 4px;border-top:1px solid var(--rule)}
+.xqc .g:first-child{border-top:0}
+.xqc button{width:100%}
+@media(max-width:760px){.xtabs{margin:0 -12px 14px;padding:0 6px;background:var(--card)}.xtabs button{padding:12px 12px;font-size:14px}.xsec>*:not(summary){margin:10px}}
+</style>
 </head><body>${html}</body></html>`);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('تعذّرت الطباعة في هذا العرض.','err')}setTimeout(()=>f.remove(),2000)},300)}
 function a4Fit(){const w=document.querySelector('#modal .a4wrap');if(!w)return;const k=Math.min(1,(w.clientWidth-34)/794);w.querySelectorAll('.a4').forEach(p=>p.style.zoom=k)}
@@ -3197,6 +3269,60 @@ document.addEventListener('click',ev=>{
   const s=ev.target.closest('.hd .sub');if(s&&matchMedia('(max-width:760px)').matches)s.classList.toggle('open');
   if(document.body.classList.contains('navopen')&&!ev.target.closest('aside')&&!ev.target.closest('[data-act=navopen]'))document.body.classList.remove('navopen')});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.body.classList.remove('navopen')});
+
+/* =====================================================================
+   تبسيط الاستخدام: 7 أقسام رئيسية بدل 25، وتبويبات داخل كل قسم،
+   رؤوس صفحات موحّدة، لوحة متابعة مركّزة، وقائمة إنشاء مصنّفة.
+   كل الصفحات والميزات باقية؛ تغيّر الطريق إليها فقط.
+   ===================================================================== */
+const $$=q=>[...document.querySelectorAll(q)];
+const HUBS=[
+ ['dash','الرئيسية','dash',[['dash','لوحة المتابعة']]],
+ ['tender','العطاءات','tender',[['tender','العطاءات والإحالة']]],
+ ['hc','العقود والدفعات','contract',[['contract','العقود'],['approval','اعتماد العقود'],['payment','الدفعات'],['co','أوامر التعديل'],['violation','المخالفات']]],
+ ['hm','الجهات والمشاريع','project',[['project','المشاريع'],['entity','الجهات التابعة'],['ministry','الوزارات']]],
+ ['ht','التواصل والتكليفات','msgs',[['msgs','المراسلات'],['task','التكليفات'],['ann','الإعلانات'],['report','البلاغات']]],
+ ['hs','شؤون الموظفين','daily',[['daily','الأعمال اليومية'],['leave','الإجازات والغياب'],['eval','تقييم الأداء'],['warn','الإنذارات'],['holiday','العطل'],['seen','آخر ظهور']]],
+ ['hr','التقارير والإدارة','annual',[['annual','الملخص السنوي'],['log','سجل الإجراءات'],['perms','صلاحيات المتابعة'],['users','المستخدمون']]],
+ ['guide','الدليل','guide',[['guide','دليل المنظومة']]]];
+/* العدّاد في القائمة لما يحتاج إجراءً فقط، لا لعدد السجلات */
+const XACT=new Set(['approval','tender','msgs','ann','task','report','daily','leave','eval','warn','holiday']);
+const xKids=u=>HUBS.map(([id,l,ic0,K])=>[id,l,ic0,K.filter(([k])=>(k!=='users'||can.users(u))&&(k!=='seen'||can.seen(u))&&!(k==='annual'&&u.role==='staff'))]).filter(h=>h[3].length);
+const xHubOf=k=>HUBS.find(h=>h[3].some(([x])=>x===k));
+const xActive=()=>R.v==='list'?R.t:R.v==='project'?'project':R.v;
+let XHUB=false;
+{const _nc=navCount;navCount=function(k){if(!XHUB)return _nc(k);const h=HUBS.find(x=>x[0]===k);if(!h)return _nc(k);
+  const n=h[3].filter(([c])=>XACT.has(c)).reduce((s,[c])=>s+(+_nc(c)||0),0);return n||''}}
+IK.hc='contract';IK.hm='project';IK.ht='msgs';IK.hs='daily';IK.hr='annual';
+NAV.length=0;NAV.push(['',HUBS.map(([id,l])=>[id,l])]);
+{const _rc=renderChrome;renderChrome=function(){const u=cur(),keep=NAV[0][1];NAV[0][1]=xKids(u).map(([id,l])=>[id,l]);XHUB=true;try{_rc()}finally{XHUB=false;NAV[0][1]=keep}
+  const hb=xHubOf(xActive());$$('#nav [data-v]').forEach(b=>{const h=HUBS.find(x=>x[0]===b.dataset.v);if(h){b.dataset.v=xKids(u).find(x=>x[0]===h[0])[3][0][0];b.dataset.hub=h[0]}b.setAttribute('aria-current',!!hb&&b.dataset.hub===hb[0])});
+  $$('#bnav [data-v]').forEach(b=>{const h=xHubOf(b.dataset.v);b.setAttribute('aria-current',!!h&&!!hb&&h[0]===hb[0])})}}
+/* شريط التبويبات داخل القسم */
+function xTabs(){const u=cur(),k=xActive(),h=xKids(u).find(x=>x[3].some(([c])=>c===k));if(!h||h[3].length<2)return '';
+  return `<nav class="xtabs" aria-label="${esc(h[1])}">${h[3].map(([c,l])=>{const n=XACT.has(c)?navCount(c):'';return `<button data-act="go" data-v="${c}" aria-current="${c===k}">${esc(l)}${n?`<span class="c">${num(+n||0)}</span>`:''}</button>`}).join('')}</nav>`}
+/* رأس صفحة موحّد: سطر وصف واحد، والشرح التفصيلي عند الطلب */
+function xHead(){const hd=$('main .hd');if(!hd||hd.dataset.x)return;hd.dataset.x=1;
+  const sub=hd.querySelector('.sub');const extra=[...hd.querySelectorAll(':scope .ctx,:scope>div>.ctx')].filter(x=>x!==sub&&!x.closest('.tr')&&x.textContent.trim().length>30);
+  if(!sub&&!extra.length)return;
+  const txt=sub?sub.textContent.trim():'';const m=txt.match(/^(.{20,140}?[.؛:])\s+(.+)$/s);
+  if(sub&&(m||extra.length)){const first=m?m[1]:txt,rest=m?m[2]:'';sub.textContent=first;
+    const d=document.createElement('details');d.className='xmore';d.innerHTML=`<summary>كيف تعمل هذه الصفحة؟</summary><div>${rest?`<p>${esc(rest)}</p>`:''}${extra.map(x=>`<p>${esc(x.textContent.trim())}</p>`).join('')}</div>`;
+    extra.forEach(x=>x.remove());sub.after(d)}}
+/* لوحة المتابعة: ما يحتاج إجرائي أولاً، والتنبيهات في قائمة واحدة، والتفاصيل قابلة للطي */
+let XDOPEN=false;
+function xDash(){const m=$('main');if(R.v!=='dash'||!m||m.querySelector(':scope>.xal,:scope>.xsec'))return;
+  const al=[...m.children].filter(x=>x.classList.contains('alert'));
+  if(al.length>1){const box=document.createElement('section');box.className='pnl xal';box.innerHTML=`<div class="ph"><span>تنبيهات اليوم</span><span class="ctx" style="margin:0">${num(al.length)}</span></div>`;al[0].before(box);al.forEach(a=>box.appendChild(a))}
+  const row=m.querySelector(':scope>.row');if(row){const sides=[...row.children].slice(1);row.classList.add('xq');const k=m.querySelector(':scope>.kpis');
+    const rest=[...m.children].filter(x=>x!==row&&!x.classList.contains('hero')&&!x.classList.contains('xal')&&x!==k&&(k?k.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING:true));
+    const d=document.createElement('details');d.className='xsec';d.open=XDOPEN;d.innerHTML='<summary>المؤشرات التفصيلية والرسوم البيانية</summary>';
+    d.addEventListener('toggle',()=>XDOPEN=d.open);(k||row).after(d);sides.forEach(x=>d.appendChild(x));rest.forEach(x=>d.appendChild(x))}}
+{const _r=render;render=function(){_r();try{const m=$('main');if(m&&!m.querySelector(':scope>.xtabs')){const t=xTabs();if(t)m.insertAdjacentHTML('afterbegin',t)}xHead();xDash();xCards();xFlt()}catch(e){console.error(e)}}}
+/* قائمة «إنشاء» مصنّفة */
+{const _qp=qcPanel;qcPanel=function(){const h=_qp(),d=document.createElement('div');d.innerHTML=h;const B=[...d.querySelectorAll('.qc>button')];
+  const G=[['الملفات التعاقدية',b=>['tdnew','add'].includes(b.dataset.act)],['التواصل والتكليفات',b=>['compose','annnew','tasknew','rpnew'].includes(b.dataset.act)],['شؤون الموظفين',()=>true]];const used=new Set();
+  return `<div class="ph">إنشاء جديد</div><div class="qc xqc">${G.map(([g,f])=>{const L=B.filter(b=>!used.has(b)&&f(b));L.forEach(b=>used.add(b));return L.length?`<div class="g">${g}</div>${L.map(b=>b.outerHTML).join('')}`:''}).join('')}</div>`}}
 
 applyUI();render();
 }
