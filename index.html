@@ -852,7 +852,7 @@ const ini=n=>String(n||'').replace(/^(أ|م|د)\.\s*/,'').split(/\s+/).slice(0,2
 /* ===== القوائم والحالات ===== */
 const PST=['قيد الطرح','قيد التنفيذ','متعثر','قيد الاستلام','مكتمل'],CST=['قيد الفحص','سارٍ','موقوف','منتهٍ','مرفوض'],PAYST=['قيد التدقيق','معتمدة','مصروفة','مرفوضة'],COST=['مقترح','قيد الفحص','معتمد','مرفوض'],VST=['مفتوحة','قيد المعالجة','مغلقة'],RST=['بانتظار المراجعة','تمت المراجعة','لا يتطلب'];
 const VK=['تأخر عن الجدول الزمني','عدم مطابقة المواصفات','اشتراطات السلامة','مستندات ناقصة','تجاوز بالتعاقد من الباطن','مخالفة مالية'],SEV=['بسيطة','متوسطة','جسيمة'];
-const APST=['بانتظار المستندات','ضمن المهلة','تنبيه مبكر','متأخر','معتمد','مرفوض'],TST=['جديد','قيد التنفيذ','متأخر','منجز','ملغى'],PRI=['عادي','مهم','عاجل'];
+const APST=['بانتظار المستندات','بانتظار القرار','معتمد','مرفوض'],TST=['جديد','قيد التنفيذ','متأخر','منجز','ملغى'],PRI=['عادي','مهم','عاجل'];
 const STL={project:PST,contract:CST,payment:PAYST,co:COST,violation:VST,log:RST,approval:APST,task:TST,users:['نشط','موقوف']};
 const STF={log:l=>rst(l),approval:c=>apInfo(c).k,task:k=>tSt(k)};
 const TL={user:'إدارة المستخدمين',auth:'الدخول والخروج',rename:'تعديل اسم كيان',assign:'صلاحيات المتابعة',deny:'إجراء خارج الصلاحية',approval:'دورة اعتماد العقد',ann:'إعلان داخلي',task:'تكليف'};
@@ -863,7 +863,7 @@ const TYPES={
  ministry:{l:'وزارة',pl:'الوزارات',col:'ministries',d:0,f:[['name','اسم الوزارة','text',1],['code','الرمز المختصر','text']]},
  entity:{l:'جهة تابعة',pl:'الجهات التابعة',col:'entities',d:1,f:[['name','اسم الجهة','text',1],['kind','نوع الجهة','sel',1,['هيئة','مؤسسة','صندوق','إدارة','مركز']]]},
  project:{l:'مشروع',pl:'المشاريع',col:'projects',d:2,f:[['name','اسم المشروع','text',1],['location','الموقع','text'],['budget','الميزانية المعتمدة (دينار)','num',1],['progress','نسبة الإنجاز %','num'],['start','تاريخ البدء','date',1],['end','تاريخ الانتهاء المخطط','date',1],['status','الحالة','sel',1,PST]]},
- contract:{l:'عقد',pl:'العقود',col:'contracts',d:3,f:[['no','رقم العقد','text',1],['title','موضوع العقد','text',1],['contractor','المقاول / المورد','text',1],['value','قيمة العقد (دينار)','num',1],['start','تاريخ البدء','date',1],['end','تاريخ الانتهاء','date',1],['recv','تاريخ الاستلام الفعلي للعقد','date'],['docs','مستندات العقد — تبدأ مهلة الاعتماد (30 يوماً) من تاريخ الاستلام عند إرفاقها','file']]},
+ contract:{l:'عقد',pl:'العقود',col:'contracts',d:3,f:[['no','رقم العقد','text',1],['title','موضوع العقد','text',1],['contractor','المقاول / المورد','text',1],['value','قيمة العقد (دينار)','num',1],['start','تاريخ البدء','date',1],['end','تاريخ الانتهاء','date',1],['recv','تاريخ الاستلام الفعلي للعقد','date'],['docs','مستندات العقد','file']]},
  payment:{l:'دفعة',pl:'الدفعات',col:'payments',d:4,f:[['no','رقم المستخلص','text',1],['title','بيان الدفعة','text',1],['amount','المبلغ (دينار)','num',1],['date','تاريخ التقديم','date',1],['progress','نسبة الإنجاز المصاحبة %','num'],['status','الحالة','sel',1,PAYST]]},
  co:{l:'أمر تعديل',pl:'أوامر التعديل',col:'cos',d:4,f:[['no','رقم الأمر','text',1],['title','عنوان أمر التعديل','text',1],['value','الأثر المالي بالدينار (سالب للتخفيض)','sgn',1],['days','التمديد الزمني (يوم)','num'],['status','الحالة','sel',1,COST],['reason','المبرر','area',1]]},
  violation:{l:'مخالفة',pl:'المخالفات',col:'violations',d:4,f:[['title','عنوان المخالفة','text',1],['kind','نوع المخالفة','sel',1,VK],['severity','الجسامة','sel',1,SEV],['date','تاريخ الرصد','date',1],['status','الحالة','sel',1,VST],['desc','وصف المخالفة','area',1]]}};
@@ -970,23 +970,23 @@ function SEED(){
  o.log.push(
   {id:'l9',t:agoT(4,10),uid:'u3',act:'تكليف',type:'task',label:'مذكرة بأسباب تأخر اعتماد عقد الترميم ← م. فيصل هدية',projectId:'p7',dept:'d1'},
   {id:'l11',t:agoT(2,12),uid:'u4',act:'أرشفة',type:'violation',op:'arc',ref:'violation:v4',label:'غياب لوحات السلامة — الموقع (ب) — المرجع: v4',reason:'مخالفة مغلقة منذ يونيو ومعالجتها موثقة؛ تُرحَّل إلى الأرشيف.',projectId:'p3',dept:'d2'},
-  {id:'l10',t:agoT(3,13),uid:'u3',act:'رفض عقد',type:'approval',label:'ع-2026/101 — بعد 32 يوماً من الاستلام (متأخر يومان)',projectId:'p4'});
+  {id:'l10',t:agoT(3,13),uid:'u3',act:'رفض عقد',type:'approval',label:'ع-2026/101 — بعد 32 يوماً من الاستلام',projectId:'p4'});
  o.msgs=[
-  {id:'g1',from:'u1',to:['u3','u4','u5','u2'],subj:'متابعة العقود المتجاوزة لمهلة الاعتماد',body:'الزملاء الكرام،\nيُرجى حصر العقود التي تجاوزت مهلة الـ 30 يوماً دون قرار، ورفع مذكرة بأسباب التأخير والإجراء المقترح لكل عقد خلال يومي عمل.\n\nمع التقدير،\nالمدير العام',t:agoT(2,9),read:{u3:1,u2:1},flag:{u3:'للمتابعة'},arch:{}},
-  {id:'g2',from:'u3',to:['u1'],subj:'رد: متابعة العقود المتجاوزة لمهلة الاعتماد',body:'سعادة المدير العام،\nتم حصر عقد واحد متجاوز للمهلة (ع-2026/090 — أعمال الترميم والتأهيل) بسبب انتظار خطاب الضمان النهائي، وكُلّف عضو المتابعة بإعداد مذكرة تفصيلية.',th:'g1',t:agoT(1,11),read:{},flag:{},arch:{}},
+  {id:'g1',from:'u1',to:['u3','u4','u5','u2'],subj:'متابعة العقود المعلّقة دون قرار',body:'الزملاء الكرام،\nيُرجى حصر العقود المستلمة التي لم يصدر فيها قرار بعد، ورفع مذكرة بأسباب التأخير والإجراء المقترح لكل عقد خلال يومي عمل.\n\nمع التقدير،\nالمدير العام',t:agoT(2,9),read:{u3:1,u2:1},flag:{u3:'للمتابعة'},arch:{}},
+  {id:'g2',from:'u3',to:['u1'],subj:'رد: متابعة العقود المعلّقة دون قرار',body:'سعادة المدير العام،\nتم حصر عقد واحد معلّق (ع-2026/090 — أعمال الترميم والتأهيل) بسبب انتظار خطاب الضمان النهائي، وكُلّف عضو المتابعة بإعداد مذكرة تفصيلية.',th:'g1',t:agoT(1,11),read:{},flag:{},arch:{}},
   {id:'g3',from:'u4',to:['u8','u9'],subj:'الزيارات الميدانية لمشاريع المدارس',body:'يرجى تنسيق الزيارة الميدانية لمواقع مشروع إنشاء 12 مدرسة نموذجية هذا الأسبوع، مع توثيق مصور لنسب الإنجاز في كل موقع.',t:agoT(3,14),read:{u8:1},flag:{},arch:{}},
   {id:'g4',from:'u9',to:['u4'],subj:'ملاحظات أولية — مدارس المحافظات الجنوبية',body:'تمت زيارة 5 مواقع من أصل 12. لوحظ توقف العمل في موقعين بسبب نقص العمالة، وسيُرفع التقرير المصور كاملاً بعد استكمال الزيارات.',t:agoT(1,15),read:{},flag:{},arch:{}},
   {id:'g5',from:'u2',to:['u1','u3','u4','u5'],subj:'جدول اجتماع المتابعة الأسبوعي',body:'يُعقد اجتماع المتابعة الأسبوعي يوم الأحد الساعة 10:00 صباحاً في قاعة الاجتماعات الرئيسية.\nجدول الأعمال: العقود المتأخرة، الدفعات قيد التدقيق، المخالفات الجسيمة.',t:agoT(4,8),read:{u1:1,u3:1,u4:1,u5:1},flag:{},arch:{u1:1}},
   {id:'g6',from:'u5',to:['u10','u11'],subj:'المستخلصات قيد التدقيق',body:'يرجى الانتهاء من تدقيق المستخلصات المعلقة على مشاريع وزارة الأشغال ورفع النتائج قبل نهاية الأسبوع.',t:agoT(1,9),read:{},flag:{},arch:{}},
   {id:'g7',from:'u6',to:['u3'],subj:'استفسار عن مستندات عقد الأجهزة الطبية',body:'أرجو الإفادة عن إمكانية قبول شهادات المنشأ المصدقة إلكترونياً ضمن مستندات العقد ع-2025/089.',t:agoT(1,10),read:{u3:1},flag:{u3:'تمت المتابعة'},arch:{}}];
  o.ann=[
-  {id:'n1',by:'u1',aud:'all',prio:'مهم',pin:1,title:'تفعيل مؤشر مهلة اعتماد العقود (30 يوماً)',body:'اعتباراً من تاريخه، تُحتسب مهلة اعتماد العقد من تاريخ استلامه فعلياً وإرفاق مستنداته. يظهر تنبيه مبكر قبل انتهاء المهلة بسبعة أيام، ويُفعَّل عداد التأخير اليومي بعد تجاوزها حتى صدور قرار الموافقة أو الرفض.',t:agoT(5,9),read:{u2:1,u3:1,u4:1,u5:1}},
+  {id:'n1',by:'u1',aud:'all',prio:'مهم',pin:1,title:'المهلة القانونية للعطاءات (30 يوماً)',body:'اعتباراً من تاريخه، تُحتسب المهلة القانونية للعطاء من التاريخ المدوّن على كتاب العطاء الوارد من الجهة، ويُوقفها التهميش والإحالة من المدير العام. يظهر تنبيه من اليوم 25. لا تخضع العقود لمهلة.',t:agoT(5,9),read:{u2:1,u3:1,u4:1,u5:1}},
   {id:'n2',by:'u2',aud:'all',prio:'عادي',pin:0,title:'موعد اجتماع المتابعة الأسبوعي',body:'يُعقد اجتماع المتابعة الأسبوعي يوم الأحد الساعة 10:00 صباحاً في قاعة الاجتماعات الرئيسية.',t:agoT(3,8),read:{u1:1,u3:1}},
   {id:'n3',by:'u4',aud:'d2',prio:'عاجل',pin:0,title:'زيارات ميدانية مجدولة لمشاريع التعليم',body:'على منسوبي إدارة متابعة المشروعات الالتزام بجدول الزيارات الميدانية لمشاريع وزارة التربية والتعليم خلال الأسبوعين القادمين.',t:agoT(1,12),read:{}},
   {id:'n4',by:'u5',aud:'d3',prio:'عادي',pin:0,title:'آلية تدقيق المستخلصات المحدّثة',body:'تُرفق مع كل مستخلص شهادة إنجاز موقّعة من الاستشاري ومحضر استلام الأعمال، ولا يُقبل المستخلص دونهما.',t:agoT(6,10),read:{u10:1}}];
  o.tasks=[
-  {id:'k1',by:'u3',dept:'d1',to:['u6'],title:'فحص مستندات عقد توريد الأجهزة الطبية',desc:'مراجعة مستندات العقد ع-2025/089 ومطابقتها مع كراسة الشروط، ورفع التوصية قبل انتهاء مهلة الاعتماد.',link:{t:'contract',id:'c7'},due:ago(-3),prio:'عاجل',status:'قيد التنفيذ',t:agoT(6,9),upd:[{uid:'u6',t:agoT(2,13),st:'قيد التنفيذ',text:'تمت مراجعة جدول الكميات، وبانتظار شهادات المنشأ من المورد.'}]},
-  {id:'k2',by:'u3',dept:'d1',to:['u7'],title:'مذكرة بأسباب تأخر اعتماد عقد الترميم',desc:'إعداد مذكرة تفصيلية بأسباب تجاوز العقد ع-2026/090 مهلة الاعتماد، والإجراء المقترح.',link:{t:'contract',id:'c11'},due:ago(2),prio:'مهم',status:'جديد',t:agoT(4,10),upd:[]},
+  {id:'k1',by:'u3',dept:'d1',to:['u6'],title:'فحص مستندات عقد توريد الأجهزة الطبية',desc:'مراجعة مستندات العقد ع-2025/089 ومطابقتها مع كراسة الشروط، ورفع التوصية قبل اتخاذ القرار.',link:{t:'contract',id:'c7'},due:ago(-3),prio:'عاجل',status:'قيد التنفيذ',t:agoT(6,9),upd:[{uid:'u6',t:agoT(2,13),st:'قيد التنفيذ',text:'تمت مراجعة جدول الكميات، وبانتظار شهادات المنشأ من المورد.'}]},
+  {id:'k2',by:'u3',dept:'d1',to:['u7'],title:'مذكرة بأسباب تأخر اعتماد عقد الترميم',desc:'إعداد مذكرة تفصيلية بأسباب تأخر القرار في العقد ع-2026/090، والإجراء المقترح.',link:{t:'contract',id:'c11'},due:ago(2),prio:'مهم',status:'جديد',t:agoT(4,10),upd:[]},
   {id:'k3',by:'u4',dept:'d2',to:['u8','u9'],title:'زيارة ميدانية وتقرير مصور لمواقع المدارس',desc:'زيارة المواقع الاثني عشر وتوثيق نسب الإنجاز الفعلية بالصور ومقارنتها بالجدول الزمني المعتمد.',link:{t:'project',id:'p6'},due:ago(-7),prio:'مهم',status:'قيد التنفيذ',t:agoT(3,14),upd:[{uid:'u9',t:agoT(1,15),st:'قيد التنفيذ',text:'تمت زيارة 5 مواقع من أصل 12.'}]},
   {id:'k4',by:'u4',dept:'d2',to:['u8'],title:'تحديث نسب الإنجاز لمشاريع هيئة الطرق والجسور',desc:'تحديث نسب الإنجاز الشهرية لمشاريع الهيئة وفق تقارير الاستشاري.',link:{t:'entity',id:'e1'},due:ago(5),prio:'عادي',status:'منجز',t:agoT(12,9),upd:[{uid:'u8',t:agoT(6,11),st:'منجز',text:'تم التحديث ومطابقة النسب مع تقارير الاستشاري.'}]},
   {id:'k5',by:'u5',dept:'d3',to:['u10','u11'],title:'المشاركة في ورشة عمل خارجية حول تدقيق المستخلصات',desc:'حضور الورشة وإعداد ملخص بأبرز التوصيات القابلة للتطبيق في الإدارة.',link:{t:'other',other:'ورشة عمل خارجية — تطوير آليات التدقيق المالي'},due:ago(-10),prio:'عادي',status:'جديد',t:agoT(1,10),upd:[]}];
@@ -1188,7 +1188,7 @@ function renderChrome(){
   else if(R.v==='project'){const p=prj(R.id),e=ent(p.entityId);c.push(`<button data-act="go" data-v="ministry">الوزارات</button>`,`<button data-act="drill" data-t="entity" data-m="${e.ministryId}">${esc(min(e.ministryId).name)}</button>`,`<button data-act="drill" data-t="project" data-m="${e.ministryId}" data-e="${e.id}">${esc(e.name)}</button>`,`<b>${esc(p.name)}</b>`)}
   $('#crumbs').innerHTML=c.join('<span>/</span>');
   const BN=[['dash','الرئيسية'],['tender','العطاءات'],['contract','العقود'],['msgs','التواصل']];
-  $('#bnav').innerHTML=BN.map(([k,l])=>{const c=k==='msgs'?unreadIn():k==='task'?navCount('task'):k==='contract'?D.contracts.filter(x=>apInfo(x).late).length:k==='tender'?(+navCount('tender')||0):k==='approval'?D.contracts.filter(x=>apInfo(x).late).length:0;return `<button data-act="go" data-v="${k}" aria-current="${k===active}">${ic(IK[k]||k)}<span>${l}</span>${c?`<span class="bdg">${num(c)}</span>`:''}</button>`}).join('')+`<button data-act="navopen">${ic('more')}<span>المزيد</span></button>`;
+  $('#bnav').innerHTML=BN.map(([k,l])=>{const c=k==='msgs'?unreadIn():k==='task'?navCount('task'):k==='contract'?(+navCount('approval')||0):k==='tender'?(+navCount('tender')||0):k==='approval'?D.contracts.filter(x=>apInfo(x).late).length:0;return `<button data-act="go" data-v="${k}" aria-current="${k===active}">${ic(IK[k]||k)}<span>${l}</span>${c?`<span class="bdg">${num(c)}</span>`:''}</button>`}).join('')+`<button data-act="navopen">${ic('more')}<span>المزيد</span></button>`;
   const nn=notifs().filter(x=>!seenN().includes(x.k)).length,bc=$('#bellc');bc.hidden=!nn;bc.textContent=num(nn);$('#bell').setAttribute('aria-label',`الإشعارات${nn?'، '+num(nn)+' جديدة':''}`);
 }
 
@@ -1198,7 +1198,7 @@ const ACA_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARUAAACYCAYAAADKt3
 let LMSG='',LGBUSY=false,LGT=[],LGI=0;
 const lgStop=()=>{LGT.forEach(clearInterval);LGT=[]};
 const RCLR={gm:'#D49B1A',sec:'#3A6B1F',mgr:'#245E73',tech:'#56706A',mon:'#8B1E24'};
-const LGCARDS=[['approval','المرحلة الثانية','دورة اعتماد العقود','مهلة ثلاثين يوماً من استلام المستندات، مع تنبيه مبكر قبل نهايتها وتصعيد عند التأخر.'],
+const LGCARDS=[['tender','المرحلة الثالثة','المهلة القانونية للعطاء','ثلاثون يوماً من تاريخ كتاب العطاء، بتنبيه من اليوم 25، ويُوقفها التهميش والإحالة من المدير العام.'],
  ['project','المرحلة الأولى','التسلسل الرقابي الموحّد','الوزارة ← الجهة التابعة ← المشروع ← العقود والدفعات وأوامر التعديل والمخالفات.'],
  ['log','المرحلة الأولى','سجل متابعة موثّق','كل إجراء مقيّد باسم منفّذه ودوره وتاريخه، ويخضع لمراجعة الأمانة الإدارية.'],
  ['shield','المرحلة الأولى','صلاحيات ونطاقات محددة','يطّلع كل مستخدم على نطاق متابعته فقط وفق دوره والإدارة التي يعمل بها.'],
@@ -1373,7 +1373,7 @@ function dash(){
   <div class="row"><section class="pnl w3"><div class="ph"><span>ما يحتاج إجرائي</span><span class="ctx" style="margin:0">${num(Q.length)} بنداً مرتّباً حسب الأولوية</span></div>
    ${Q.slice(0,7).map(x=>`<div class="aq"><div class="nm t-${x.tone}"><b>${esc(x.n)}</b><span>${esc(x.un)}</span></div><div class="tx"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></div><button class="btn${x.pri?'':' s'} sm" ${nAt(x.at)}>${esc(x.a)}</button></div>`).join('')||`<div class="empty">${ic('task','width:28px;height:28px;display:block;margin:0 auto 6px')}لا توجد إجراءات معلّقة تخصّك الآن.</div>`}
    ${Q.length>7?`<div class="ctx" style="padding:10px 18px;margin:0">و${num(Q.length-7)} بنود أخرى أقل أولوية.</div>`:''}</section>
-   <section class="pnl w2"><div class="ph"><span>مهلة اعتماد العقود</span><button class="btn s sm" data-act="go" data-v="approval">الكل</button></div><div class="pb">${apTimeline(D.contracts)}</div></section></div>
+</div>
   <div class="kpis">
    ${K('ministry','','الوزارات والجهات المشمولة',`${num(D.ministries.length)} <small>وزارات</small>`,`${num(D.entities.length)} جهة تابعة`)}
    ${K('project','','المشاريع وقيمتها التعاقدية',`${num(D.projects.length)} <small>مشروع</small>`,`القيمة التعاقدية ${mny(sum(cs,c=>c.value))} · الميزانيات ${mny(sum(D.projects,p=>p.budget))}`)}
@@ -1445,25 +1445,21 @@ function apInfo(c){const a=c.ap||{};
   if(a.st==='approved')return{k:'معتمد',tone:'ok',txt:'معتمد',closed:1};
   if(a.st==='rejected')return{k:'مرفوض',tone:'bad',txt:'مرفوض',closed:1};
   if(!a.recv||!(a.docs||[]).length)return{k:'بانتظار المستندات',tone:'n',txt:'بانتظار الاستلام والمستندات'};
-  const el=days(a.recv,today()),rem=AP_LIMIT-el,due=addD(a.recv,AP_LIMIT);
-  if(rem<0)return{k:'متأخر',tone:'bad',txt:`⏱ متأخر ${dayW(-rem)}`,late:-rem,el,due};
-  if(rem<=AP_WARN)return{k:'تنبيه مبكر',tone:'wa',txt:rem?`متبقٍ ${dayW(rem)}`:'تنتهي المهلة اليوم',rem,el,due};
-  return{k:'ضمن المهلة',tone:'info',txt:`متبقٍ ${dayW(rem)}`,rem,el,due};
+  /* لا مهلة للعقد — المهلة القانونية للعطاء وحده */
+  return{k:'بانتظار القرار',tone:'info',txt:'بانتظار قرار إدارة فحص العقود',el:days(a.recv,today())};
 }
-const apBadge=c=>{const i=apInfo(c);return `<span class="b b-${i.tone}">${esc(i.txt)}</span>`+(i.el!==undefined?`<div class="bar" title="المنقضي ${i.el} من ${AP_LIMIT} يوماً"><i class="${i.tone}" style="width:${Math.min(100,Math.max(0,i.el)/AP_LIMIT*100)}%"></i></div>`:'')};
-const apUrg=c=>{const i=apInfo(c);return i.late?1000+i.late:i.k==='تنبيه مبكر'?500-i.rem:i.k==='ضمن المهلة'?100-i.rem:i.k==='بانتظار المستندات'?50:0};
+const apBadge=c=>{const i=apInfo(c);return `<span class="b b-${i.tone}">${esc(i.txt)}</span>`+(i.due!==undefined?`<div class="bar" title="المنقضي ${i.el} من ${AP_LIMIT} يوماً"><i class="${i.tone}" style="width:${Math.min(100,Math.max(0,i.el)/AP_LIMIT*100)}%"></i></div>`:'')};
+const apUrg=c=>{const i=apInfo(c);return i.k==='بانتظار القرار'?100+(i.el||0):i.k==='بانتظار المستندات'?50:0};
 COLS.approval=[{h:'رقم العقد',v:r=>lk('contract',`data-id="${r.id}"`,r.no),s:r=>r.no,n:1},fd('موضوع العقد','title'),prCol,
   {h:'تاريخ الاستلام',v:r=>esc(r.ap?.recv||'—'),s:r=>r.ap?.recv||'',n:1},
   {h:'المستندات',v:r=>num((r.ap?.docs||[]).length),s:r=>(r.ap?.docs||[]).length,n:1},
-  {h:'نهاية المهلة',v:r=>esc(apInfo(r).due||'—'),s:r=>apInfo(r).due||'',n:1},
-  {h:'المؤشر',v:r=>apBadge(r),s:r=>apUrg(r)},
+  {h:'الحالة',v:r=>apBadge(r),s:r=>apUrg(r)},
   {h:'القرار',v:r=>{const a=r.ap||{};if(a.st==='approved'||a.st==='rejected')return `${bd(a.st==='approved'?'معتمد':'مرفوض')}<div class="ctx">${esc(U(a.by).name)} · ${ts(a.at)}</div>`;return `<button class="btn sm${can.approve(cur())?'':' s'}" data-act="contract" data-id="${r.id}">${apInfo(r).el===undefined?'المستندات':can.approve(cur())?'اتخاذ القرار':'عرض'}</button>`},s:r=>r.ap?.at||0}];
 function approvalView(){
   const I=D.contracts.map(apInfo),n=k=>I.filter(i=>i.k===k).length;
-  return head('اعتماد العقود — مهلة الـ 30 يوماً',`تبدأ المهلة النظامية من تاريخ استلام العقد فعلياً وإرفاق مستنداته. يظهر تنبيه مبكر قبل انتهائها بـ ${dayW(AP_WARN)}، ثم عداد تأخير يومي يُغلق تلقائياً بقرار الموافقة أو الرفض.`)+
-  (n('متأخر')?`<div class="alert"><b>⏱ ${num(n('متأخر'))} عقد تجاوز مهلة الاعتماد دون قرار.</b><span>القرار من صلاحية المدير العام ومدير إدارة فحص العقود.</span></div>`:'')+
-  `<div class="kpis">${[['بانتظار المستندات',''],['ضمن المهلة',''],['تنبيه مبكر','wa'],['متأخر','bad'],['معتمد','ok'],['مرفوض','bad']].map(([l,c])=>`<button class="card kpi ${c}" data-act="apf" data-s="${l}"><span class="l">${l}</span><span class="v">${num(n(l))}</span></button>`).join('')}</div>`+
-  `<section class="pnl" style="margin-bottom:14px"><div class="ph"><span>الخط الزمني للمهلة</span><span class="ctx" style="margin:0">الخط العمودي = اليوم الثلاثون</span></div><div class="pb">${apTimeline(D.contracts)}</div></section>`+table('approval',D.contracts,{sort:{h:'المؤشر',dir:-1}});
+  return head('اعتماد العقود',`يُستلم العقد وتُرفق مستنداته، ثم يصدر قرار الموافقة أو الرفض من المدير العام أو مدير إدارة فحص العقود. لا يخضع العقد لمهلة؛ المهلة القانونية (30 يوماً) تخص العطاء وحده وتُتابَع في قسم «العطاءات».`)+
+  `<div class="kpis">${[['بانتظار المستندات',''],['بانتظار القرار','wa'],['معتمد','ok'],['مرفوض','bad']].map(([l,c])=>`<button class="card kpi ${c}" data-act="apf" data-s="${l}"><span class="l">${l}</span><span class="v">${num(n(l))}</span></button>`).join('')}</div>`+
+  table('approval',D.contracts,{sort:{h:'الحالة',dir:-1}});
 }
 function contractDlg(id){
   const c=con(id),u=cur(),CA=isArc('contract',c);if(!D.contracts.some(x=>x.id===id)&&!(CA&&can.viewArc(u)&&V(true).contracts.some(x=>x.id===id)))return deny('هذا العقد خارج نطاق المتابعة المسند إليك.','محاولة فتح عقد');
@@ -1472,9 +1468,9 @@ function contractDlg(id){
   let h=`<div class="meta">${M('رقم العقد',esc(c.no))}${M('عنوان العقد',esc(c.title)+renBtn('contract',c))}${M('المقاول / المورد',esc(c.contractor))}${M('القيمة',mny(c.value))}${M('المشروع',esc(prj(c.projectId).name))}${M('حالة العقد',bd(c.status))}${M('مؤشر الاعتماد',apBadge(c))}</div>
   <div class="sec2"><h2>دورة الاعتماد</h2><ul class="tl">
    <li><b>استلام العقد فعلياً:</b> ${a.recv?esc(a.recv):'لم يُسجَّل بعد'}</li>
-   <li><b>المستندات المرفقة (${num(a.docs.length)}):</b>${a.docs.length?`<ul class="docs">${a.docs.map(d=>`<li><span>${esc(d.n)}</span><span class="ctx" style="margin:0">${(d.sz/1048576).toFixed(2)} م.ب · ${esc(U(d.by).name)} · ${ts(d.at)}</span></li>`).join('')}</ul>`:' لا توجد — لن تبدأ المهلة قبل إرفاقها'}</li>
-   ${a.recv&&a.docs.length?`<li><b>مهلة الـ 30 يوماً:</b> من ${esc(a.recv)} إلى ${esc(addD(a.recv,AP_LIMIT))}</li>`:''}
-   ${a.st==='pending'?(i.el!==undefined?`<li><b>المنقضي:</b> ${dayW(i.el)} — ${bd(i.k)} ${esc(i.txt)}</li>`:''):`<li><b>القرار النهائي:</b> ${bd(a.st==='approved'?'معتمد':'مرفوض')} بواسطة ${esc(U(a.by).name)} (${esc(U(a.by).title)}) في ${ts(a.at)} — بعد ${dayW(dd)} من الاستلام ${dd>AP_LIMIT?`(تجاوز المهلة بـ ${dayW(dd-AP_LIMIT)})`:'(ضمن المهلة)'}${a.note?`<div class="ctx">الملاحظة: ${esc(a.note)}</div>`:''}</li>`}
+   <li><b>المستندات المرفقة (${num(a.docs.length)}):</b>${a.docs.length?`<ul class="docs">${a.docs.map(d=>`<li><span>${esc(d.n)}</span><span class="ctx" style="margin:0">${(d.sz/1048576).toFixed(2)} م.ب · ${esc(U(d.by).name)} · ${ts(d.at)}</span></li>`).join('')}</ul>`:' لا توجد'}</li>
+   
+   ${a.st==='pending'?(i.el!==undefined?`<li><b>الحالة:</b> ${bd(i.k)} ${esc(i.txt)}</li>`:''):`<li><b>القرار النهائي:</b> ${bd(a.st==='approved'?'معتمد':'مرفوض')} بواسطة ${esc(U(a.by).name)} (${esc(U(a.by).title)}) في ${ts(a.at)} — بعد ${dayW(dd)} من الاستلام${a.note?`<div class="ctx">الملاحظة: ${esc(a.note)}</div>`:''}</li>`}
   </ul></div>`;
   if(CA)h=`<div class="alert in"><b>${ic('archive')} عقد مؤرشف — ${esc(arcTxt('contract',c))}.</b></div>`+h;
   if(a.st==='pending'&&!CA){
@@ -1496,7 +1492,7 @@ function dashAlerts(){
   return h;
 }
 function apK(K){const I=D.contracts.map(apInfo),p=I.filter(i=>!i.closed).length,w=I.filter(i=>i.k==='تنبيه مبكر').length,l=I.filter(i=>i.late).length;
-  return K('approval',l?'bad':w?'wa':'','العقود بانتظار الاعتماد',`${num(p)} <small>عقد</small>`,`${bd('تنبيه مبكر')} ${num(w)} ${bd('متأخر')} ${num(l)}`)}
+  return K('approval',l?'bad':w?'wa':'','العقود بانتظار الاعتماد',`${num(p)} <small>عقد</small>`,`${num(p)} بانتظار القرار`)}
 function taskK(K){const u=cur(),o=S.tasks.filter(t=>taskVisible(t,u)&&!['منجز','ملغى'].includes(t.status));
   return K('task',o.some(t=>tSt(t)==='متأخر')?'bad':'',u.role==='staff'?'تكليفاتي المفتوحة':'التكليفات المفتوحة',`${num(o.length)} <small>تكليف</small>`,`${bd('قيد التنفيذ')} ${num(o.filter(t=>tSt(t)==='قيد التنفيذ').length)} ${bd('متأخر')} ${num(o.filter(t=>tSt(t)==='متأخر').length)}`)}
 function navCount(k){
@@ -1668,6 +1664,7 @@ function actionQueue(){
   const u=cur(),Q=[],P=(sc,tone,n,un,t,sub,a,at,pri)=>Q.push({sc,tone,n,un,t,sub,a,at,pri});
   if(can.approve(u)||(u.role==='sec'))D.contracts.forEach(c=>{const i=apInfo(c);if(i.closed)return;
     const ap=can.approve(u);
+    if(i.k==='بانتظار القرار'&&ap)P(420,'info','◆','قرار',`قرار اعتماد العقد ${c.no} — ${c.title}`,`المستندات المرفقة ${num(c.ap.docs.length)} · ${min(ent(prj(c.projectId).entityId).ministryId).name}`,'اتخاذ القرار',{act:'contract',id:c.id},ap);
     if(i.late)P(1000+i.late,'bad',num(i.late),'يوم تأخير',`${ap?'قرار اعتماد':'متابعة اعتماد'} العقد ${c.no} — ${c.title}`,`تجاوز مهلة الـ 30 يوماً · ${min(ent(prj(c.projectId).entityId).ministryId).name}`,ap?'اتخاذ القرار':'عرض',{act:'contract',id:c.id},ap);
     else if(i.k==='تنبيه مبكر')P(700-i.rem,'wa',num(i.rem),'أيام متبقية',`${ap?'قرار اعتماد':'متابعة اعتماد'} العقد ${c.no} — ${c.title}`,`تنبيه مبكر · المستندات المرفقة ${num(c.ap.docs.length)}`,ap?'اتخاذ القرار':'عرض',{act:'contract',id:c.id},ap);
     else if(i.k==='بانتظار المستندات'&&(u.role==='sec'||(u.role==='mgr'&&u.dept==='d1')||u.role==='gm'))P(300,'n','0','مستند',`عقد بانتظار المستندات: ${c.no} — ${c.title}`,'لم تبدأ المهلة بعد · يلزم تسجيل الاستلام وإرفاق المستندات','إرفاق',{act:'contract',id:c.id})});
@@ -1741,7 +1738,7 @@ function calendar(L){
   const td=today(),cells=[];for(let i=0;i<42;i++){const d=new Date(y,mo,1-off+i),ds=dstr(d);if(i>=35&&d.getMonth()!==mo&&d.getDate()<8)break;
     cells.push(`<div class="${ds===td?'td':''}${d.getMonth()!==mo?' ot':''}"><span class="dn">${num(d.getDate())}</span>${(ev[ds]||[]).join('')}</div>`)}
   return `<div class="tr" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:18px;color:var(--nv)">${b.toLocaleDateString('ar',{month:'long',year:'numeric'})}</h2><div class="tr"><button class="btn s sm" data-act="calm" data-d="-1">الشهر السابق</button><button class="btn s sm" data-act="calm" data-d="0">اليوم</button><button class="btn s sm" data-act="calm" data-d="1">الشهر التالي</button></div></div>
-   <div class="lgd" style="margin-bottom:8px"><span><i class="t-info" style="background:var(--info)"></i>تكليف</span><span><i style="background:var(--bad)"></i>متأخر</span><span><i style="background:var(--ok)"></i>منجز</span>${isPriv(cur())?'<span><i style="background:var(--wa)"></i>نهاية مهلة اعتماد عقد</span>':''}</div>
+   <div class="lgd" style="margin-bottom:8px"><span><i class="t-info" style="background:var(--info)"></i>تكليف</span><span><i style="background:var(--bad)"></i>متأخر</span><span><i style="background:var(--ok)"></i>منجز</span></div>
    <div class="cal">${['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells.join('')}</div>`}
 
 /* ===== ضوابط الحذف والأرشفة الرقابية ===== */
@@ -2052,14 +2049,14 @@ document.addEventListener('submit',ev=>{
     if(rv!==null&&(!rv||rv>today())){$('#derr').textContent='تاريخ الاستلام إلزامي ولا يكون في المستقبل.';return}
     if(!fs.length){$('#derr').textContent='أرفق مستنداً واحداً على الأقل.';return}
     const start=!(c.ap.recv&&c.ap.docs.length);if(rv)c.ap.recv=rv;c.ap.docs.push(...fs.map(x=>({n:x.name,sz:x.size,at:Date.now(),by:me})));
-    addLog('إرفاق مستندات','approval',`${c.no} — ${num(fs.length)} مستند${start?' (بدء احتساب مهلة الـ 30 يوماً من '+c.ap.recv+')':''}`,c.projectId);save();render();contractDlg(c.id);toast(start?'سُجّل الاستلام وبدأ احتساب مهلة الاعتماد.':'أُرفقت المستندات.')}
+    addLog('إرفاق مستندات','approval',`${c.no} — ${num(fs.length)} مستند${start?' (تاريخ الاستلام '+c.ap.recv+')':''}`,c.projectId);save();render();contractDlg(c.id);toast(start?'سُجّل الاستلام وأُرفقت المستندات.':'أُرفقت المستندات.')}
   if(f.id==='decF'){const c=con(f.dataset.id),d=ev.submitter&&ev.submitter.value,n=new FormData(f).get('n').toString().trim();
     if(!can.approve(cur()))return deny('قرار اعتماد العقود من صلاحية المدير العام ومدير إدارة فحص العقود.','محاولة اعتماد عقد');
     if(d==='reject'&&!n){$('#cerr').textContent='يجب توضيح سبب الرفض في ملاحظة القرار.';return}
     const i=apInfo(c);
-    ask(d==='approve'?'تأكيد الموافقة على العقد':'تأكيد رفض العقد',`سيُسجَّل قرار ${d==='approve'?'الموافقة':'الرفض'} على العقد ${esc(c.no)} باسمك وبتاريخ ووقت التنفيذ، ويُغلق مؤشر المهلة${i.late?` وعداد التأخير (${dayW(i.late)})`:''} نهائياً.`,()=>{
+    ask(d==='approve'?'تأكيد الموافقة على العقد':'تأكيد رفض العقد',`سيُسجَّل قرار ${d==='approve'?'الموافقة':'الرفض'} على العقد ${esc(c.no)} باسمك وبتاريخ ووقت التنفيذ، نهائياً.`,()=>{
       c.ap.st=d==='approve'?'approved':'rejected';c.ap.at=Date.now();c.ap.by=me;c.ap.note=n;c.status=d==='approve'?'سارٍ':'مرفوض';const el=days(c.ap.recv,today());
-      addLog(d==='approve'?'اعتماد عقد':'رفض عقد','approval',`${c.no} — بعد ${dayW(el)} من الاستلام ${el>AP_LIMIT?`(متأخر ${dayW(el-AP_LIMIT)})`:'(ضمن المهلة)'}`,c.projectId);save();render();toast(`${d==='approve'?'اعتُمد':'رُفض'} العقد ${c.no} وأُغلق المؤشر.`)})}
+      addLog(d==='approve'?'اعتماد عقد':'رفض عقد','approval',`${c.no} — بعد ${dayW(el)} من الاستلام`,c.projectId);save();render();toast(`${d==='approve'?'اعتُمد':'رُفض'} العقد ${c.no}.`)})}
   if(f.id==='cmpF'){const fd=new FormData(f),to=fd.getAll('to'),subj=fd.get('subj').trim(),body=fd.get('body').trim(),p=f.dataset.re&&S.msgs.find(x=>x.id===f.dataset.re);
     if(!to.length||!subj||!body){$('#merr').textContent='حدّد مستلماً واحداً على الأقل واكتب الموضوع ونص الرسالة.';return}
     const m={id:'g'+(++S.seq),from:me,to,subj,body,t:Date.now(),th:p?(p.th||p.id):'',read:{},flag:{},arch:{}};S.msgs.push(m);save();closeModal();MB={f:'out',q:'',st:'',sel:m.id};R={v:'msgs'};render();toast(`أُرسلت الرسالة إلى ${num(to.length)} مستلم.`)}
@@ -2364,7 +2361,7 @@ const PMX=[['الاطلاع على بيانات الهرم والعقود',1,1,1
  ['تعديل الأسماء (إعادة التسمية)',1,0,1,0,0],
  ['الأرشفة',1,0,1,0,0],
  ['الحذف المقيد (بعد الأرشفة وبسبب موثق)',1,0,0,0,0],
- ['قرار اعتماد العقود (مهلة 30 يوماً)',1,0,'مدير فحص العقود',0,0],
+ ['قرار اعتماد العقود',1,0,'مدير فحص العقود',0,0],
  ['مراجعة سجل الإجراءات',1,1,0,0,0],
  ['إدارة المستخدمين',1,0,'منسوبو إدارته',0,0],
  ['منح صلاحيات المتابعة',0,0,'منسوبو إدارته',0,0],
@@ -2391,12 +2388,12 @@ function guideView(){const u=cur(),me3=rk(u),M=k=>USERS.find(x=>x.role==='mgr'&&
   <div class="ob">${Object.keys(DEPTS).map(k=>`<div class="on${u.dept===k?' me':''}"><b>${esc(DEPTS[k])}</b><span>${esc(M(k)?M(k).name:'—')}</span><small>${num(cnt(k,'tech'))} موظف فني · ${num(cnt(k,'mon'))} عضو متابعة</small></div>`).join('')}</div></div></section>
  <section class="card gs" id="g-hier"><h2>التسلسل الهرمي للبيانات</h2><p class="ctx">يبدأ كل ملف من الوزارة وينتهي بالملفات التعاقدية؛ والاطلاع على أي مستوى يمنح الاطلاع على ما دونه.</p>
   <ol class="hc"><li><b>${ic('ministry')} الوزارة</b><span>${num(D.ministries.length)} ضمن نطاقك</span></li><li><b>${ic('entity')} الجهة التابعة</b><span>${num(D.entities.length)} ضمن نطاقك</span></li><li><b>${ic('project')} المشروع</b><span>الرقم المرجعي وتاريخ الجهة · ${num(D.projects.length)}</span></li><li><b>${ic('contract')} العقود</b><span>${num(D.contracts.length)} عقد</span></li></ol>
-  <div class="hk"><div><b>${ic('approval')} مهلة الاعتماد</b><span>30 يوماً من استلام العقد وإرفاق مستنداته، مع تنبيه مبكر قبل 7 أيام وعداد تأخير يومي بعد تجاوزها حتى صدور القرار.</span></div><div><b>${ic('payment')} الدفعات</b><span>المستخلصات وحالات تدقيقها واعتمادها وصرفها.</span></div><div><b>${ic('co')} أوامر التعديل</b><span>الأثر المالي والتمديد الزمني ومبرراته.</span></div><div><b>${ic('violation')} المخالفات</b><span>نوع المخالفة وجسامتها وحالة معالجتها.</span></div></div></section>
+  <div class="hk"><div><b>${ic('approval')} اعتماد العقود</b><span>استلام العقد وإرفاق مستنداته ثم قرار الموافقة أو الرفض، دون مهلة؛ المهلة القانونية للعطاء وحده.</span></div><div><b>${ic('payment')} الدفعات</b><span>المستخلصات وحالات تدقيقها واعتمادها وصرفها.</span></div><div><b>${ic('co')} أوامر التعديل</b><span>الأثر المالي والتمديد الزمني ومبرراته.</span></div><div><b>${ic('violation')} المخالفات</b><span>نوع المخالفة وجسامتها وحالة معالجتها.</span></div></div></section>
  <section class="card gs" id="g-perm"><h2>مصفوفة الصلاحيات</h2><p class="ctx">العمود المظلل هو دورك الحالي (${esc(RL[me3])}). الأصل في المنظومة هو المنع، والاطلاع يُمنح صراحةً.</p>
   <div class="pmw"><table class="pm"><thead><tr><th>الإجراء</th>${PMR.map(([k,l])=>`<th class="c${k===me3?' me':''}">${l}</th>`).join('')}</tr></thead><tbody>${PMX.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map((v,i)=>`<td class="c${PMR[i][0]===me3?' me':''}">${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
  <section class="card gs" id="g-tools"><h2>أدوات التواصل والمتابعة الإدارية</h2><div class="gt">${GTOOLS.map(([k,l,d])=>`<div class="gti">${ic(k==='print'?'print':k)}<div><b>${l}</b><span>${d}</span></div>${k==='print'?'':can2(k)?`<button class="btn s sm" data-act="go" data-v="${k}">فتح</button>`:'<span class="ctx" style="margin:0">غير متاح لدورك</span>'}</div>`).join('')}</div></section>
  <section class="card gs" id="g-faq"><h2>أسئلة شائعة</h2>
-  <details><summary>كيف تُحتسب مهلة اعتماد العقد؟</summary><p>تبدأ المهلة (30 يوماً) من تاريخ استلام العقد فعلياً وإرفاق مستنداته، ويظهر تنبيه مبكر قبل نهايتها بسبعة أيام، ثم يعمل عداد التأخير اليومي حتى صدور قرار الموافقة أو الرفض.</p></details>
+  <details><summary>كيف تُحتسب المهلة القانونية؟</summary><p>المهلة القانونية (30 يوماً) للعطاء وحده، وتُحتسب من التاريخ المدوّن على كتاب العطاء الوارد من الجهة. يظهر تنبيه من اليوم 25، ويُوقفها «التهميش والإحالة» من المدير العام. العقد لا يخضع لمهلة.</p></details>
   <details><summary>من يطّلع على أعمالي اليومية؟</summary><p>مدير إدارتك الفرعية (للاعتماد أو الإعادة مع تعليق)، والأمانة الإدارية، والمدير العام. لا يطّلع عليها زملاؤك.</p></details>
   <details><summary>من يراجع طلب الإجازة؟</summary><p>طلبات الموظفين الفنيين وأعضاء المتابعة يبت فيها مدير الإدارة الفرعية أو الأمانة الإدارية أو المدير العام، وطلبات المدراء يبت فيها المدير العام أو الأمانة الإدارية. يُسجَّل كل قرار في سجل المتابعة.</p></details>
   <details><summary>ماذا يعني الإقرار بالإنذار؟</summary><p>يؤكد الإقرار أنك اطّلعت على الإنذار واستلمته، ولا يعني الموافقة على مضمونه؛ ويمكنك إرفاق رد مكتوب يُحفظ مع الإنذار.</p></details>
