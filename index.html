@@ -899,6 +899,24 @@ body.dark .nav button[aria-current=true]{background:#2C261E}
 .lks{position:sticky;bottom:0;background:var(--card);padding:12px 0}
 #sbar{position:fixed;top:0;inset-inline:0;z-index:99;background:#8C1D28;color:#fff;text-align:center;padding:8px 14px;font-size:14px;font-weight:600}
 body.srv [data-act=upw],body.srv .fl:has([name=password]),body.srv #rst,body.srv .dmo{display:none!important}
+
+/* وضوح النص في الوضع الليلي */
+body.dark .xsec>summary,body.dark .xtabs button,body.dark .cal b,body.dark main span>b[style*="--pr"]{color:#D9AC74!important}
+body.dark .bdg{background:#B3323A!important;color:#fff!important}
+body.dark .xtabs button .c,body.dark .nav button .c,body.dark .tabs button .c,body.dark button>span.c{background:#33302C!important;color:#EFEBE4!important}
+body.dark .gnav button{background:#1B1A18!important;color:#C9C2B8!important;border-color:var(--bd)}body.dark .gnav button[aria-current=true],body.dark .gnav button[aria-selected=true],body.dark .gnav button.on{background:#8C5A24!important;color:#fff!important}
+body.dark .on:not(.mi):not(button):has(>b),body.dark main li:has(>b+span){background:#23211E!important;border-color:var(--bd)}
+body.dark td.me,body.dark th.me,body.dark .c.me{background:#33291A!important}
+body.dark .b-arc{color:#C8CCC2!important}
+body.dark .card,body.dark .dlg,body.dark .top,body.dark .pnl,body.dark .panel,body.dark select,body.dark input,body.dark textarea,body.dark .mi,body.dark .btn.s,body.dark .ib,body.dark .ftabs button,body.dark .rn,body.dark .srch,body.dark .srch kbd,body.dark [style*="background:#fff"]{background:#1B1A18!important}
+body.dark .btn:not(.s):not(.dg){background:#A06A2E!important;border-color:#A06A2E!important;color:#fff!important}
+body.dark tbody tr:hover td,body.dark tbody tr:hover,body.dark .ni:hover,body.dark .mi:hover{background:#24221F!important}
+body.dark td,body.dark .aq,body.dark .ni,body.dark .lg,body.dark .pr{border-color:#33302C}
+body.dark b[style*="8C5A24"],body.dark .xsum b,body.dark span[style] b{color:#E3BC8A!important}
+body.dark table.pm th.me{color:#E3BC8A!important}
+@media(max-width:760px){.hd:has(>.tr select){flex-wrap:wrap}.hd:has(>.tr select)>div:first-child{flex:1 1 100%!important}.hd:has(>.tr select)>.tr{flex:1 1 100%!important;flex-wrap:wrap}}
+body.dark .hol b{color:#E3BC8A!important}
+@media(max-width:760px){.xrow{flex-wrap:wrap}.xrow>span[style*="flex:1"]{flex:1 1 100%!important;order:3}}
 /* ===== شاشة الدخول ===== */
 #login{--ink:#211E1A;--cu:#8C5A24;--cu2:#C9A06B;--mu:#6E665C;--ln:#E2DACE;padding:0!important;display:block;color:var(--ink);background:#fff!important}
 #login[hidden]{display:none}
@@ -954,6 +972,21 @@ body.srv [data-act=upw],body.srv .fl:has([name=password]),body.srv #rst,body.srv
  .xli h1{font-size:24px}.xli .sub{margin-bottom:18px;font-size:14.5px}.xli .fld{margin-bottom:14px}.xln{margin-top:16px;padding-top:12px}
 }
 @media(prefers-reduced-motion:reduce){#login *{animation:none!important;transition:none!important}}
+
+/* شاشة الدخول في الوضع الليلي: اللوحة التعريفية فاتحة حفاظاً على شعار الهيئة، والنموذج داكن */
+body.dark #login{background:#171614!important;color-scheme:dark}
+body.dark .xlf{--ink:#F1EDE6;--mu:#B4ADA2;--ln:#36322D;background:#171614!important;color:var(--ink)}
+body.dark .xlb{border-color:#36322D}
+body.dark .xli h1,body.dark .xli .fld label{color:#F1EDE6!important}
+body.dark .xli .sub,body.dark .xln{color:#B4ADA2!important}
+body.dark #login .fw input{background:#24221F!important;color:#F1EDE6!important;-webkit-text-fill-color:#F1EDE6;caret-color:#F1EDE6;border-color:#5A544B!important}
+body.dark #login .fw input::placeholder{color:#9A9388;-webkit-text-fill-color:#9A9388;opacity:1}
+body.dark #login .fw>.ic,body.dark #login .fw .ib{color:#B4ADA2;background:none!important}
+body.dark #login .fw input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #24221F inset!important;-webkit-text-fill-color:#F1EDE6!important}
+body.dark #login .lgbtn{background:#A06A2E!important;color:#fff!important}
+body.dark #login .lerr{background:#3F1C20!important;border-color:#7A343B!important;color:#F6C9CC!important}
+body.dark #login .xdemo>summary{color:#B4ADA2}
+body.dark #login .dgrid button{background:#24221F!important;border-color:#36322D!important;color:#F1EDE6!important}
 </style>
 </head>
 <body>
@@ -3386,6 +3419,24 @@ body.dark .nav button[aria-current=true]{background:#2C261E}
 .lks{position:sticky;bottom:0;background:var(--card);padding:12px 0}
 #sbar{position:fixed;top:0;inset-inline:0;z-index:99;background:#8C1D28;color:#fff;text-align:center;padding:8px 14px;font-size:14px;font-weight:600}
 body.srv [data-act=upw],body.srv .fl:has([name=password]),body.srv #rst,body.srv .dmo{display:none!important}
+
+/* وضوح النص في الوضع الليلي */
+body.dark .xsec>summary,body.dark .xtabs button,body.dark .cal b,body.dark main span>b[style*="--pr"]{color:#D9AC74!important}
+body.dark .bdg{background:#B3323A!important;color:#fff!important}
+body.dark .xtabs button .c,body.dark .nav button .c,body.dark .tabs button .c,body.dark button>span.c{background:#33302C!important;color:#EFEBE4!important}
+body.dark .gnav button{background:#1B1A18!important;color:#C9C2B8!important;border-color:var(--bd)}body.dark .gnav button[aria-current=true],body.dark .gnav button[aria-selected=true],body.dark .gnav button.on{background:#8C5A24!important;color:#fff!important}
+body.dark .on:not(.mi):not(button):has(>b),body.dark main li:has(>b+span){background:#23211E!important;border-color:var(--bd)}
+body.dark td.me,body.dark th.me,body.dark .c.me{background:#33291A!important}
+body.dark .b-arc{color:#C8CCC2!important}
+body.dark .card,body.dark .dlg,body.dark .top,body.dark .pnl,body.dark .panel,body.dark select,body.dark input,body.dark textarea,body.dark .mi,body.dark .btn.s,body.dark .ib,body.dark .ftabs button,body.dark .rn,body.dark .srch,body.dark .srch kbd,body.dark [style*="background:#fff"]{background:#1B1A18!important}
+body.dark .btn:not(.s):not(.dg){background:#A06A2E!important;border-color:#A06A2E!important;color:#fff!important}
+body.dark tbody tr:hover td,body.dark tbody tr:hover,body.dark .ni:hover,body.dark .mi:hover{background:#24221F!important}
+body.dark td,body.dark .aq,body.dark .ni,body.dark .lg,body.dark .pr{border-color:#33302C}
+body.dark b[style*="8C5A24"],body.dark .xsum b,body.dark span[style] b{color:#E3BC8A!important}
+body.dark table.pm th.me{color:#E3BC8A!important}
+@media(max-width:760px){.hd:has(>.tr select){flex-wrap:wrap}.hd:has(>.tr select)>div:first-child{flex:1 1 100%!important}.hd:has(>.tr select)>.tr{flex:1 1 100%!important;flex-wrap:wrap}}
+body.dark .hol b{color:#E3BC8A!important}
+@media(max-width:760px){.xrow{flex-wrap:wrap}.xrow>span[style*="flex:1"]{flex:1 1 100%!important;order:3}}
 /* ===== شاشة الدخول ===== */
 #login{--ink:#211E1A;--cu:#8C5A24;--cu2:#C9A06B;--mu:#6E665C;--ln:#E2DACE;padding:0!important;display:block;color:var(--ink);background:#fff!important}
 #login[hidden]{display:none}
@@ -3441,6 +3492,21 @@ body.srv [data-act=upw],body.srv .fl:has([name=password]),body.srv #rst,body.srv
  .xli h1{font-size:24px}.xli .sub{margin-bottom:18px;font-size:14.5px}.xli .fld{margin-bottom:14px}.xln{margin-top:16px;padding-top:12px}
 }
 @media(prefers-reduced-motion:reduce){#login *{animation:none!important;transition:none!important}}
+
+/* شاشة الدخول في الوضع الليلي: اللوحة التعريفية فاتحة حفاظاً على شعار الهيئة، والنموذج داكن */
+body.dark #login{background:#171614!important;color-scheme:dark}
+body.dark .xlf{--ink:#F1EDE6;--mu:#B4ADA2;--ln:#36322D;background:#171614!important;color:var(--ink)}
+body.dark .xlb{border-color:#36322D}
+body.dark .xli h1,body.dark .xli .fld label{color:#F1EDE6!important}
+body.dark .xli .sub,body.dark .xln{color:#B4ADA2!important}
+body.dark #login .fw input{background:#24221F!important;color:#F1EDE6!important;-webkit-text-fill-color:#F1EDE6;caret-color:#F1EDE6;border-color:#5A544B!important}
+body.dark #login .fw input::placeholder{color:#9A9388;-webkit-text-fill-color:#9A9388;opacity:1}
+body.dark #login .fw>.ic,body.dark #login .fw .ib{color:#B4ADA2;background:none!important}
+body.dark #login .fw input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #24221F inset!important;-webkit-text-fill-color:#F1EDE6!important}
+body.dark #login .lgbtn{background:#A06A2E!important;color:#fff!important}
+body.dark #login .lerr{background:#3F1C20!important;border-color:#7A343B!important;color:#F6C9CC!important}
+body.dark #login .xdemo>summary{color:#B4ADA2}
+body.dark #login .dgrid button{background:#24221F!important;border-color:#36322D!important;color:#F1EDE6!important}
 </style>
 </head><body>${html}</body></html>`);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('تعذّرت الطباعة في هذا العرض.','err')}setTimeout(()=>f.remove(),2000)},300)}
