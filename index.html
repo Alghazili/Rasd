@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منظومة رصد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cpath%20d%3D%22M48.00%204.00L60.89%2016.89L79.11%2016.89L79.11%2035.11L92.00%2048.00L79.11%2060.89L79.11%2079.11L60.89%2079.11L48.00%2092.00L35.11%2079.11L16.89%2079.11L16.89%2060.89L4.00%2048.00L16.89%2035.11L16.89%2016.89L35.11%2016.89Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%238C5A24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M48%2019V77%22%20stroke%3D%22%23C9A06B%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20transform%3D%22rotate%2838%2048%2048%29%22/%3E%3Cpath%20d%3D%22M23%2048Q48%2023%2073%2048Q48%2073%2023%2048Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%238C5A24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%227%22%20fill%3D%22%238C5A24%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Kufi+Arabic:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -898,13 +899,68 @@ body.dark .nav button[aria-current=true]{background:#2C261E}
 .lks{position:sticky;bottom:0;background:var(--card);padding:12px 0}
 #sbar{position:fixed;top:0;inset-inline:0;z-index:99;background:#8C1D28;color:#fff;text-align:center;padding:8px 14px;font-size:14px;font-weight:600}
 body.srv [data-act=upw],body.srv .fl:has([name=password]),body.srv #rst,body.srv .dmo{display:none!important}
+/* ===== شاشة الدخول ===== */
+#login{--ink:#211E1A;--cu:#8C5A24;--cu2:#C9A06B;--mu:#6E665C;--ln:#E2DACE;padding:0!important;display:block;color:var(--ink);background:#fff!important}
+#login[hidden]{display:none}
+#login::before,#login::after{display:none!important}
+.xl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100dvh}
+.xlb{position:relative;overflow:hidden;background:#F8F4EC;border-inline-end:1px solid var(--ln);display:grid;grid-template-rows:auto 1fr auto;padding:40px 48px}
+.xlbg{position:absolute;width:min(150vh,1300px);aspect-ratio:1;top:50%;left:50%;margin:calc(min(150vh,1300px)/-2) 0 0 calc(min(150vh,1300px)/-2);fill:none;stroke:var(--cu);stroke-width:.55;opacity:.2;animation:xlT 420s linear infinite,xlF 2.4s ease .3s both;will-change:transform}
+.xlaca,.xlm,.xlo{position:relative}
+.xlaca img{height:92px;width:auto;display:block;margin-inline:auto}
+.xlm{align-self:center;text-align:center;padding:24px 0}
+.xmk{width:176px;height:176px;display:block;margin:0 auto 10px;overflow:visible;fill:none;stroke:var(--cu)}
+.m-s{stroke-width:2.2;stroke-linejoin:round;fill:#fff;stroke-dasharray:1;animation:xlD 1.3s cubic-bezier(.6,0,.2,1) both,xlB .7s ease .7s both}
+.m-r{stroke-width:1.3;stroke-dasharray:1;animation:xlD 1.1s cubic-bezier(.6,0,.2,1) .35s both}
+.m-m{stroke-dasharray:1;animation:xlD 1.1s cubic-bezier(.4,0,.2,1) .7s both}
+.m-t{stroke-width:.8;stroke:var(--cu2)}.m-T{stroke-width:1.5}
+.m-n{stroke-width:1.7;stroke:var(--cu2);fill:#fff;transform-origin:48px 48px;transform:rotate(38deg);animation:xlN 1.7s cubic-bezier(.22,.8,.24,1) .8s both}
+.m-e{transform-origin:48px 48px;animation:xlE .8s cubic-bezier(.3,.7,.2,1) 1.2s both}.m-e path{fill:#fff;stroke-width:1.9;stroke-linejoin:round}.m-i{stroke-width:1.5}.m-c{fill:var(--cu);stroke:none}
+.xlw{font-family:'Noto Kufi Arabic',Tajawal,sans-serif;font-weight:700;font-size:62px;line-height:1.55;color:var(--ink);animation:xlW .9s cubic-bezier(.3,.7,.2,1) 1.3s both}
+.xlr{display:block;width:72px;height:2px;background:var(--cu);margin:4px auto 16px;animation:xlR .7s cubic-bezier(.3,.7,.2,1) 1.7s both}
+.xlt{margin:0;font-size:18px;font-weight:500;color:#4A433B;animation:xlF .8s ease 1.9s both}
+.xlo{margin:0;text-align:center;font-weight:700;font-size:15px;animation:xlF .8s ease 2.1s both}
+.xlo span{display:block;font-weight:400;font-size:14px;color:var(--mu);margin-top:2px}
+.xlf{background:#fff!important;display:grid;place-items:center;padding:40px 32px!important;min-width:0}
+.xli{width:min(400px,100%);animation:xlF .6s ease .15s both}
+.xli h1{font-size:30px;line-height:1.4;margin:0 0 6px;color:var(--ink)!important}
+.xli .sub{margin:0 0 28px;color:var(--mu);font-size:15px;line-height:1.7}
+.xli form{display:block!important;margin:0!important}.xli .lerr{margin:0 0 14px!important;border-radius:var(--rc)!important}.xli .dmo{border:0!important;padding:0!important}.xli .fld{margin:0 0 18px}.xli .fld label{color:var(--ink);font-size:14.5px}
+#login .fw input{background:#fff;color:var(--ink);border-color:#CFC6B9;font-size:16px}
+#login .fw>.ic,#login .fw .ib{color:#81776A}
+#login .lgbtn{width:100%;margin-top:8px;height:54px}
+#login .lgbtn::after{display:none}
+.xln{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--ln);font-size:13.5px;line-height:1.7;color:var(--mu)}
+.xli .xdemo{margin-top:14px}
+/* الإبرة تدور أثناء التحقق وتستقر عند النجاح */
+.xl:has(.lgbtn.ld) .m-n{animation:xlV 1.6s cubic-bezier(.5,.1,.5,.9) infinite}
+.xl:has(.lgbtn.ok) .m-n{animation:none;transform:rotate(0);transition:transform .35s ease}
+@keyframes xlT{to{transform:rotate(360deg)}}
+@keyframes xlF{from{opacity:0}}
+@keyframes xlB{from{fill:transparent}}
+@keyframes xlE{from{transform:scaleY(0);opacity:0}30%{opacity:1}}
+@keyframes xlD{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes xlN{from{transform:rotate(-200deg);opacity:0}25%{opacity:1}to{transform:rotate(38deg)}}
+@keyframes xlV{from{transform:rotate(38deg)}to{transform:rotate(398deg)}}
+@keyframes xlW{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes xlR{from{transform:scaleX(0)}}
+@media(max-width:860px){
+ .xl{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .xlb{padding:18px 20px 16px;border:0;border-bottom:1px solid var(--ln);grid-template-rows:auto auto}
+ .xlbg{width:720px;margin:-360px 0 0 -360px}
+ .xlaca img{height:58px}.xlo{display:none}
+ .xlm{padding:12px 0 0}.xmk{width:96px;height:96px;margin-bottom:0}.xlw{font-size:34px;line-height:1.5}.xlr{width:48px;margin:0 auto 8px}.xlt{font-size:15px}
+ .xlb{order:-2!important}.xlf{order:0!important;padding:24px 20px 28px!important;place-items:start center}
+ .xli h1{font-size:24px}.xli .sub{margin-bottom:18px;font-size:14.5px}.xli .fld{margin-bottom:14px}.xln{margin-top:16px;padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){#login *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="login" hidden></div>
 <div class="app">
 <aside>
-  <div class="logo"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#A7AEA6" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="none" stroke="#A7AEA6" stroke-width="1.5" opacity=".6"/><path d="M20 20 L33 11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <div class="logo"><svg width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><path d="M48.00 4.00L60.89 16.89L79.11 16.89L79.11 35.11L92.00 48.00L79.11 60.89L79.11 79.11L60.89 79.11L48.00 92.00L35.11 79.11L16.89 79.11L16.89 60.89L4.00 48.00L16.89 35.11L16.89 16.89L35.11 16.89Z" fill="#fff" stroke="#8C5A24" stroke-width="5" stroke-linejoin="round"/><path d="M48 19V77" stroke="#C9A06B" stroke-width="5" stroke-linecap="round" transform="rotate(38 48 48)"/><path d="M23 48Q48 23 73 48Q48 73 23 48Z" fill="#fff" stroke="#8C5A24" stroke-width="5" stroke-linejoin="round"/><circle cx="48" cy="48" r="7" fill="#8C5A24"/></svg>
   <div><b>رصد</b><small>الإدارة العامة لفحص العقود<br>ومتابعة تنفيذ المشاريع</small></div></div>
   <nav class="nav" id="nav" aria-label="أقسام المنظومة"></nav>
 </aside>
@@ -1403,26 +1459,28 @@ function lgClock(){const e=$('#lgclk');if(!e)return;const d=new Date();e.innerHT
 function showLogin(){closePops();if(!$('#modal').hidden)closeModal();document.body.classList.add('auth');lgStop();LGBUSY=false;const L=$('#login');
   const demo=['u1','u2','u3','u4','u5','u6','u7'].map(id=>USERS.find(x=>x.id===id)).filter(Boolean);
   const pr=location.protocol==='https:'?['','اتصال مشفّر بين المتصفح والخادم (HTTPS)']:location.protocol==='file:'?['wa','تشغيل محلي من ملف على هذا الجهاز']:['bad','اتصال غير مشفّر — يُنصح بالتشغيل عبر HTTPS'];
-  L.innerHTML=`<div class="lgc">
-   <section class="lgb" aria-label="التعريف بالمنظومة"><div class="sweep" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
-    <div class="lgtop lg-in" style="--d:.12s"><div class="seal${ACA_LOGO?' wide':''}">${lgSeal()}</div><div class="org"><b>هيئة الرقابة الإدارية</b><span class="en" dir="ltr" lang="en">Administrative Control Authority</span><span class="dp">الإدارة العامة لفحص العقود ومتابعة تنفيذ المشاريع</span></div></div>
-    <div class="lg-in" style="--d:.22s"><div class="kick">بوابة الدخول الموحّدة</div><h2>منظومة <em>رصد</em></h2><p class="lead">منصة رقابية لفحص العقود ومتابعة تنفيذ المشاريع عبر الوزارات والجهات التابعة: من اعتماد العقد إلى صرف الدفعات ورصد المخالفات.</p></div>
-    <div class="tick lg-in" style="--d:.34s" aria-roledescription="شرائح" aria-label="مهام المنظومة الرقابية"><div class="tk">${LGCARDS.map(([i,ph,t,p],j)=>`<div class="tk-c${j===0?' on':''}" aria-hidden="${j!==0}"><span class="ti">${ic(i)}</span><div><span class="ph">${ph}</span><b>${t}</b><p>${p}</p></div></div>`).join('')}</div>
-     <div class="tk-d">${LGCARDS.map((c,j)=>`<button type="button" data-act="tk" data-i="${j}" aria-label="${c[2]}" aria-current="${j===0}"></button>`).join('')}</div></div>
-    <div class="sec lg-in" style="--d:.46s" aria-label="حالة أمان الجلسة"><div class="r"><i class="live ${pr[0]}"></i><span>${pr[1]}</span></div><div class="r"><i></i><span>كلمات المرور محفوظة مجزّأة (SHA-256 مع ملح)، ولا تُحفظ كنص صريح.</span></div><div class="r"><i class="wa"></i><span>تُوثَّق محاولات الدخول، ويُقفل الحساب مؤقتاً بعد خمس محاولات خاطئة.</span></div><div class="clk" id="lgclk"></div></div>
+  L.innerHTML=`<div class="xl">
+   <section class="xlb" aria-label="التعريف بالمنظومة">
+    <svg class="xlbg" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="296"/><circle cx="300" cy="300" r="268"/><circle cx="300" cy="300" r="200"/><circle cx="300" cy="300" r="120"/><path d="M300.00 32.00L300.00 18.00M309.35 32.16L309.84 18.17M318.69 32.65L319.67 18.69M328.01 33.47L329.48 19.54M337.30 34.61L339.25 20.74M346.54 36.07L348.97 22.28M355.72 37.86L358.63 24.16M364.84 39.96L368.22 26.38M373.87 42.38L377.73 28.92M382.82 45.12L387.14 31.80M391.66 48.16L396.45 35.01M400.39 51.51L405.64 38.53M409.01 55.17L414.70 42.38M417.48 59.12L423.62 46.54M425.82 63.37L432.39 51.01M434.00 67.91L441.00 55.78M442.02 72.72L449.44 60.85M449.86 77.82L457.69 66.21M457.53 83.18L465.76 71.86M465.00 88.81L473.62 77.78M472.27 94.70L481.27 83.98M479.33 100.84L488.69 90.43M486.17 107.22L495.89 97.15M492.78 113.83L502.85 104.11M499.16 120.67L509.57 111.31M505.30 127.73L516.02 118.73M511.19 135.00L522.22 126.38M516.82 142.47L528.14 134.24M522.18 150.14L533.79 142.31M527.28 157.98L539.15 150.56M532.09 166.00L544.22 159.00M536.63 174.18L548.99 167.61M540.88 182.52L553.46 176.38M544.83 190.99L557.62 185.30M548.49 199.61L561.47 194.36M551.84 208.34L564.99 203.55M554.88 217.18L568.20 212.86M557.62 226.13L571.08 222.27M560.04 235.16L573.62 231.78M562.14 244.28L575.84 241.37M563.93 253.46L577.72 251.03M565.39 262.70L579.26 260.75M566.53 271.99L580.46 270.52M567.35 281.31L581.31 280.33M567.84 290.65L581.83 290.16M568.00 300.00L582.00 300.00M567.84 309.35L581.83 309.84M567.35 318.69L581.31 319.67M566.53 328.01L580.46 329.48M565.39 337.30L579.26 339.25M563.93 346.54L577.72 348.97M562.14 355.72L575.84 358.63M560.04 364.84L573.62 368.22M557.62 373.87L571.08 377.73M554.88 382.82L568.20 387.14M551.84 391.66L564.99 396.45M548.49 400.39L561.47 405.64M544.83 409.01L557.62 414.70M540.88 417.48L553.46 423.62M536.63 425.82L548.99 432.39M532.09 434.00L544.22 441.00M527.28 442.02L539.15 449.44M522.18 449.86L533.79 457.69M516.82 457.53L528.14 465.76M511.19 465.00L522.22 473.62M505.30 472.27L516.02 481.27M499.16 479.33L509.57 488.69M492.78 486.17L502.85 495.89M486.17 492.78L495.89 502.85M479.33 499.16L488.69 509.57M472.27 505.30L481.27 516.02M465.00 511.19L473.62 522.22M457.53 516.82L465.76 528.14M449.86 522.18L457.69 533.79M442.02 527.28L449.44 539.15M434.00 532.09L441.00 544.22M425.82 536.63L432.39 548.99M417.48 540.88L423.62 553.46M409.01 544.83L414.70 557.62M400.39 548.49L405.64 561.47M391.66 551.84L396.45 564.99M382.82 554.88L387.14 568.20M373.87 557.62L377.73 571.08M364.84 560.04L368.22 573.62M355.72 562.14L358.63 575.84M346.54 563.93L348.97 577.72M337.30 565.39L339.25 579.26M328.01 566.53L329.48 580.46M318.69 567.35L319.67 581.31M309.35 567.84L309.84 581.83M300.00 568.00L300.00 582.00M290.65 567.84L290.16 581.83M281.31 567.35L280.33 581.31M271.99 566.53L270.52 580.46M262.70 565.39L260.75 579.26M253.46 563.93L251.03 577.72M244.28 562.14L241.37 575.84M235.16 560.04L231.78 573.62M226.13 557.62L222.27 571.08M217.18 554.88L212.86 568.20M208.34 551.84L203.55 564.99M199.61 548.49L194.36 561.47M190.99 544.83L185.30 557.62M182.52 540.88L176.38 553.46M174.18 536.63L167.61 548.99M166.00 532.09L159.00 544.22M157.98 527.28L150.56 539.15M150.14 522.18L142.31 533.79M142.47 516.82L134.24 528.14M135.00 511.19L126.38 522.22M127.73 505.30L118.73 516.02M120.67 499.16L111.31 509.57M113.83 492.78L104.11 502.85M107.22 486.17L97.15 495.89M100.84 479.33L90.43 488.69M94.70 472.27L83.98 481.27M88.81 465.00L77.78 473.62M83.18 457.53L71.86 465.76M77.82 449.86L66.21 457.69M72.72 442.02L60.85 449.44M67.91 434.00L55.78 441.00M63.37 425.82L51.01 432.39M59.12 417.48L46.54 423.62M55.17 409.01L42.38 414.70M51.51 400.39L38.53 405.64M48.16 391.66L35.01 396.45M45.12 382.82L31.80 387.14M42.38 373.87L28.92 377.73M39.96 364.84L26.38 368.22M37.86 355.72L24.16 358.63M36.07 346.54L22.28 348.97M34.61 337.30L20.74 339.25M33.47 328.01L19.54 329.48M32.65 318.69L18.69 319.67M32.16 309.35L18.17 309.84M32.00 300.00L18.00 300.00M32.16 290.65L18.17 290.16M32.65 281.31L18.69 280.33M33.47 271.99L19.54 270.52M34.61 262.70L20.74 260.75M36.07 253.46L22.28 251.03M37.86 244.28L24.16 241.37M39.96 235.16L26.38 231.78M42.38 226.13L28.92 222.27M45.12 217.18L31.80 212.86M48.16 208.34L35.01 203.55M51.51 199.61L38.53 194.36M55.17 190.99L42.38 185.30M59.12 182.52L46.54 176.38M63.37 174.18L51.01 167.61M67.91 166.00L55.78 159.00M72.72 157.98L60.85 150.56M77.82 150.14L66.21 142.31M83.18 142.47L71.86 134.24M88.81 135.00L77.78 126.38M94.70 127.73L83.98 118.73M100.84 120.67L90.43 111.31M107.22 113.83L97.15 104.11M113.83 107.22L104.11 97.15M120.67 100.84L111.31 90.43M127.73 94.70L118.73 83.98M135.00 88.81L126.38 77.78M142.47 83.18L134.24 71.86M150.14 77.82L142.31 66.21M157.98 72.72L150.56 60.85M166.00 67.91L159.00 55.78M174.18 63.37L167.61 51.01M182.52 59.12L176.38 46.54M190.99 55.17L185.30 42.38M199.61 51.51L194.36 38.53M208.34 48.16L203.55 35.01M217.18 45.12L212.86 31.80M226.13 42.38L222.27 28.92M235.16 39.96L231.78 26.38M244.28 37.86L241.37 24.16M253.46 36.07L251.03 22.28M262.70 34.61L260.75 20.74M271.99 33.47L270.52 19.54M281.31 32.65L280.33 18.69M290.65 32.16L290.16 18.17"/><path d="M300.00 32.00L300.00 4.00M346.54 36.07L351.40 8.50M391.66 48.16L401.24 21.85M434.00 67.91L448.00 43.66M472.27 94.70L490.27 73.25M505.30 127.73L526.75 109.73M532.09 166.00L556.34 152.00M551.84 208.34L578.15 198.76M563.93 253.46L591.50 248.60M568.00 300.00L596.00 300.00M563.93 346.54L591.50 351.40M551.84 391.66L578.15 401.24M532.09 434.00L556.34 448.00M505.30 472.27L526.75 490.27M472.27 505.30L490.27 526.75M434.00 532.09L448.00 556.34M391.66 551.84L401.24 578.15M346.54 563.93L351.40 591.50M300.00 568.00L300.00 596.00M253.46 563.93L248.60 591.50M208.34 551.84L198.76 578.15M166.00 532.09L152.00 556.34M127.73 505.30L109.73 526.75M94.70 472.27L73.25 490.27M67.91 434.00L43.66 448.00M48.16 391.66L21.85 401.24M36.07 346.54L8.50 351.40M32.00 300.00L4.00 300.00M36.07 253.46L8.50 248.60M48.16 208.34L21.85 198.76M67.91 166.00L43.66 152.00M94.70 127.73L73.25 109.73M127.73 94.70L109.73 73.25M166.00 67.91L152.00 43.66M208.34 48.16L198.76 21.85M253.46 36.07L248.60 8.50" /><path d="M300.00 100.00L358.58 158.58L441.42 158.58L441.42 241.42L500.00 300.00L441.42 358.58L441.42 441.42L358.58 441.42L300.00 500.00L241.42 441.42L158.58 441.42L158.58 358.58L100.00 300.00L158.58 241.42L158.58 158.58L241.42 158.58Z"/><path d="M339.02 103.84L385.04 172.72L466.29 188.89L450.13 270.14L496.16 339.02L427.28 385.04L411.11 466.29L329.86 450.13L260.98 496.16L214.96 427.28L133.71 411.11L149.87 329.86L103.84 260.98L172.72 214.96L188.89 133.71L270.14 149.87Z"/><path d="M300.00 180.00L335.15 215.15L384.85 215.15L384.85 264.85L420.00 300.00L384.85 335.15L384.85 384.85L335.15 384.85L300.00 420.00L264.85 384.85L215.15 384.85L215.15 335.15L180.00 300.00L215.15 264.85L215.15 215.15L264.85 215.15Z"/></svg>
+    <div class="xlaca"><img src="${ACA_LOGO}" alt="شعار هيئة الرقابة الإدارية"></div>
+    <div class="xlm">
+     <svg class="xmk" viewBox="0 0 96 96" role="img" aria-label="شعار رصد"><defs><mask id="rsm" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96"><circle class="m-m" pathLength="1" cx="48" cy="48" r="26.5" fill="none" stroke="#fff" stroke-width="9" transform="rotate(-90 48 48)"/></mask></defs><path class="m-s" pathLength="1" d="M48.00 2.50L61.33 15.83L80.17 15.83L80.17 34.67L93.50 48.00L80.17 61.33L80.17 80.17L61.33 80.17L48.00 93.50L34.67 80.17L15.83 80.17L15.83 61.33L2.50 48.00L15.83 34.67L15.83 15.83L34.67 15.83Z"/><circle class="m-r" pathLength="1" cx="48" cy="48" r="31.5"/><g mask="url(#rsm)"><path class="m-t" d="M51.46 21.73L51.79 19.25M54.86 22.40L55.51 19.99M58.14 23.52L59.10 21.21M64.13 26.98L65.65 24.99M66.74 29.26L68.51 27.49M69.02 31.87L71.01 30.35M72.48 37.86L74.79 36.90M73.60 41.14L76.01 40.49M74.27 44.54L76.75 44.21M74.27 51.46L76.75 51.79M73.60 54.86L76.01 55.51M72.48 58.14L74.79 59.10M69.02 64.13L71.01 65.65M66.74 66.74L68.51 68.51M64.13 69.02L65.65 71.01M58.14 72.48L59.10 74.79M54.86 73.60L55.51 76.01M51.46 74.27L51.79 76.75M44.54 74.27L44.21 76.75M41.14 73.60L40.49 76.01M37.86 72.48L36.90 74.79M31.87 69.02L30.35 71.01M29.26 66.74L27.49 68.51M26.98 64.13L24.99 65.65M23.52 58.14L21.21 59.10M22.40 54.86L19.99 55.51M21.73 51.46L19.25 51.79M21.73 44.54L19.25 44.21M22.40 41.14L19.99 40.49M23.52 37.86L21.21 36.90M26.98 31.87L24.99 30.35M29.26 29.26L27.49 27.49M31.87 26.98L30.35 24.99M37.86 23.52L36.90 21.21M41.14 22.40L40.49 19.99M44.54 21.73L44.21 19.25"/><path class="m-T" d="M48.00 23.50L48.00 19.00M60.25 26.78L62.50 22.89M69.22 35.75L73.11 33.50M72.50 48.00L77.00 48.00M69.22 60.25L73.11 62.50M60.25 69.22L62.50 73.11M48.00 72.50L48.00 77.00M35.75 69.22L33.50 73.11M26.78 60.25L22.89 62.50M23.50 48.00L19.00 48.00M26.78 35.75L22.89 33.50M35.75 26.78L33.50 22.89"/></g><g class="m-n"><path d="M48 23.4V72.6"/><circle cx="48" cy="20.5" r="2.9"/><circle cx="48" cy="75.5" r="2.9"/></g><g class="m-e"><path d="M27.5 48Q48 27.5 68.5 48Q48 68.5 27.5 48Z"/><circle class="m-i" cx="48" cy="48" r="7.4"/><circle class="m-c" cx="48" cy="48" r="3.2"/></g></svg>
+     <div class="xlw">رصد</div><i class="xlr" aria-hidden="true"></i>
+     <p class="xlt">منظومة فحص العقود ومتابعة تنفيذ المشروعات</p></div>
+    <p class="xlo">هيئة الرقابة الإدارية<span>الإدارة العامة لفحص العقود ومتابعة تنفيذ المشاريع</span></p>
    </section>
-   <section class="lgf" aria-label="تسجيل الدخول">
-    <div class="lg-in" style="--d:.18s"><span class="badge">${ic('shield')} دخول آمن للمستخدمين المخوَّلين</span><h1>تسجيل الدخول</h1><p class="sub">${SRV?'ادخل بحساب الدومين الذي تستعمله على جهازك في الهيئة.':'نسخة تجريبية ببيانات افتراضية.'}</p></div>
-    <form id="loginF" novalidate class="lg-in" style="--d:.28s">
+   <section class="lgf xlf" aria-label="تسجيل الدخول"><div class="xli">
+    <h1>تسجيل الدخول</h1><p class="sub">${SRV?'استخدم حسابك في الدومين، وهو الحساب ذاته الذي تدخل به إلى جهازك.':'نسخة تجريبية ببيانات افتراضية.'}</p>
+    <form id="loginF" novalidate>
      <div class="fld"><label for="lg-un">اسم المستخدم</label><span class="fw">${ic('user')}<input id="lg-un" name="un" autocomplete="username" dir="ltr" spellcheck="false" autocapitalize="none" maxlength="32" placeholder="username"></span></div>
      <div class="fld"><label for="lg-pw">كلمة المرور</label><span class="fw">${ic('lock')}<input id="lg-pw" name="pw" type="password" autocomplete="current-password" dir="ltr" maxlength="64" placeholder="••••••••" aria-describedby="lgcaps"><button type="button" class="ib" data-act="pwt" data-for="lg-pw" aria-label="إظهار كلمة المرور" aria-pressed="false" title="إظهار كلمة المرور">${ic('eye')}</button></span><div class="caps" id="lgcaps" hidden>${ic('info','width:15px;height:15px')} مفتاح الأحرف الكبيرة (Caps Lock) مفعّل.</div></div>
      <div class="lerr" id="lerr" role="alert"${LMSG?'':' hidden'}>${LMSG?ic('violation')+`<span>${esc(LMSG)}</span>`:''}</div>
      <button class="lgbtn" id="lgbtn"><span class="sp" aria-hidden="true"></span><span class="bt">دخول إلى المنظومة</span><span class="ar" aria-hidden="true">${ic('arrow')}</span></button>
     </form>
-    <details class="dmo xdemo lg-in" style="--d:.4s"><summary>الحسابات التجريبية</summary>
+    <details class="dmo xdemo"><summary>الحسابات التجريبية</summary>
      <div class="dgrid">${demo.map((x,j)=>`<button type="button" data-act="demo" data-un="${esc(x.username)}" data-pw="${esc(PW0[x.id]||DEMO_PW)}"${j===0?' class="wide"':''} title="${esc(x.name)} — ${esc(UDESC[x.id]||RL[rk(x)])}"><span class="dt" style="background:${RCLR[rk(x)]}"></span><span class="tx"><b>${esc(x.name)}</b><small>${rk(x)==='mgr'?'مدير '+esc(DN[dk(x)]):rk(x)==='sec'?'الأمانة الإدارية':esc(RL[rk(x)])+(x.dept?' · '+esc(DN[dk(x)]):'')}${x.status!=='نشط'?' · موقوف':''}</small></span><span class="cr"><code dir="ltr">${esc(x.username)}</code><code dir="ltr">${esc(PW0[x.id]||DEMO_PW)}</code></span></button>`).join('')}</div></details>
-    <p class="lgnote lg-in" style="--d:.5s">${ic('info')}<span>الدخول مقصور على المستخدمين المخوَّلين، وتُسجَّل عمليات الدخول والخروج ومحاولات الدخول غير الصحيحة في سجل متابعة الإجراءات.</span></p>
-   </section></div>`;
+    <p class="xln">الدخول مقصور على المستخدمين المخوَّلين، وتُسجَّل جميع محاولات الدخول.</p>
+   </div></section></div>`;
   L.hidden=false;LMSG='';lgClock();LGI=0;LGT.push(setInterval(lgClock,1000));
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)LGT.push(setInterval(()=>{const t=$('#login .tick');if(t&&!t.matches(':hover,:focus-within'))lgTick(LGI+1)},5200));
   setTimeout(()=>{const i=$('#lg-un');if(i&&!i.value&&!L.contains(document.activeElement))i.focus()},60)}
@@ -3328,6 +3386,61 @@ body.dark .nav button[aria-current=true]{background:#2C261E}
 .lks{position:sticky;bottom:0;background:var(--card);padding:12px 0}
 #sbar{position:fixed;top:0;inset-inline:0;z-index:99;background:#8C1D28;color:#fff;text-align:center;padding:8px 14px;font-size:14px;font-weight:600}
 body.srv [data-act=upw],body.srv .fl:has([name=password]),body.srv #rst,body.srv .dmo{display:none!important}
+/* ===== شاشة الدخول ===== */
+#login{--ink:#211E1A;--cu:#8C5A24;--cu2:#C9A06B;--mu:#6E665C;--ln:#E2DACE;padding:0!important;display:block;color:var(--ink);background:#fff!important}
+#login[hidden]{display:none}
+#login::before,#login::after{display:none!important}
+.xl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100dvh}
+.xlb{position:relative;overflow:hidden;background:#F8F4EC;border-inline-end:1px solid var(--ln);display:grid;grid-template-rows:auto 1fr auto;padding:40px 48px}
+.xlbg{position:absolute;width:min(150vh,1300px);aspect-ratio:1;top:50%;left:50%;margin:calc(min(150vh,1300px)/-2) 0 0 calc(min(150vh,1300px)/-2);fill:none;stroke:var(--cu);stroke-width:.55;opacity:.2;animation:xlT 420s linear infinite,xlF 2.4s ease .3s both;will-change:transform}
+.xlaca,.xlm,.xlo{position:relative}
+.xlaca img{height:92px;width:auto;display:block;margin-inline:auto}
+.xlm{align-self:center;text-align:center;padding:24px 0}
+.xmk{width:176px;height:176px;display:block;margin:0 auto 10px;overflow:visible;fill:none;stroke:var(--cu)}
+.m-s{stroke-width:2.2;stroke-linejoin:round;fill:#fff;stroke-dasharray:1;animation:xlD 1.3s cubic-bezier(.6,0,.2,1) both,xlB .7s ease .7s both}
+.m-r{stroke-width:1.3;stroke-dasharray:1;animation:xlD 1.1s cubic-bezier(.6,0,.2,1) .35s both}
+.m-m{stroke-dasharray:1;animation:xlD 1.1s cubic-bezier(.4,0,.2,1) .7s both}
+.m-t{stroke-width:.8;stroke:var(--cu2)}.m-T{stroke-width:1.5}
+.m-n{stroke-width:1.7;stroke:var(--cu2);fill:#fff;transform-origin:48px 48px;transform:rotate(38deg);animation:xlN 1.7s cubic-bezier(.22,.8,.24,1) .8s both}
+.m-e{transform-origin:48px 48px;animation:xlE .8s cubic-bezier(.3,.7,.2,1) 1.2s both}.m-e path{fill:#fff;stroke-width:1.9;stroke-linejoin:round}.m-i{stroke-width:1.5}.m-c{fill:var(--cu);stroke:none}
+.xlw{font-family:'Noto Kufi Arabic',Tajawal,sans-serif;font-weight:700;font-size:62px;line-height:1.55;color:var(--ink);animation:xlW .9s cubic-bezier(.3,.7,.2,1) 1.3s both}
+.xlr{display:block;width:72px;height:2px;background:var(--cu);margin:4px auto 16px;animation:xlR .7s cubic-bezier(.3,.7,.2,1) 1.7s both}
+.xlt{margin:0;font-size:18px;font-weight:500;color:#4A433B;animation:xlF .8s ease 1.9s both}
+.xlo{margin:0;text-align:center;font-weight:700;font-size:15px;animation:xlF .8s ease 2.1s both}
+.xlo span{display:block;font-weight:400;font-size:14px;color:var(--mu);margin-top:2px}
+.xlf{background:#fff!important;display:grid;place-items:center;padding:40px 32px!important;min-width:0}
+.xli{width:min(400px,100%);animation:xlF .6s ease .15s both}
+.xli h1{font-size:30px;line-height:1.4;margin:0 0 6px;color:var(--ink)!important}
+.xli .sub{margin:0 0 28px;color:var(--mu);font-size:15px;line-height:1.7}
+.xli form{display:block!important;margin:0!important}.xli .lerr{margin:0 0 14px!important;border-radius:var(--rc)!important}.xli .dmo{border:0!important;padding:0!important}.xli .fld{margin:0 0 18px}.xli .fld label{color:var(--ink);font-size:14.5px}
+#login .fw input{background:#fff;color:var(--ink);border-color:#CFC6B9;font-size:16px}
+#login .fw>.ic,#login .fw .ib{color:#81776A}
+#login .lgbtn{width:100%;margin-top:8px;height:54px}
+#login .lgbtn::after{display:none}
+.xln{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--ln);font-size:13.5px;line-height:1.7;color:var(--mu)}
+.xli .xdemo{margin-top:14px}
+/* الإبرة تدور أثناء التحقق وتستقر عند النجاح */
+.xl:has(.lgbtn.ld) .m-n{animation:xlV 1.6s cubic-bezier(.5,.1,.5,.9) infinite}
+.xl:has(.lgbtn.ok) .m-n{animation:none;transform:rotate(0);transition:transform .35s ease}
+@keyframes xlT{to{transform:rotate(360deg)}}
+@keyframes xlF{from{opacity:0}}
+@keyframes xlB{from{fill:transparent}}
+@keyframes xlE{from{transform:scaleY(0);opacity:0}30%{opacity:1}}
+@keyframes xlD{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes xlN{from{transform:rotate(-200deg);opacity:0}25%{opacity:1}to{transform:rotate(38deg)}}
+@keyframes xlV{from{transform:rotate(38deg)}to{transform:rotate(398deg)}}
+@keyframes xlW{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes xlR{from{transform:scaleX(0)}}
+@media(max-width:860px){
+ .xl{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .xlb{padding:18px 20px 16px;border:0;border-bottom:1px solid var(--ln);grid-template-rows:auto auto}
+ .xlbg{width:720px;margin:-360px 0 0 -360px}
+ .xlaca img{height:58px}.xlo{display:none}
+ .xlm{padding:12px 0 0}.xmk{width:96px;height:96px;margin-bottom:0}.xlw{font-size:34px;line-height:1.5}.xlr{width:48px;margin:0 auto 8px}.xlt{font-size:15px}
+ .xlb{order:-2!important}.xlf{order:0!important;padding:24px 20px 28px!important;place-items:start center}
+ .xli h1{font-size:24px}.xli .sub{margin-bottom:18px;font-size:14.5px}.xli .fld{margin-bottom:14px}.xln{margin-top:16px;padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){#login *{animation:none!important;transition:none!important}}
 </style>
 </head><body>${html}</body></html>`);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('تعذّرت الطباعة في هذا العرض.','err')}setTimeout(()=>f.remove(),2000)},300)}
