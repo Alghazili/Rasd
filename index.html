@@ -988,6 +988,70 @@ body.dark #login .lerr{background:#3F1C20!important;border-color:#7A343B!importa
 body.dark #login .xdemo>summary{color:#B4ADA2}
 body.dark #login .dgrid button{background:#24221F!important;border-color:#36322D!important;color:#F1EDE6!important}
 </style>
+<style id="p9css">
+/* ===== عارض المستندات والتهميش ===== */
+body.dvon{overflow:hidden}
+#dv{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#E7E2D9;color:#211E1A;height:100dvh}
+.dvh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--bd)}
+.dvh>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:15px}
+.dvh .btn{min-height:42px}.dvt2{display:flex;gap:6px}.dvq{width:42px;padding:0!important;justify-content:center;font-weight:700}
+.dvinf{display:flex;flex-wrap:wrap;gap:4px 18px;padding:7px 14px;background:#F3EADC;border-bottom:1px solid #E2D3BB;font-size:13.5px;color:#4A3A24}
+.dvinf .lk{color:#8B1E24}
+.dvs{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;outline:0}
+#dv[data-tool=ink] .dvs{touch-action:none;cursor:crosshair}
+.dvw{--z:1;width:calc(min(100%,920px)*var(--z));margin:0 auto;padding:12px;box-sizing:border-box;direction:rtl}
+.dvm{text-align:center;padding:60px 20px;color:#5E564B}
+.dvp{position:relative;width:100%;margin:0 auto 14px;background:#fff;box-shadow:0 1px 4px rgba(33,30,26,.22);container-type:inline-size;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dvp canvas,.dvi0,.dvi0 img{display:block;width:100%!important;height:100%!important;pointer-events:none}
+.dva{position:absolute;inset:0 0 auto 0;pointer-events:none}.dva .a4{margin:0!important;box-shadow:none!important;transform:none!important}
+.dvl{position:absolute;inset:0;direction:ltr}
+.dvk{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dvi{position:absolute;box-sizing:border-box;direction:rtl}
+.dvi svg{display:block;width:100%;height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.dvn{display:block;text-align:center;font-size:1.45cqw;line-height:1.45;color:#1D1B19;border-top:.12cqw solid #1D1B19;padding-top:.4cqw;margin-top:.3cqw}.dvn b{display:block;font-weight:700}
+.dvi.tx{font-size:2.5cqw;line-height:1.6;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center}
+.dvi.ed{outline:1.5px dashed #8C5A24;outline-offset:5px;cursor:move;touch-action:none;background:rgba(255,255,255,.35)}
+.dvx{position:absolute;top:-24px;right:-24px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#8B1E24;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.dvz{position:absolute;bottom:-22px;left:-22px;width:32px;height:32px;border-radius:50%;background:#8C5A24;border:2px solid #fff;cursor:nesw-resize;touch-action:none}
+.dvcap{position:absolute;left:2.4cqw;bottom:1.4cqw;direction:rtl;font-size:1.25cqw;line-height:1.5;color:#1B3FA0;background:rgba(255,255,255,.8);padding:0 .6cqw}
+.dvb2{background:#fff;border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.dvb2>p{margin:4px 4px 10px;line-height:1.7;font-size:15px}
+.dvr{display:flex;gap:8px;align-items:center;justify-content:center;max-width:720px;margin:0 auto}
+.dvr .btn{min-height:46px;justify-content:center}.dvr .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dvr .btn:disabled{opacity:.45}
+.dve{margin-bottom:8px}.dve .ctx{flex:1;margin:0;font-size:13px;line-height:1.5}.dve [data-act=dvsave]{min-width:92px}
+.dvcl{display:flex;gap:4px;flex:1}.dvcl button{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}.dvcl i{width:24px;height:24px;border-radius:50%}.dvcl [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px #8C5A24}
+.dvto button{flex:1;min-height:58px;border:1px solid #D9CFBF;border-radius:10px;background:#FBF8F3;color:#211E1A;font:inherit;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.dvto svg{width:24px;height:24px;fill:none;stroke:#8C5A24;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dvto [aria-pressed=true]{background:#8C5A24;border-color:#8C5A24;color:#fff}.dvto [aria-pressed=true] svg{stroke:#fff}
+.dvsh,.dvhl{position:absolute;inset:0;background:rgba(24,21,17,.55);display:flex;align-items:flex-end;justify-content:center;z-index:3}
+.dvshb,.dvhb{background:#fff;color:#211E1A;width:min(640px,100%);border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;max-height:96dvh;overflow:auto}
+.dvshb h2,.dvhb h2{margin:0 0 4px;font-size:19px;color:#211E1A}.dvsh .ctx{margin:0 0 12px;color:#5E564B}
+.dvpad{position:relative;aspect-ratio:1000/480;border:1.5px solid #CFC6B9;border-radius:10px;background:#fff;touch-action:none;margin-bottom:14px;cursor:crosshair}
+.dvpad svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}.dvpad i{position:absolute;inset:auto 12% 24%;border-top:1.5px dashed #CFC6B9}
+.dvph{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}#dvtx{font-size:16px}
+.dvhl{align-items:center;padding:16px;z-index:4}.dvhb{border-radius:16px;width:min(420px,100%);text-align:center}.dvhb>p{color:#4A433B;line-height:1.75;margin:0 0 16px;min-height:5.2em}
+.dvhb>svg{display:block;width:100%;height:auto;background:#F3EEE5;border-radius:10px;overflow:hidden}
+.dvhb .pg{fill:#fff;stroke:#DDD3C3}.dvhb .t{stroke:#D8D0C3;stroke-width:5;fill:none;stroke-linecap:round}.dvhb .g{stroke:#1B3FA0;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:dvgo 3.2s linear infinite}.dvhb .g.st{stroke-dasharray:none;animation:none}
+.dvhb .sgn{stroke:#1B3FA0;stroke-width:3.5;fill:none;stroke-linecap:round}.dvhb g>rect:not(.bt){fill:none;stroke:#8C5A24;stroke-dasharray:4 3}.dvhb .bt{fill:#8C5A24}.dvhb text{fill:#fff;font-weight:700;font-size:17px}
+.dvhb .h path,#dvhand path{fill:#F2D3B3;stroke:#5B3A17;stroke-width:2.4;stroke-linejoin:round}
+.dvhb .dvst{display:flex;gap:6px;justify-content:center;margin:12px 0 10px;min-height:0}.dvst i{width:8px;height:8px;border-radius:50%;background:#DDD3C3}.dvst .on{background:#8C5A24;width:22px;border-radius:4px}
+@keyframes dvgo{0%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}
+.dvb{margin-inline-start:6px}.xth{position:relative}.xth .dvb{position:absolute;inset:auto 4px 4px;margin:0;justify-content:center;font-size:11.5px}
+button.xfile{font:inherit;font-size:14px;background:var(--card);color:inherit;cursor:pointer;min-height:44px}
+.dvcta{width:100%;justify-content:center;margin:0 0 12px;min-height:48px}
+@media(max-width:560px){.dvt2 .btn span{display:none}.dvw{padding:8px}.dvh{padding:6px 8px}.dve{flex-wrap:nowrap}.dvcl button{width:40px}.dve .btn{padding-inline:12px}}
+body.dark .dvh,body.dark .dvb2,body.dark .dvshb,body.dark .dvhb{background:#1B1A18;color:#EFEBE4;border-color:#33302C}
+body.dark #dv{background:#0E0E0D}body.dark .dvinf{background:#2A2318;border-color:#3D3322;color:#E3CFAF}body.dark .dvinf .lk{color:#F0A3A8!important}
+body.dark .dvto button{background:#24221F;border-color:#3A3631;color:#EFEBE4}body.dark .dvto svg{stroke:#D9AC74}body.dark .dvto [aria-pressed=true]{background:#A06A2E}body.dark .dvto [aria-pressed=true] svg{stroke:#fff}
+body.dark .dvshb h2,body.dark .dvhb h2{color:#EFEBE4}body.dark .dvhb>p,body.dark .dvsh .ctx,body.dark .dve .ctx,body.dark .dvm{color:#B4ADA2}
+body.dark .dvcl i{box-shadow:0 0 0 1.5px #B4ADA2}
+
+.dvk,.dvi svg{mix-blend-mode:multiply;opacity:.93}.dvi.ed{background:none;outline-color:transparent}.dvi.ed.on{outline-color:#8C5A24}.dvi.ed:not(.on) .dvx,.dvi.ed:not(.on) .dvz{display:none}
+.dvtip{text-align:center;margin:0 0 8px!important;font-size:14px!important}.dvok{flex:2}.dvsz{display:flex;gap:6px}.dvsz .btn{width:48px;font-size:22px;padding:0!important}
+.dvdp{display:grid;gap:8px;margin:0 0 14px}.dvdp label{display:flex;gap:12px;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;min-height:50px;font-weight:700}.dvdp input{width:22px;height:22px;accent-color:#8C5A24}.dvdp small{display:block;font-weight:400;color:var(--mut)}
+.dvhb .pdx{fill:#fff;stroke:#CFC6B9;stroke-dasharray:none!important}
+</style>
 </head>
 <body>
 <div id="login" hidden></div>
@@ -1751,7 +1815,7 @@ function contractDlg(id){
   let h=`<div class="meta">${M('رقم العقد',esc(c.no))}${M('عنوان العقد',esc(c.title)+renBtn('contract',c))}${M('المقاول / المورد',esc(c.contractor))}${M('القيمة',mny(c.value))}${M('المشروع',esc(prj(c.projectId).name))}${M('حالة العقد',bd(c.status))}${M('مؤشر الاعتماد',apBadge(c))}</div>
   <div class="sec2"><h2>دورة الاعتماد</h2><ul class="tl">
    <li><b>استلام العقد فعلياً:</b> ${a.recv?esc(a.recv):'لم يُسجَّل بعد'}</li>
-   <li><b>المستندات المرفقة (${num(a.docs.length)}):</b>${a.docs.length?`<ul class="docs">${a.docs.map(d=>`<li><span>${SRV&&d.fid?`<a class="lk" href="/api/file/${encodeURIComponent(d.fid)}" target="_blank" rel="noopener">${esc(d.n)}</a>`:esc(d.n)}</span><span class="ctx" style="margin:0">${(d.sz/1048576).toFixed(2)} م.ب · ${esc(U(d.by).name)} · ${ts(d.at)}</span></li>`).join('')}</ul>`:' لا توجد'}</li>
+   <li><b>المستندات المرفقة (${num(a.docs.length)}):</b>${a.docs.length?`<ul class="docs">${a.docs.map(d=>`<li><span>${dvLink(d)}</span><span class="ctx" style="margin:0">${(d.sz/1048576).toFixed(2)} م.ب · ${esc(U(d.by).name)} · ${ts(d.at)}</span></li>`).join('')}</ul>`:' لا توجد'}</li>
    
    ${a.st==='pending'?(i.el!==undefined?`<li><b>الحالة:</b> ${bd(i.k)} ${esc(i.txt)}</li>`:''):`<li><b>القرار النهائي:</b> ${bd(a.st==='approved'?'معتمد':'مرفوض')} بواسطة ${esc(U(a.by).name)} (${esc(U(a.by).title)}) في ${ts(a.at)} — بعد ${dayW(dd)} من الاستلام${a.note?`<div class="ctx">الملاحظة: ${esc(a.note)}</div>`:''}</li>`}
   </ul></div>`;
@@ -2936,12 +3000,12 @@ function tdDlg(id){
   const notes=t.notes||[],memos=t.memos||[];
   h+=`<div class="sec2"><h2>دورة العطاء</h2><div class="xsteps">`+
    tdStep(1,'done','القيد والإحالة إلى المدير العام',`${esc(U(t.entryBy).name)} · ${ts(t.entryAt)}`)+
-   tdStep(2,t.ref2?(i.inT?'done':'bad'):i.exp?'bad':'now','التهميش والإحالة — المدير العام',t.ref2?`${esc(U(t.ref2.by).name)} · ${ts(t.ref2.t)} · أُحيل إلى: <b>${t.ref2.depts.map(d=>esc(DEPTS[d])).join('، ')}</b>${t.ref2.note?`<div class="mbody" style="margin-top:6px">${esc(t.ref2.note)}</div>`:''}<div class="ctx">${esc(i.txt)}</div>`:`<span style="color:${i.exp?'var(--bad)':'var(--wa)'}">${esc(i.txt)}</span>`)+
+   tdStep(2,t.ref2?(i.inT?'done':'bad'):i.exp?'bad':'now','التهميش والإحالة — المدير العام',t.ref2?`${esc(U(t.ref2.by).name)} · ${ts(t.ref2.t)} · أُحيل إلى: <b>${t.ref2.depts.map(d=>esc(DEPTS[d])).join('، ')}</b>${t.ref2.note?`<div class="mbody" style="margin-top:6px">${esc(t.ref2.note)}</div>`:''}${dvRefBtn(t)}<div class="ctx">${esc(i.txt)}</div>`:`<span style="color:${i.exp?'var(--bad)':'var(--wa)'}">${esc(i.txt)}</span>`)+
    tdStep(3,t.dec?'done':t.ref2?'now':'','الدراسة وإبداء الرأي — الإدارات المحال إليها',t.ref2?`${t.assignee?`العضو المكلف بحضور اجتماع فتح العطاء: <b>${esc(U(t.assignee).name)}</b>${t.meet?` · موعد الاجتماع ${esc(t.meet)}`:''}`:'<span class="ctx">لم يُكلَّف عضو بحضور الاجتماع بعد.</span>'}${notes.map(n=>`<div class="xnote"><div class="tr" style="justify-content:space-between"><b>${esc(U(n.uid).name)} — ${esc(DN[n.dept]||DN[n.dept]||'')}</b>${bd(n.kind)}</div><div class="mbody" style="margin-top:4px">${esc(n.text)}</div><div class="ctx">${ts(n.t)}</div></div>`).join('')}`:'')+
    tdStep(4,t.dec?(t.dec.st==='approved'?'done':'bad'):'','قرار إدارة فحص العقود',t.dec?`${bd(t.dec.st==='approved'?'موافق عليه':'مرفوض')} ${esc(U(t.dec.by).name)} · ${ts(t.dec.t)}${t.dec.reason?`<div class="mbody" style="margin-top:6px">${esc(t.dec.reason)}</div>`:''}${t.dec.st==='rejected'?`<div class="ctx">${t.dec.notified?`خاطب المدير العام الجهة بأسباب الرفض في ${ts(t.dec.notified.t)}${t.dec.notified.note?' — '+esc(t.dec.notified.note):''}`:'أُخطر المدير العام لمخاطبة الجهة بأسباب الرفض.'}</div>`:''}`:'')+
   `</div></div>`;
   /* التهميش والإحالة */
-  if(!t.ref2&&tdCanRefer(u))h+=`<form id="tdRefF" data-id="${t.id}" class="sec2"><h2>التهميش والإحالة</h2>${i.exp?`<div class="alert" style="margin-top:8px"><span><b>انتهت المهلة القانونية.</b> سيُوثَّق أن الإحالة صدرت بعد انقضاء المهلة بـ ${dayW(-i.rem)}.</span></div>`:''}
+  if(!t.ref2&&tdCanRefer(u))h+=`<form id="tdRefF" data-id="${t.id}" class="sec2"><h2>التهميش والإحالة</h2>${(d=>d?`<button type="button" class="btn s dvcta" data-act="dv" data-k="${esc(dvReg(d))}">${dvI.ink} التهميش بالإصبع على كتاب الجهة</button>`:'')((t.docs||[]).find(dvAble))}${i.exp?`<div class="alert" style="margin-top:8px"><span><b>انتهت المهلة القانونية.</b> سيُوثَّق أن الإحالة صدرت بعد انقضاء المهلة بـ ${dayW(-i.rem)}.</span></div>`:''}
    <div class="fl" style="margin-top:8px">الإدارات المحال إليها *<div class="xchk">${Object.keys(DEPTS).map(d=>`<label><input type="checkbox" name="d" value="${d}" checked${d==='d1'?' disabled':''}> ${esc(DEPTS[d])}${d==='d1'?' (تقود الدراسة)':''}</label>`).join('')}</div></div>
    <label class="fl" style="margin-top:10px">نص التهميش *<textarea name="n" rows="3" placeholder="مثال: إلى إدارة فحص العقود لدراسة العطاء وإفادتنا، وإلى إدارتي متابعة المشروعات والدفعات لإبداء الملاحظات."></textarea></label>
    <div class="err" id="trerr"></div><button class="btn">التهميش والإحالة — إيقاف المهلة القانونية</button></form>`;
@@ -3508,11 +3572,75 @@ body.dark #login .lerr{background:#3F1C20!important;border-color:#7A343B!importa
 body.dark #login .xdemo>summary{color:#B4ADA2}
 body.dark #login .dgrid button{background:#24221F!important;border-color:#36322D!important;color:#F1EDE6!important}
 </style>
+<style id="p9css">
+/* ===== عارض المستندات والتهميش ===== */
+body.dvon{overflow:hidden}
+#dv{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#E7E2D9;color:#211E1A;height:100dvh}
+.dvh{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--bd)}
+.dvh>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:15px}
+.dvh .btn{min-height:42px}.dvt2{display:flex;gap:6px}.dvq{width:42px;padding:0!important;justify-content:center;font-weight:700}
+.dvinf{display:flex;flex-wrap:wrap;gap:4px 18px;padding:7px 14px;background:#F3EADC;border-bottom:1px solid #E2D3BB;font-size:13.5px;color:#4A3A24}
+.dvinf .lk{color:#8B1E24}
+.dvs{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;outline:0}
+#dv[data-tool=ink] .dvs{touch-action:none;cursor:crosshair}
+.dvw{--z:1;width:calc(min(100%,920px)*var(--z));margin:0 auto;padding:12px;box-sizing:border-box;direction:rtl}
+.dvm{text-align:center;padding:60px 20px;color:#5E564B}
+.dvp{position:relative;width:100%;margin:0 auto 14px;background:#fff;box-shadow:0 1px 4px rgba(33,30,26,.22);container-type:inline-size;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dvp canvas,.dvi0,.dvi0 img{display:block;width:100%!important;height:100%!important;pointer-events:none}
+.dva{position:absolute;inset:0 0 auto 0;pointer-events:none}.dva .a4{margin:0!important;box-shadow:none!important;transform:none!important}
+.dvl{position:absolute;inset:0;direction:ltr}
+.dvk{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dvi{position:absolute;box-sizing:border-box;direction:rtl}
+.dvi svg{display:block;width:100%;height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.dvn{display:block;text-align:center;font-size:1.45cqw;line-height:1.45;color:#1D1B19;border-top:.12cqw solid #1D1B19;padding-top:.4cqw;margin-top:.3cqw}.dvn b{display:block;font-weight:700}
+.dvi.tx{font-size:2.5cqw;line-height:1.6;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center}
+.dvi.ed{outline:1.5px dashed #8C5A24;outline-offset:5px;cursor:move;touch-action:none;background:rgba(255,255,255,.35)}
+.dvx{position:absolute;top:-24px;right:-24px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#8B1E24;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.dvz{position:absolute;bottom:-22px;left:-22px;width:32px;height:32px;border-radius:50%;background:#8C5A24;border:2px solid #fff;cursor:nesw-resize;touch-action:none}
+.dvcap{position:absolute;left:2.4cqw;bottom:1.4cqw;direction:rtl;font-size:1.25cqw;line-height:1.5;color:#1B3FA0;background:rgba(255,255,255,.8);padding:0 .6cqw}
+.dvb2{background:#fff;border-top:1px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.dvb2>p{margin:4px 4px 10px;line-height:1.7;font-size:15px}
+.dvr{display:flex;gap:8px;align-items:center;justify-content:center;max-width:720px;margin:0 auto}
+.dvr .btn{min-height:46px;justify-content:center}.dvr .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dvr .btn:disabled{opacity:.45}
+.dve{margin-bottom:8px}.dve .ctx{flex:1;margin:0;font-size:13px;line-height:1.5}.dve [data-act=dvsave]{min-width:92px}
+.dvcl{display:flex;gap:4px;flex:1}.dvcl button{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}.dvcl i{width:24px;height:24px;border-radius:50%}.dvcl [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px #8C5A24}
+.dvto button{flex:1;min-height:58px;border:1px solid #D9CFBF;border-radius:10px;background:#FBF8F3;color:#211E1A;font:inherit;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.dvto svg{width:24px;height:24px;fill:none;stroke:#8C5A24;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dvto [aria-pressed=true]{background:#8C5A24;border-color:#8C5A24;color:#fff}.dvto [aria-pressed=true] svg{stroke:#fff}
+.dvsh,.dvhl{position:absolute;inset:0;background:rgba(24,21,17,.55);display:flex;align-items:flex-end;justify-content:center;z-index:3}
+.dvshb,.dvhb{background:#fff;color:#211E1A;width:min(640px,100%);border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;max-height:96dvh;overflow:auto}
+.dvshb h2,.dvhb h2{margin:0 0 4px;font-size:19px;color:#211E1A}.dvsh .ctx{margin:0 0 12px;color:#5E564B}
+.dvpad{position:relative;aspect-ratio:1000/480;border:1.5px solid #CFC6B9;border-radius:10px;background:#fff;touch-action:none;margin-bottom:14px;cursor:crosshair}
+.dvpad svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}.dvpad i{position:absolute;inset:auto 12% 24%;border-top:1.5px dashed #CFC6B9}
+.dvph{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}#dvtx{font-size:16px}
+.dvhl{align-items:center;padding:16px;z-index:4}.dvhb{border-radius:16px;width:min(420px,100%);text-align:center}.dvhb>p{color:#4A433B;line-height:1.75;margin:0 0 16px;min-height:5.2em}
+.dvhb>svg{display:block;width:100%;height:auto;background:#F3EEE5;border-radius:10px;overflow:hidden}
+.dvhb .pg{fill:#fff;stroke:#DDD3C3}.dvhb .t{stroke:#D8D0C3;stroke-width:5;fill:none;stroke-linecap:round}.dvhb .g{stroke:#1B3FA0;stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:dvgo 3.2s linear infinite}.dvhb .g.st{stroke-dasharray:none;animation:none}
+.dvhb .sgn{stroke:#1B3FA0;stroke-width:3.5;fill:none;stroke-linecap:round}.dvhb g>rect:not(.bt){fill:none;stroke:#8C5A24;stroke-dasharray:4 3}.dvhb .bt{fill:#8C5A24}.dvhb text{fill:#fff;font-weight:700;font-size:17px}
+.dvhb .h path,#dvhand path{fill:#F2D3B3;stroke:#5B3A17;stroke-width:2.4;stroke-linejoin:round}
+.dvhb .dvst{display:flex;gap:6px;justify-content:center;margin:12px 0 10px;min-height:0}.dvst i{width:8px;height:8px;border-radius:50%;background:#DDD3C3}.dvst .on{background:#8C5A24;width:22px;border-radius:4px}
+@keyframes dvgo{0%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}
+.dvb{margin-inline-start:6px}.xth{position:relative}.xth .dvb{position:absolute;inset:auto 4px 4px;margin:0;justify-content:center;font-size:11.5px}
+button.xfile{font:inherit;font-size:14px;background:var(--card);color:inherit;cursor:pointer;min-height:44px}
+.dvcta{width:100%;justify-content:center;margin:0 0 12px;min-height:48px}
+@media(max-width:560px){.dvt2 .btn span{display:none}.dvw{padding:8px}.dvh{padding:6px 8px}.dve{flex-wrap:nowrap}.dvcl button{width:40px}.dve .btn{padding-inline:12px}}
+body.dark .dvh,body.dark .dvb2,body.dark .dvshb,body.dark .dvhb{background:#1B1A18;color:#EFEBE4;border-color:#33302C}
+body.dark #dv{background:#0E0E0D}body.dark .dvinf{background:#2A2318;border-color:#3D3322;color:#E3CFAF}body.dark .dvinf .lk{color:#F0A3A8!important}
+body.dark .dvto button{background:#24221F;border-color:#3A3631;color:#EFEBE4}body.dark .dvto svg{stroke:#D9AC74}body.dark .dvto [aria-pressed=true]{background:#A06A2E}body.dark .dvto [aria-pressed=true] svg{stroke:#fff}
+body.dark .dvshb h2,body.dark .dvhb h2{color:#EFEBE4}body.dark .dvhb>p,body.dark .dvsh .ctx,body.dark .dve .ctx,body.dark .dvm{color:#B4ADA2}
+body.dark .dvcl i{box-shadow:0 0 0 1.5px #B4ADA2}
+
+.dvk,.dvi svg{mix-blend-mode:multiply;opacity:.93}.dvi.ed{background:none;outline-color:transparent}.dvi.ed.on{outline-color:#8C5A24}.dvi.ed:not(.on) .dvx,.dvi.ed:not(.on) .dvz{display:none}
+.dvtip{text-align:center;margin:0 0 8px!important;font-size:14px!important}.dvok{flex:2}.dvsz{display:flex;gap:6px}.dvsz .btn{width:48px;font-size:22px;padding:0!important}
+.dvdp{display:grid;gap:8px;margin:0 0 14px}.dvdp label{display:flex;gap:12px;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;min-height:50px;font-weight:700}.dvdp input{width:22px;height:22px;accent-color:#8C5A24}.dvdp small{display:block;font-weight:400;color:var(--mut)}
+.dvhb .pdx{fill:#fff;stroke:#CFC6B9;stroke-dasharray:none!important}
+</style>
 </head><body>${html}</body></html>`);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('تعذّرت الطباعة في هذا العرض.','err')}setTimeout(()=>f.remove(),2000)},300)}
 function a4Fit(){const w=document.querySelector('#modal .a4wrap');if(!w)return;const k=Math.min(1,(w.clientWidth-34)/794);w.querySelectorAll('.a4').forEach(p=>p.style.zoom=k)}
 window.addEventListener('resize',a4Fit);
-function memoShow(t,m,draft){dlg(`${draft?'معاينة ':''}${esc(m.no)} — محضر اجتماع فتح العطاء`,`<div class="a4wrap">${memoA4(t,m)}</div><div class="tr" style="margin-top:12px">${draft?'':`<button class="btn" data-act="tdprint" data-id="${t.id}" data-m="${m.id}">${ic('print')} طباعة</button>`}<button class="btn s" data-act="tdopen" data-id="${t.id}">العودة إلى ملف العطاء</button></div>`);$('#modal').classList.add('xwide');setTimeout(a4Fit,20)}
+function memoShow(t,m,draft){dlg(`${draft?'معاينة ':''}${esc(m.no)} — محضر اجتماع فتح العطاء`,`<div class="a4wrap">${memoA4(t,m)}</div><div class="tr" style="margin-top:12px">${draft?'':`<button class="btn" data-act="dvmemo" data-id="${t.id}" data-m="${m.id}">${canMark()?'تهميش وتوقيع':'عرض مع التهميش'}</button>${mkBadge('m:'+m.id)}<button class="btn s" data-act="tdprint" data-id="${t.id}" data-m="${m.id}">${ic('print')} طباعة</button>`}<button class="btn s" data-act="tdopen" data-id="${t.id}">العودة إلى ملف العطاء</button></div>`);$('#modal').classList.add('xwide');setTimeout(a4Fit,20)}
 
 /* =====================================================================
    (2) الرقم الإشاري وتاريخ الورود (إلزامي على العقد والدفعة وأمر التعديل) + التفقيط
@@ -4006,6 +4134,196 @@ document.addEventListener('change',async ev=>{if(ev.target.id!=='lkcsv'||!ev.tar
 document.addEventListener('submit',async ev=>{const f=ev.target;if(f.id!=='lkF')return;ev.preventDefault();const map={};f.querySelectorAll('input').forEach(i=>{const v=i.value.trim().toLowerCase();if(v!==i.dataset.was)map[i.name]=v});if(!Object.keys(map).length)return $('#lkerr').textContent='لم يتغير شيء.';
   try{const r=await api('link',{map});sLoad(await api('state'));render();await linkDlg();toast(`رُبط ${num(r.n)} حساباً.`)}catch(e){$('#lkerr').textContent=e.message}});
 {const _u=usersView;usersView=function(){let h=_u();const u=cur();if(SRV&&(u.role==='admin'||u.role==='gm'))h=h.replace('<button class="btn" data-act="unew">',`${u.role==='admin'?'<button class="btn s" data-act="health">حالة المنظومة</button>':''}<button class="btn s" data-act="linkad">ربط الحسابات</button><button class="btn" data-act="unew">`);return h}}
+/* =====================================================================
+   عارض المستندات، والتهميش والتوقيع بالإصبع (للمدير العام)
+   الأصل لا يُمسّ: التهميش طبقة مستقلة موثّقة باسم صاحبها ووقتها
+   ===================================================================== */
+let MK={},DV=null;
+{const _s=sLoad;sLoad=function(j){_s(j);MK=j.marks||{}}}
+const mkAll=()=>SRV?MK:(S.dmk||{});
+const mkOf=k=>mkAll()[k]||[];
+const canMark=()=>{const u=cur();return !!u&&u.role==='gm'};
+const mkBadge=k=>{const L=mkOf(k);if(!L.length)return '';const s=L.some(x=>x.sg),n=L.some(x=>x.ink);return `<span class="b b-ok dvb">${n&&s?'مهمَّش وموقَّع':s?'موقَّع':'مهمَّش'}</span>`};
+const dKey=d=>d.fid?'f:'+d.fid:'d:'+d.n+'|'+(d.at||d.sz||'');
+const dvAble=d=>SRV?!!d.fid&&(/^image\//.test(d.ty)||d.ty==='application/pdf'||/\.(pdf|jpe?g|png|webp|gif)$/i.test(d.n)):!d.vid&&!/^video/.test(d.ty||'');
+const DVD=new Map();
+const dvReg=d=>{const k=dKey(d);DVD.set(k,d);return k};
+xDocs=L=>L&&L.length?`<div class="xdocs">${L.map(d=>{const h=d.fid?'/api/file/'+encodeURIComponent(d.fid):d.img||'';
+  if(d.vid||/^video\//.test(d.ty||''))return d.vid||d.fid?`<video class="xth" src="${d.vid||h}" controls preload="metadata"></video>`:`<span class="xfile">${ic('cam')} ${esc(d.n)}</span>`;
+  if(!dvAble(d))return `<a class="xfile" href="${h}" target="_blank" rel="noopener">${ic('contract')} ${esc(d.n)}</a>`;
+  const k=dvReg(d),img=h&&(/^image\//.test(d.ty||'')||d.img);
+  return `<button type="button" class="${img?'xth':'xfile'}" data-act="dv" data-k="${esc(k)}" aria-label="عرض ${esc(d.n)}">${img?`<img src="${h}" alt="${esc(d.n)}" loading="lazy">`:`${ic('contract')} ${esc(d.n)}`}${mkBadge(k)}</button>`}).join('')}</div>`:'<span class="ctx">لا توجد مرفقات.</span>';
+const dvLink=d=>dvAble(d)?`<button type="button" class="lk" data-act="dv" data-k="${esc(dvReg(d))}">${esc(d.n)}</button> ${mkBadge(dKey(d))}`:d.fid?`<a class="lk" href="/api/file/${encodeURIComponent(d.fid)}" target="_blank" rel="noopener">${esc(d.n)}</a>`:esc(d.n);
+/* ---------- رسم الطبقة ---------- */
+const DVC={b:'#1A38A8',k:'#1D1B19',r:'#B3222B'};
+function dvPath(p){if(p.length<4)return `M${p[0]} ${p[1]}h1`;let s=`M${p[0]} ${p[1]}`;for(let i=2;i<p.length-2;i+=2)s+=`Q${p[i]} ${p[i+1]} ${(p[i]+p[i+2])>>1} ${(p[i+1]+p[i+3])>>1}`;return s+`L${p[p.length-2]} ${p[p.length-1]}`}
+function dvPen(p,w){const n=p.length>>1;if(n<3){const r=w*.62,x=p[0],y=p[1];if(n<2)return `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;p=[p[0],p[1],(p[0]+p[2])/2,(p[1]+p[3])/2,p[2],p[3]]}
+  const X=[],Y=[],N=p.length>>1;for(let i=0;i<N;i++){const a=Math.max(0,i-1),b=Math.min(N-1,i+1);X.push((p[2*a]+2*p[2*i]+p[2*b])/4);Y.push((p[2*a+1]+2*p[2*i+1]+p[2*b+1])/4)}X[0]=p[0];Y[0]=p[1];X[N-1]=p[2*N-2];Y[N-1]=p[2*N-1];
+  let v=w*1.4,L=[],Q=[];for(let i=0;i<N;i++){const a=Math.max(0,i-1),b=Math.min(N-1,i+1),dx=X[b]-X[a],dy=Y[b]-Y[a],m=Math.hypot(dx,dy)||1;v=v*.72+(i?Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]):v)*.28;let r=w*(.62-.26*Math.min(1,v/(w*4.5)));const e=Math.min(i,N-1-i);if(e<3)r*=.55+.15*e;const nx=-dy/m*r,ny=dx/m*r;L.push([X[i]+nx,Y[i]+ny]);Q.push([X[i]-nx,Y[i]-ny])}
+  const f=v=>Math.round(v*10)/10,line=A=>{let s='';for(let i=1;i<A.length-1;i++)s+=`Q${f(A[i][0])} ${f(A[i][1])} ${f((A[i][0]+A[i+1][0])/2)} ${f((A[i][1]+A[i+1][1])/2)}`;const z=A[A.length-1];return s+`L${f(z[0])} ${f(z[1])}`};Q.reverse();
+  return `M${f(L[0][0])} ${f(L[0][1])}${line(L)}L${f(Q[0][0])} ${f(Q[0][1])}${line(Q)}Z`}
+const dvInk=x=>`<path d="${dvPen(x.d,x.w||34)}" fill="${DVC[x.c]||DVC.b}"/>`;
+const dvWhen=t=>{const d=new Date(t);return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function dvItem(x,by,i){const st=`left:${x.x/100}%;top:calc(${x.y/100}cqw);width:${x.w/100}%`,ed=i===undefined?'':` data-i="${i}"`,bt=i===undefined?'':'<button type="button" class="dvx" data-act="dvdel" aria-label="حذف">×</button><i class="dvz" aria-hidden="true"></i>';
+  const on=ed&&DV&&DV.sel===i?' on':'';if(x.k==='sign'||x.k==='hand')return `<div class="dvi sg${ed?' ed':''}${on}" style="${st}"${ed}><svg viewBox="0 0 1000 ${x.h}" preserveAspectRatio="xMidYMid meet">${x.d.map(p=>`<path d="${dvPen(p,x.sw||16)}" fill="${DVC[x.c]||DVC.b}"/>`).join('')}</svg>${x.k==='sign'?`<span class="dvn"><b>${esc(by.un)}</b>${esc(by.ut||'')}<br><span dir="ltr">${dvWhen(by.t)}</span></span>`:''}${bt}</div>`;
+  return `<div class="dvi tx${ed?' ed':''}${on}" style="${st};font-size:${(x.w/1680).toFixed(3)}cqw;color:${DVC[x.c]||DVC.b}"${ed}>${esc(x.t)}${bt}</div>`}
+function dvLayer(p){const V=DV,L=mkOf(V.key),H=V.pages[p].r*10000,mine={un:cur().name,ut:cur().title,t:Date.now()};let ink='',h='',cap=[];
+  L.forEach(m=>{const I=m.items.filter(x=>x.p===p);if(!I.length)return;ink+=I.filter(x=>x.k==='ink').map(x=>dvInk(x)).join('');h+=I.filter(x=>x.k!=='ink').map(x=>dvItem(x,m)).join('');if(!I.some(x=>x.k==='sign'))cap.push(`تهميش ${esc(m.ut||'')} — ${esc(m.un)} — <span dir="ltr">${dvWhen(m.t)}</span>`)});
+  V.items.forEach((x,i)=>{if(x.p!==p)return;if(x.k==='ink')ink+=dvInk(x);else h+=dvItem(x,mine,i)});
+  return `<svg class="dvk" viewBox="0 0 10000 ${Math.round(H)}">${ink}</svg>${h}${cap.length?`<div class="dvcap">${cap.join('<br>')}</div>`:''}`}
+const dvDraw=p=>{const e=DV&&DV.el.querySelector(`.dvp[data-p="${p}"] .dvl`);if(e)e.innerHTML=dvLayer(p)};
+const dvDrawAll=()=>DV&&DV.pages.forEach((_,i)=>dvDraw(i));
+/* ---------- الفتح ---------- */
+let PDFL=null;
+const pdfLib=()=>PDFL||(PDFL=import('/vendor/pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.mjs';return m}).catch(e=>{PDFL=null;throw e}));
+function dvSample(d){return `<div class="a4"><div class="a4h"><div><b>دولة ليبيا</b><br>الجهة التابعة</div><div style="text-align:left">نموذج تجريبي</div></div><h3 class="a4t">${esc(d.n)}</h3><p>السادة/ هيئة الرقابة الإدارية</p><p>تحية طيبة، وبعد،</p><p>هذه صفحة نموذجية تظهر في النسخة التجريبية بدل المستند الأصلي، لتجربة التهميش والتوقيع. في المنظومة الفعلية يُعرض المستند المرفوع نفسه بصفحاته كاملة.</p><p class="a4c2">وتفضلوا بقبول فائق الاحترام،</p></div>`}
+async function dvOpen(key,o){dvClose(true);const el=document.createElement('div');el.id='dv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',o.name);
+  el.innerHTML=`<div class="dvh"><button type="button" class="btn s" data-act="dvclose">إغلاق</button><b>${esc(o.name)}</b><span class="dvt2">${canMark()?'<button type="button" class="btn s dvq" data-act="dvhelp" aria-label="شرح التهميش والتوقيع">؟</button>':''}<button type="button" class="btn s" data-act="dvprint">${ic('print')}<span>طباعة</span></button></span></div><div class="dvs" tabindex="0"><div class="dvw"><p class="dvm">جارٍ فتح المستند…</p></div></div><div class="dvb2"></div>`;
+  document.body.appendChild(el);document.body.classList.add('dvon');
+  DV={key,o,el,pages:[],items:[],tool:'view',c:'b',z:1,pen:false};dvBar();
+  try{await (o.html?dvHtml(o.html):o.img?dvImg(o.url):dvPdf(o.url))}catch(e){if(!DV||DV.el!==el)return;el.querySelector('.dvw').innerHTML=`<p class="dvm">تعذّر عرض هذا المستند داخل المنظومة.${o.url?` <a class="lk" href="${o.url}" target="_blank" rel="noopener">افتح الملف الأصلي</a>`:''}</p>`;DV.bad=1;dvBar();return}
+  if(!DV||DV.el!==el)return;dvInfo();dvBind();dvDrawAll();dvBar();
+  if(canMark()&&!UIP.dvh)dvHelp()}
+const dvPg=(i,r,inner)=>`<div class="dvp" data-p="${i}" style="aspect-ratio:1/${r}">${inner}<div class="dvl"></div></div>`;
+function dvHtml(html){const t=document.createElement('div');t.innerHTML=html;const P=[...t.querySelectorAll('.a4')];DV.pages=P.map(()=>({r:1123/794}));DV.el.querySelector('.dvw').innerHTML=P.map((p,i)=>dvPg(i,(1123/794).toFixed(4),`<div class="dva">${p.outerHTML}</div>`)).join('');dvFit()}
+const dvFit=()=>DV&&DV.el.querySelectorAll('.dva .a4').forEach(a=>a.style.zoom=a.closest('.dvp').clientWidth/794);
+function dvImg(u){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{if(!DV)return ok();const r=im.naturalHeight/im.naturalWidth;DV.pages=[{r}];DV.el.querySelector('.dvw').innerHTML=dvPg(0,r.toFixed(5),'<div class="dvi0"></div>');im.alt='';DV.el.querySelector('.dvi0').appendChild(im);ok()};im.onerror=no;im.src=u})}
+async function dvPdf(u){const el=DV.el,L=await pdfLib(),doc=await L.getDocument({url:u,isEvalSupported:false,enableXfa:false,disableRange:true,disableStream:true,cMapUrl:'/vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'/vendor/standard_fonts/'}).promise;
+  if(!DV||DV.el!==el){doc.destroy();return}DV.pdf=doc;if(doc.numPages>300)throw new Error('طويل');
+  const v=[];for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),x=p.getViewport({scale:1});v.push({r:x.height/x.width,w:x.width})}
+  if(!DV||DV.el!==el)return;DV.pages=v;el.querySelector('.dvw').innerHTML=v.map((x,i)=>dvPg(i,x.r.toFixed(5),'<canvas></canvas>')).join('');
+  DV.io=new IntersectionObserver(E=>E.forEach(e=>{e.target._v=e.isIntersecting;if(e.isIntersecting)dvPaint(+e.target.dataset.p)}),{root:el.querySelector('.dvs'),rootMargin:'600px 0px'});
+  el.querySelectorAll('.dvp').forEach(p=>DV.io.observe(p))}
+async function dvPaint(i,W){const V=DV,x=V&&V.pages[i];if(!V||!V.pdf)return;const e=V.el.querySelector(`.dvp[data-p="${i}"]`),w=W||Math.min(2200,Math.round(e.clientWidth*Math.min(devicePixelRatio||1,3)));if(!W&&x.pw&&x.pw>=w*.9||x.busy)return;x.busy=1;
+  try{const p=await V.pdf.getPage(i+1),vp=p.getViewport({scale:w/x.w}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);await p.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;e.querySelector('canvas').replaceWith(c);x.pw=w}finally{x.busy=0}}
+function dvInfo(){const L=mkOf(DV.key),o=DV.el.querySelector('.dvinf');if(o)o.remove();if(!L.length)return;const u=cur(),rt=S.tenders.find(x=>x.ref2&&(x.docs||[]).some(d=>dKey(d)===DV.key)),lk=m=>rt&&m.t<=rt.ref2.t;
+  DV.el.querySelector('.dvh').insertAdjacentHTML('afterend',`<div class="dvinf">${L.map(m=>`<span>${m.sg?(m.ink?'همّش ووقّع':'وقّع'):'همّش'}: <b>${esc(m.un)}</b> — <span dir="ltr">${dvWhen(m.t)}</span>${m.uid===u.id&&canMark()&&!lk(m)?` <button type="button" class="lk" data-act="dvwd" data-m="${m.k}">سحب</button>`:''}</span>`).join('')}</div>`)}
+function dvGroup(){const V=DV,G={},O=[];let last=-1;V.items.forEach(x=>{if(x.k==='ink')(G[x.p]=G[x.p]||[]).push(x);else O.push(x)});const P=Object.keys(G);if(!P.length)return;
+  P.forEach(p=>{const L=G[p];let a=1e9,b=1e9,c=-1e9,d=-1e9;L.forEach(x=>{for(let i=0;i<x.d.length;i+=2){a=Math.min(a,x.d[i]);c=Math.max(c,x.d[i]);b=Math.min(b,x.d[i+1]);d=Math.max(d,x.d[i+1])}});const m=30;a-=m;b-=m;c+=m;d+=m;
+    let w=Math.max(500,c-a);if(w>c-a)a-=(w-(c-a))/2;const k=1000/w,S0=L;
+    O.push({p:+p,k:'hand',c:'b',x:Math.round(Math.max(0,a)),y:Math.round(Math.max(0,b)),w:Math.round(Math.min(10000,w)),h:Math.max(50,Math.round((d-b)*k)),sw:Math.max(3,Math.round(L[0].w*k)),d:S0.map(x=>x.d.map((v,j)=>Math.round(((j%2?v-b:v-a)*k)*10)/10))})});
+  V.items=O;V.sel=O.length-1;dvDrawAll()}
+function dvSize(f){const x=DV.items[DV.sel];if(!x)return;const w=Math.max(500,Math.min(9800,x.w*f)),c=x.x+x.w/2;x.w=Math.round(w);x.x=Math.round(Math.max(0,Math.min(10000-w,c-w/2)));dvDraw(x.p)}
+const dvTd=()=>DV&&tdCanRefer(cur())?S.tenders.find(x=>!x.ref2&&!x.dec&&(x.docs||[]).some(d=>dKey(d)===DV.key)):null;
+/* ---------- شريط الأدوات ---------- */
+const dvI={ink:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500a2.100 2.100 0 0 1 3 3L8 19z M14.500 6.500l3 3"/></svg>',sign:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3-9 6-11 7-9s-4 9-2 9 3-5 5-5-1 4 1 4 2-2 4-2 1 1 3 1M3 21h18"/></svg>',text:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>',undo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>'};
+function dvBar(){const b=DV.el.querySelector('.dvb2'),n=DV.items.length,T=DV.tool;DV.el.dataset.tool=T;b.hidden=!canMark()||!!DV.bad;if(b.hidden)return;
+  if(DV.ask){b.innerHTML=`<p>${DV.ask.q}</p><div class="dvr"><button type="button" class="btn" data-act="dvyes">${DV.ask.y}</button><button type="button" class="btn s" data-act="dvno">${DV.ask.n}</button></div>`;return}
+  const t=dvTd(),has=n||mkOf(DV.key).length,go=t&&has?`<button type="button" class="btn" data-act="dvref">إحالة الورقة</button>`:`<button type="button" class="btn" data-act="dvsave"${n?'':' disabled'}>حفظ</button>`;
+  b.innerHTML=T==='ink'?`<p class="dvtip">اكتب بإصبعك على الورقة، ثم اضغط «تم» لتحريك ما كتبت أو تكبيره.</p><div class="dvr"><button type="button" class="btn s" data-act="dvundo"${n&&DV.items[n-1].k==='ink'?'':' disabled'}>${dvI.undo} تراجع</button><button type="button" class="btn dvok" data-act="dvtool" data-t="ink">تم</button></div>`
+   :(n?`<div class="dvr dve"><span class="ctx">اسحب لتغيير المكان</span><span class="dvsz"><button type="button" class="btn s" data-act="dvsz" data-f=".87" aria-label="تصغير">−</button><button type="button" class="btn s" data-act="dvsz" data-f="1.15" aria-label="تكبير">+</button></span>${go}</div>`:t&&has?`<div class="dvr dve"><span class="ctx">حُفظ التهميش. تتوقف المهلة القانونية بعد الإحالة.</span>${go}</div>`:'')
+   +`<div class="dvr dvto"><button type="button" data-act="dvtool" data-t="ink">${dvI.ink}<span>تهميش</span></button><button type="button" data-act="dvtool" data-t="sign">${dvI.sign}<span>توقيع</span></button><button type="button" data-act="dvtool" data-t="text">${dvI.text}<span>نص مطبوع</span></button></div>`}
+const dvAsk=(q,y,n,f)=>{DV.ask={q,y,n,f};dvBar()};
+function dvClose(force){if(!DV)return;if(!force&&DV.items.length){DV.tool='view';dvGroup();return dvAsk('لديك تهميش أو توقيع لم يُحفظ بعد.','إغلاق دون حفظ','متابعة',()=>dvClose(true))}
+  if(DV.io)DV.io.disconnect();if(DV.pdf)DV.pdf.destroy();DV.el.remove();document.body.classList.remove('dvon');DV=null}
+/* ---------- اللمس ---------- */
+function dvBind(){const V=DV,sc=V.el.querySelector('.dvs'),w=V.el.querySelector('.dvw'),P=new Map();let st=null,pin=null,drag=null,raf=0;
+  const setZ=(z,cx,cy)=>{z=Math.max(1,Math.min(5,z));if(z===V.z)return;const r=sc.getBoundingClientRect(),k=z/V.z,x=cx-r.left,y=cy-r.top,X=sc.scrollLeft,Y=sc.scrollTop;V.z=z;w.style.setProperty('--z',z);dvFit();sc.scrollLeft=(X+x)*k-x;sc.scrollTop=(Y+y)*k-y;clearTimeout(V.zt);V.zt=setTimeout(()=>DV===V&&V.el.querySelectorAll('.dvp').forEach(p=>p._v&&dvPaint(+p.dataset.p)),250)};
+  V.setZ=setZ;const mid=()=>{const [a,b]=[...P.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}};
+  const pt=(e,pg)=>{const r=pg.getBoundingClientRect(),k=10000/r.width;return [Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k)]};
+  const flush=()=>{raf=0;if(st)st.path.setAttribute('d',dvPen(st.x.d,st.x.w))};
+  const drop=()=>{if(st){st.path.remove();st=null}};
+  sc.addEventListener('pointerdown',e=>{if(e.target.closest('.dvx'))return;
+    const it=e.target.closest('.dvi.ed');
+    if(it&&!P.size){e.preventDefault();const x=V.items[+it.dataset.i],pg=it.closest('.dvp');if(V.sel!==+it.dataset.i){V.sel=+it.dataset.i;V.el.querySelectorAll('.dvi.ed').forEach(q=>q.classList.toggle('on',q===it))}drag={it,x,pg,z:!!e.target.closest('.dvz'),s:pt(e,pg),o:{...x},id:e.pointerId};sc.setPointerCapture(e.pointerId);return}
+    if(e.pointerType==='pen')V.pen=true;
+    if(V.tool!=='ink'&&e.pointerType!=='touch')return;
+    P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){drop();pin=mid();pin.z=V.z;return}
+    if(P.size>2||V.tool!=='ink'||(V.pen&&e.pointerType==='touch')||e.button)return;
+    const pg=e.target.closest('.dvp');if(!pg)return;e.preventDefault();try{sc.setPointerCapture(e.pointerId)}catch(x){}
+    const x={p:+pg.dataset.p,k:'ink',c:'b',w:36,d:pt(e,pg)},s=pg.querySelector('.dvk'),path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('fill',DVC[x.c]);s.appendChild(path);st={x,pg,path,id:e.pointerId};flush()});
+  sc.addEventListener('pointermove',e=>{
+    if(drag&&e.pointerId===drag.id){const [x,y]=pt(e,drag.pg),dx=x-drag.s[0],dy=y-drag.s[1],o=drag.o,H=V.pages[o.p].r*10000;
+      if(drag.z)drag.x.w=Math.max(500,Math.min(o.x+o.w,9800,o.w-dx)),drag.x.x=o.x+o.w-drag.x.w;else{drag.x.x=Math.max(0,Math.min(10000-o.w,o.x+dx));drag.x.y=Math.max(0,Math.min(H-600,o.y+dy))}
+      drag.it.style.left=drag.x.x/100+'%';drag.it.style.top=`calc(${drag.x.y/100}cqw)`;drag.it.style.width=drag.x.w/100+'%';if(drag.x.k==='text')drag.it.style.fontSize=(drag.x.w/1680).toFixed(3)+'cqw';return}
+    const q=P.get(e.pointerId);if(!q)return;
+    if(P.size===2&&pin){const a=mid();q.x=e.clientX;q.y=e.clientY;const b=mid();sc.scrollLeft-=b.x-a.x;sc.scrollTop-=b.y-a.y;setZ(pin.z*b.d/pin.d,b.x,b.y);return}
+    if(V.pen&&e.pointerType==='touch'&&V.tool==='ink'){sc.scrollLeft-=e.clientX-q.x;sc.scrollTop-=e.clientY-q.y}
+    q.x=e.clientX;q.y=e.clientY;
+    if(st&&e.pointerId===st.id){const E=e.getCoalescedEvents?e.getCoalescedEvents():[];(E.length?E:[e]).forEach(c=>{const [x,y]=pt(c,st.pg),d=st.x.d,n=d.length;if(d.length<6000&&Math.hypot(x-d[n-2],y-d[n-1])>=14)d.push(x,y)});if(!raf)raf=requestAnimationFrame(flush)}});
+  const up=e=>{if(drag&&e.pointerId===drag.id){drag.x.x=Math.round(drag.x.x);drag.x.y=Math.round(drag.x.y);drag.x.w=Math.round(drag.x.w);drag=null;return}
+    P.delete(e.pointerId);if(P.size<2)pin=null;if(st&&e.pointerId===st.id){if(e.type==='pointercancel')drop();else{const p=st.x.p;V.items.push(st.x);st=null;dvDraw(p);dvBar()}}};
+  sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+  sc.addEventListener('touchmove',e=>{if(V.tool==='ink'||drag||e.touches.length>1)e.preventDefault()},{passive:false});
+  sc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(V.z*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)}},{passive:false});
+  V.rs=()=>dvFit()}
+addEventListener('resize',()=>DV&&dvFit());
+/* الصفحة الظاهرة في منتصف الشاشة */
+function dvCur(){const r=DV.el.querySelector('.dvs').getBoundingClientRect(),m=r.top+r.height/2;let b=null,B=1e9;DV.el.querySelectorAll('.dvp').forEach(p=>{const q=p.getBoundingClientRect(),d=m<q.top?q.top-m:m>q.bottom?m-q.bottom:0;if(d<B){B=d;b=p}});const q=b.getBoundingClientRect(),k=10000/q.width;return {p:+b.dataset.p,x:(r.left+r.width/2-q.left)*k,y:(m-q.top)*k}}
+function dvPlace(x){const c=dvCur(),H=DV.pages[c.p].r*10000;x.p=c.p;x.x=Math.round(Math.max(200,Math.min(9800-x.w,c.x-x.w/2)));x.y=Math.round(Math.max(200,Math.min(H-2200,c.y-700)));DV.items.push(x);DV.sel=DV.items.length-1;DV.tool='view';dvDraw(x.p);dvBar()}
+/* ---------- لوحة التوقيع والنص ---------- */
+function dvSheet(h){const s=document.createElement('div');s.className='dvsh';s.innerHTML=`<div class="dvshb">${h}</div>`;DV.el.appendChild(s);return s}
+const dvUnsheet=()=>DV&&DV.el.querySelectorAll('.dvsh').forEach(x=>x.remove());
+function dvSign(){const s=dvSheet(`<h2>التوقيع</h2><p class="ctx">وقّع بإصبعك داخل الإطار، ثم اضغط «إضافة التوقيع».</p><div class="dvpad"><svg viewBox="0 0 1000 480"></svg><i></i></div><div class="dvr"><button type="button" class="btn" data-act="dvsok" disabled>إضافة التوقيع</button><button type="button" class="btn s" data-act="dvsclr">مسح</button><button type="button" class="btn s" data-act="dvx0">إلغاء</button></div>`);
+  const v=s.querySelector('svg'),pad=s.querySelector('.dvpad');let L=[],c=null,id=null;const pt=e=>{const r=v.getBoundingClientRect(),k=1000/r.width;return [Math.max(0,Math.min(1000,Math.round((e.clientX-r.left)*k))),Math.max(0,Math.min(480,Math.round((e.clientY-r.top)*k)))]};
+  s._L=()=>L;s._clr=()=>{L=[];v.innerHTML='';s.querySelector('[data-act=dvsok]').disabled=true};
+  pad.addEventListener('pointerdown',e=>{if(id!==null)return;e.preventDefault();id=e.pointerId;try{pad.setPointerCapture(id)}catch(x){}const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('fill',DVC.b);v.appendChild(p);c={p,d:pt(e)};p.setAttribute('d',dvPen(c.d,11))});
+  pad.addEventListener('pointermove',e=>{if(!c||e.pointerId!==id)return;const E=e.getCoalescedEvents?e.getCoalescedEvents():[];(E.length?E:[e]).forEach(q=>{const [x,y]=pt(q),n=c.d.length;if(n<4000&&Math.hypot(x-c.d[n-2],y-c.d[n-1])>=3)c.d.push(x,y)});c.p.setAttribute('d',dvPen(c.d,11))});
+  const up=e=>{if(!c||e.pointerId!==id)return;L.push(c.d);c=null;id=null;s.querySelector('[data-act=dvsok]').disabled=L.reduce((a,d)=>a+d.length,0)<16};pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);pad.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})}
+function dvSignOk(){const L=DV.el.querySelector('.dvsh')._L();let a=1e9,b=1e9,c=0,d=0;L.forEach(p=>{for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);c=Math.max(c,p[i]);b=Math.min(b,p[i+1]);d=Math.max(d,p[i+1])}});a-=12;b-=12;c+=12;d+=12;const k=1000/Math.max(c-a,(d-b)*1.2),h=Math.round((d-b)*k),ox=(1000-(c-a)*k)/2;
+  dvUnsheet();dvPlace({k:'sign',c:'b',w:2900,h:Math.max(120,h),sw:Math.round(Math.max(9,11*k)),d:L.map(p=>p.map((v,i)=>Math.round(i%2?(v-b)*k:(v-a)*k+ox)))})}
+function dvText(){dvSheet(`<h2>نص مطبوع</h2><div class="dvph">${['للاطلاع وإبداء الرأي','للدراسة والإفادة','لاتخاذ اللازم وفق الإجراءات','للحفظ'].map(x=>`<button type="button" class="btn s sm" data-act="dvphr">${x}</button>`).join('')}</div><label class="fl">نص التهميش<textarea id="dvtx" rows="3" maxlength="600"></textarea></label><div class="dvr"><button type="button" class="btn" data-act="dvtok">إضافة إلى المستند</button><button type="button" class="btn s" data-act="dvx0">إلغاء</button></div>`);$('#dvtx').focus()}
+/* ---------- الشرح المتحرك ---------- */
+const DVH=[['اكتب التهميش بإصبعك','اضغط «تهميش»، ثم اكتب على الورقة كما تكتب بالقلم. وعند الانتهاء اضغط «تم».',
+  '<path class="t" d="M300 96h-76M300 112h-150M300 128h-110"/><path id="dvg1" class="g" pathLength="1" d="M292 176c-10-22-26-18-24 0s-22 18-26 0-24-16-24 2-26 14-28-4-22-10-22 6-20 12-28-2"/><g class="h"><use href="#dvhand"/><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"><mpath href="#dvg1"/></animateMotion></g>'],
+ ['وقّع داخل الإطار','اضغط «توقيع» ووقّع داخل الإطار. يظهر توقيعك على المستند مع اسمك وصفتك والتاريخ، ويتحرك مثل التهميش.',
+  '<rect class="pdx" x="112" y="118" width="178" height="104" rx="8"/><path class="t" d="M132 196h138"/><path id="dvg2" class="g" pathLength="1" d="M160 184c22-48 44-60 48-40s-30 46-8 46 26-40 42-36-8 30 12 26 16-14 26-10"/><g class="h"><use href="#dvhand"/><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"><mpath href="#dvg2"/></animateMotion></g>'],
+ ['حرّكه وكبّره كما تريد','اسحب التهميش أو التوقيع بإصبعك إلى مكانه. ولتغيير حجمه اسحب الدائرة في الزاوية، أو اضغط + و −. وبإصبعين تكبّر الورقة نفسها.',
+  '<path class="t" d="M300 96h-76M300 112h-150M300 128h-110"/><g><path class="sgn" d="M0 0c14-26 22-30 24-20s-14 26-4 26 12-22 20-20-4 16 6 14 10-10 20-6"/><rect x="-10" y="-34" width="86" height="50" rx="4"/><circle cx="-10" cy="16" r="7" fill="#8C5A24"/><g class="h"><use href="#dvhand" x="34" y="0"/></g><animateTransform attributeName="transform" type="translate" values="205 170;205 170;130 205;130 205;205 170" keyTimes="0;.15;.6;.85;1" dur="3.4s" repeatCount="indefinite"/></g>'],
+ ['أحِل الورقة بتهميشك','اضغط «إحالة الورقة» واختر الإدارات، فتصلهم وعليها خطك وتوقيعك. وفي بقية المستندات يظهر زر «حفظ». الأصل يبقى محفوظاً كما ورد.',
+  '<path class="t" d="M300 96h-76M300 112h-150"/><path class="g st" d="M292 156c-10-22-26-18-24 0s-22 18-26 0-24-16-24 2-26 14-28-4"/><g><rect class="bt" x="130" y="196" width="140" height="40" rx="8"/><text x="200" y="222" text-anchor="middle">إحالة الورقة</text></g><g class="h"><g><use href="#dvhand"/><animateTransform attributeName="transform" type="translate" values="250 262;215 220;215 214;215 220;250 262" keyTimes="0;.4;.5;.6;1" dur="2.6s" repeatCount="indefinite"/></g></g>']];
+function dvHelp(i){i=i||0;const V=DV,[t,p,g]=DVH[i];let e=V.el.querySelector('.dvhl');if(!e){e=document.createElement('div');e.className='dvhl';V.el.appendChild(e)}
+  e.innerHTML=`<div class="dvhb"><svg viewBox="60 50 280 220" role="img" aria-label="${t}"><defs><g id="dvhand"><path d="M-6-2C-7-8 5-9 6-2L8 20 24 23C31 25 33 30 32 37L28 56C27 60 25 62 20 62H2C-3 62-6 60-9 56L-22 38C-25 33-18 28-13 32L-4 40Z"/></g></defs><rect class="pg" x="90" y="64" width="222" height="230" rx="3"/>${g}</svg><p class="dvst" aria-hidden="true">${DVH.map((_,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</p><h2>${t}</h2><p>${p}</p><div class="dvr"><button type="button" class="btn" data-act="dvhn" data-i="${i+1}">${i===DVH.length-1?'ابدأ':'التالي'}</button>${i<DVH.length-1?'<button type="button" class="btn s" data-act="dvhn" data-i="99">تخطي</button>':''}</div></div>`;e.querySelector('.btn').focus()}
+/* ---------- الحفظ ---------- */
+async function dvSave(q){const V=DV;if(!V||!V.items.length||V.sv)return false;dvGroup();V.sv=1;const b=V.el.querySelector('[data-act=dvsave]');if(b){b.disabled=true;b.textContent='جارٍ الحفظ…'}
+  try{if(SRV){const r=await api('marks',{doc:V.key,items:V.items});MK=r.marks}else{const u=cur();S.dmk=S.dmk||{};(S.dmk[V.key]=S.dmk[V.key]||[]).push({k:Date.now(),uid:u.id,un:u.name,ut:u.title,t:Date.now(),items:V.items,sg:V.items.some(x=>x.k==='sign'),ink:V.items.some(x=>x.k!=='sign')});addLog(V.items.some(x=>x.k==='sign')?'توقيع مستند':'تهميش على مستند','tender',V.o.name,'');save()}
+    V.items=[];V.tool='view';V.saved=1;if(DV===V){dvInfo();dvDrawAll();dvBar();if(!q)toast('حُفظ على المستند.')}
+    dvBack();return true}
+  catch(e){toast(e.message,'err');return false}finally{V.sv=0;if(DV===V&&V.items.length)dvBar()}}
+/* تحديث الشاشة خلف العارض دون إغلاقه */
+function dvBack(){document.querySelectorAll('[data-act=dv]').forEach(b=>{const h=mkBadge(b.dataset.k),o=b.matches('.lk')?b.parentElement.querySelector('.dvb'):b.querySelector('.dvb');if(o)o.remove();if(h)b.insertAdjacentHTML(b.matches('.lk')?'afterend':'beforeend',h)})}
+/* إحالة الورقة بتهميشها */
+function dvRefSheet(){const t=dvTd();if(!t)return;const i=tdInfo(t);dvSheet(`<h2>إحالة الورقة</h2><p class="ctx">تصل الورقة إلى الإدارات المحددة وعليها تهميشك وتوقيعك كما هما، وتتوقف المهلة القانونية${i.exp?' (انتهت المهلة، ويوثَّق ذلك)':''}. لا يمكن التعديل بعد الإحالة.</p><div class="dvdp">${Object.keys(DEPTS).map(d=>`<label><input type="checkbox" value="${d}" checked${d==='d1'?' disabled':''}><span>${esc(DEPTS[d])}${d==='d1'?'<small>تقود الدراسة</small>':''}</span></label>`).join('')}</div><div class="dvr"><button type="button" class="btn" data-act="dvrefok">تأكيد الإحالة</button><button type="button" class="btn s" data-act="dvx0">رجوع</button></div>`)}
+async function dvRefGo(){const V=DV,t=dvTd(),s=V.el.querySelector('.dvsh');if(!t||!s)return;const dp=[...s.querySelectorAll('input:checked')].map(x=>x.value),b=s.querySelector('[data-act=dvrefok]');b.disabled=true;b.textContent='جارٍ الإحالة…';
+  if(V.items.length&&!await dvSave(true)){b.disabled=false;b.textContent='تأكيد الإحالة';return}
+  const x=S.tenders.find(q=>q.id===t.id);if(!x||x.ref2)return dvClose(true);const i=tdInfo(x);x.ref2={by:me,t:Date.now(),depts:['d1',...dp.filter(d=>d!=='d1')],note:'حسب التهميش المدوَّن على كتاب الجهة المرفق.'};
+  addLog('التهميش والإحالة','tender',`${x.no} ← ${x.ref2.depts.map(d=>DEPTS[d]).join('، ')} (اليوم ${i.el}${i.inT?'':' — بعد انتهاء المهلة القانونية'})`,x.projectId,{ref:'tender:'+x.id});save();
+  dvClose(true);render();const o=document.createElement('button');o.dataset.act='tdopen';o.dataset.id=x.id;document.querySelector('#main').appendChild(o);o.click();o.remove();toast('أُحيلت الورقة بتهميشك، وأُوقفت المهلة القانونية.')}
+const dvRefBtn=t=>{const d=(t.docs||[]).find(x=>dvAble(x)&&mkOf(dKey(x)).length);return d?`<button type="button" class="btn dvcta" data-act="dv" data-k="${esc(dvReg(d))}">${dvI.ink} عرض الورقة بتهميش المدير العام</button>`:''};
+/* ---------- الطباعة ---------- */
+async function dvPrint(){const V=DV;if(!V.pages.length)return;toast('جارٍ تجهيز الطباعة…');let h='';const keep=V.items;V.items=[];
+  try{for(let i=0;i<V.pages.length;i++){const e=V.el.querySelector(`.dvp[data-p="${i}"]`);let c='';if(V.pdf){V.pages[i].pw=0;await dvPaint(i,1654);c=`<img src="${e.querySelector('canvas').toDataURL('image/jpeg',.9)}">`}else if(V.o.html){const a=e.querySelector('.a4').cloneNode(true);a.style.zoom='';c=a.outerHTML}else c=`<img src="${new URL(V.o.url,location.href).href}">`;
+     const r=V.pages[i].r,w=Math.min(210,296/r);h+=`<div class="dvpp"><div class="dvp" style="width:${w}mm;height:${(w*r).toFixed(2)}mm">${c}<div class="dvl">${dvLayer(i)}</div></div></div>`}}finally{V.items=keep}
+  const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;left:0;bottom:0';document.body.appendChild(f);const d=f.contentDocument;d.open();
+  d.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(V.o.name)}</title><style>${A4CSS}${document.getElementById('p9css')?document.getElementById('p9css').textContent:''}@page{size:A4;margin:0}html,body{margin:0;background:#fff!important}.dvpp{height:296.5mm;display:flex;justify-content:center;align-items:flex-start;break-after:page;overflow:hidden}.dvpp:last-child{break-after:auto}.dvp{margin:0!important;box-shadow:none!important;max-width:none!important}.dvp>img{width:100%;height:100%;display:block}.a4{margin:0!important;box-shadow:none!important}</style></head><body>${h}</body></html>`);d.close();
+  await Promise.all([...d.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));try{await d.fonts.ready}catch(e){}setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)},150)}
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-act]');if(!b||!me)return;const a=b.dataset.act;
+  if(a==='dv'){const d=DVD.get(b.dataset.k);if(!d)return;const u=d.fid?'/api/file/'+encodeURIComponent(d.fid):d.img||'';return dvOpen(b.dataset.k,{name:d.n,url:u,img:!!u&&(/^image\//.test(d.ty||'')||/\.(jpe?g|png|webp|gif)$/i.test(d.n)),html:u?'':dvSample(d)})}
+  if(a==='dvmemo'){const t=S.tenders.find(x=>x.id===b.dataset.id),m=t&&(t.memos||[]).find(x=>x.id===b.dataset.m);if(m)dvOpen('m:'+m.id,{name:`${m.no} — محضر اجتماع`,html:memoA4(t,m)});return}
+  if(!DV)return;
+  if(a==='dvclose')dvClose();
+  else if(a==='dvprint')dvPrint();
+  else if(a==='dvhelp')dvHelp();
+  else if(a==='dvhn'){const i=+b.dataset.i;if(i<DVH.length)return dvHelp(i);DV.el.querySelector('.dvhl').remove();if(!UIP.dvh){UIP.dvh=1;try{localStorage.setItem(UIK,JSON.stringify(UIP))}catch(e){}}}
+  else if(a==='dvtool'){const t=b.dataset.t;DV.ask=null;if(t==='ink'){if(DV.tool==='ink'){DV.tool='view';dvGroup()}else DV.tool='ink';dvBar()}else{DV.tool='view';dvBar();t==='sign'?dvSign():dvText()}}
+  else if(a==='dvsz')dvSize(+b.dataset.f);
+  else if(a==='dvref')dvRefSheet();
+  else if(a==='dvrefok')dvRefGo();
+  else if(a==='dvundo'){const x=DV.items.pop();if(x)dvDraw(x.p);dvBar()}
+  else if(a==='dvdel'){const i=+b.closest('.dvi').dataset.i,p=DV.items[i].p;DV.items.splice(i,1);DV.sel=DV.items.length-1;DV.pages.forEach((_,j)=>dvDraw(j));dvBar()}
+  else if(a==='dvsave')dvAsk(`يُحفظ ${DV.items.some(x=>x.k==='sign')?'التهميش والتوقيع':'التهميش'} على المستند باسمك ولا يمكن تعديله بعد الحفظ. هل تريد المتابعة؟`,'تأكيد الحفظ','رجوع',()=>dvSave());
+  else if(a==='dvyes'){const f=DV.ask.f;DV.ask=null;dvBar();f()}
+  else if(a==='dvno'){DV.ask=null;dvBar()}
+  else if(a==='dvx0')dvUnsheet();
+  else if(a==='dvsclr')DV.el.querySelector('.dvsh')._clr();
+  else if(a==='dvsok')dvSignOk();
+  else if(a==='dvphr'){const x=$('#dvtx');x.value=(x.value.trim()?x.value.trim()+'\n':'')+b.textContent;x.focus()}
+  else if(a==='dvtok'){const v=$('#dvtx').value.trim();if(!v)return $('#dvtx').focus();dvUnsheet();dvPlace({k:'text',c:'b',w:4200,t:v})}
+  else if(a==='dvwd'){const k=+b.dataset.m;dvAsk('يُسحب التهميش من المستند ويبقى السحب مسجَّلاً في سجل الإجراءات.','تأكيد السحب','رجوع',async()=>{try{if(SRV)MK=(await api('marks/withdraw',{k})).marks;else{S.dmk[DV.key]=S.dmk[DV.key].filter(x=>x.k!==k);save()}dvInfo();dvDrawAll();dvBack();toast('سُحب التهميش.')}catch(e){toast(e.message,'err')}})}});
+addEventListener('keydown',e=>{if(!DV||e.key!=='Escape')return;e.stopImmediatePropagation();if(DV.el.querySelector('.dvsh'))dvUnsheet();else if(DV.el.querySelector('.dvhl'))DV.el.querySelector('.dvhl').remove();else dvClose()},true);
+{const _o=sOut;sOut=function(m){dvClose(true);_o(m)}}
 
 applyUI();
 if(SRV)(async()=>{try{sLoad(await api('state'))}catch(e){me=null;if(e.net)LMSG=e.message}render()})();else render();
