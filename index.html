@@ -1166,6 +1166,41 @@ body.dark .vsw button[aria-pressed=true]:not(#x){background:#A06A2E!important;co
 body.dark .kb .kc:not(#x){background:#24221F!important}body.dark .kb .kd:not(#x){background:#1B1A18!important}
 body.dark .alert>span>b{color:#E3BC8A}
 </style>
+<style id="p11css">
+/* ===== صلاحيات الموظفين ===== */
+.pseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px;max-width:820px}
+.pseg button{min-height:52px;border:1px solid var(--bd);border-radius:var(--ct);background:var(--card);color:var(--nv);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 8px;line-height:1.4}.pseg small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.pseg [aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff}.pseg [aria-pressed=true] small{color:#F3E3CF}
+.plist{padding:0!important;overflow:hidden;max-width:820px}.plist .empty{margin:0;padding:24px}
+.psr{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--bd)}.psr input{flex:1;min-width:0;height:44px}.psr .btn{flex:none}
+.prw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:11px 14px;border:0;border-bottom:1px solid var(--rule);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;min-height:66px}
+.prw[hidden]{display:none}.prw:last-of-type{border-bottom:0}.prw:hover{background:var(--paper)}.prw.on{background:#F7EEE1}
+.prw:focus-visible,.plv button:focus-visible{outline:2px solid var(--pr);outline-offset:-2px}
+.pav{width:40px;height:40px;flex:none;border-radius:50%;background:#F1E5D3;color:#6F4519;display:grid;place-items:center;font-weight:700;font-size:13.5px;letter-spacing:1px}
+.ptx{flex:1;min-width:0}.ptx b{display:block;font-size:15px;line-height:1.5}.ptx small{display:block;color:var(--mut);font-size:13px}
+.prw>.b{flex:none}.pch{flex:none;width:8px;height:8px;border:solid #A8A39A;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.pck{flex:none;width:24px;height:24px;border:2px solid #B9AD9B;border-radius:6px;box-sizing:border-box;display:grid;place-items:center}.on>.pck{background:var(--pr);border-color:var(--pr)}.on>.pck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.pbar{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;box-sizing:border-box;margin-top:12px;padding:10px 14px;background:#211E1A;color:#fff;border-radius:var(--bx)}.pbar .btn{min-height:44px}.pbar .btn:disabled{opacity:.5}
+.pmy{max-width:820px}.pmy h2{font-size:16px;margin:4px 0 8px}.pmy ul{list-style:none;margin:0 0 16px;padding:0}.pmy li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}.pmy li:last-child{border:0}.pmy li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#ECE8E0;color:#6E665C}.pmy li.y i{background:#E3EEDA;color:#2F5719}.pmy li.n b{color:var(--mut);font-weight:500}.pmy small{display:block;color:var(--mut)}
+/* النافذة */
+.pmm form{display:block}.pmm fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}.pmm legend{font-weight:700;font-size:16.5px;padding:0;margin:0 0 10px}
+.pwho{display:flex;gap:12px;align-items:center;margin-bottom:16px}.pwho b{display:block;font-size:17px;line-height:1.5}.pwho small{color:var(--mut)}.pcp{margin-bottom:18px}
+.plv{display:grid;gap:8px}.plv.two{grid-template-columns:1fr 1fr}
+.plv button{display:flex;align-items:flex-start;gap:12px;text-align:start;padding:13px 14px;border:1.5px solid var(--bd);border-radius:var(--bx);background:var(--card);color:var(--nv);font:inherit;cursor:pointer;min-height:64px}
+.plv b{display:block;font-size:15.5px;line-height:1.5}.plv small{display:block;color:var(--mut);font-size:13.5px;line-height:1.6}
+.plv i{flex:none;width:20px;height:20px;margin-top:2px;border:2px solid #B9AD9B;border-radius:50%;box-sizing:border-box}
+.plv [aria-checked=true]{border-color:var(--pr);background:#FBF4EA}.plv [aria-checked=true] i{border:6px solid var(--pr)}
+.pdt{margin-top:10px}.pdt>summary{cursor:pointer;font-weight:600;color:var(--pr);padding:10px 2px;min-height:44px;box-sizing:border-box}
+.psw{border:1px solid var(--bd);border-radius:var(--bx);overflow:hidden}.psw label{position:relative;display:flex;align-items:center;gap:14px;padding:11px 14px;border-bottom:1px solid var(--rule);cursor:pointer}.psw label:last-child{border:0}.psw span{flex:1;min-width:0}.psw b{display:block;font-size:14.5px;line-height:1.5}.psw small{color:var(--mut);font-size:13px}
+.psw input{position:absolute;opacity:0;width:100%!important;height:100%!important;inset:0;margin:0;cursor:pointer}.psw i{flex:none;width:46px;height:27px;border-radius:14px;background:#C9C1B4;position:relative;transition:background .15s}.psw i::after{content:"";position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .15s}.psw input:checked+i{background:var(--pr)}.psw input:checked+i::after{transform:translateX(-19px)}.psw input:focus-visible+i{outline:2px solid var(--pr);outline-offset:2px}
+#pmsc{margin-top:10px}#pmsq{width:100%;box-sizing:border-box;height:46px;margin-bottom:8px}.pno{border:1px dashed var(--bd);border-radius:var(--bx);padding:14px;margin:0}
+.ptr{border:1px solid var(--bd);border-radius:var(--bx);overflow:hidden}.pm1+.pm1{border-top:1px solid var(--bd)}.ptr label{display:flex;gap:12px;align-items:center;padding:9px 14px;min-height:44px;box-sizing:border-box;cursor:pointer}.ptr input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--pr)}.ptr small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.ptr .l1{background:var(--paper);font-weight:700}.ptr .l2{padding-inline-start:30px}.ptr details{padding-inline-start:62px}.ptr summary{color:var(--mut);font-size:13.5px;padding:4px 0 10px;cursor:pointer}.ptr .l3{padding-inline-start:0;font-size:14px}.pm1[hidden],.pm2[hidden]{display:none}.ptr input:disabled+span{color:var(--mut)}
+.pft{position:sticky;bottom:-16px;background:var(--card);border-top:1px solid var(--bd);margin:0 -16px -16px;padding:12px 16px 16px;z-index:2}.pft p{margin:0 0 10px;font-size:14px;line-height:1.7}.pft p:empty,.pft .err:empty{display:none}.pft .err{margin:0 0 10px}.pft .btn{width:100%;min-height:50px}
+@media(max-width:760px){.pseg{grid-template-columns:1fr 1fr}.pbar{position:fixed;inset:auto 10px calc(74px + env(safe-area-inset-bottom,0px));margin:0}main:has(.pbar){padding-bottom:160px}.plv.two button{padding:12px 10px;gap:9px}.pft{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+body.dark .prw.on{background:#2C251B}body.dark .pav{background:#3A2E1E;color:#E3BC8A}body.dark .plv button,body.dark .pseg button{background:#1B1A18;color:#EFEBE4}body.dark .plv [aria-checked=true]{background:#2C251B;border-color:#C9924F}body.dark .plv [aria-checked=true] i{border-color:#C9924F}body.dark .pseg [aria-pressed=true]{background:#A06A2E}body.dark .pft,body.dark .ptr .l1{background:#1B1A18}body.dark .pdt>summary{color:#E3BC8A}body.dark .psw i{background:#4A453D}body.dark .psw input:checked+i{background:#C9924F}body.dark .pmy li i{background:#33302C;color:#C9C2B8}body.dark .pmy li.y i{background:#163A2B;color:#9BC46F}body.dark .pbar{background:#2C2822}
+.pmm .db{overflow-x:hidden}
+</style>
 </head>
 <body>
 <div id="login" hidden></div>
@@ -1312,7 +1347,7 @@ const APST=['بانتظار المستندات','بانتظار القرار','�
 const STL={project:PST,contract:CST,payment:PAYST,co:COST,violation:VST,log:RST,approval:APST,task:TST,users:['نشط','موقوف']};
 const STF={log:l=>rst(l),approval:c=>apInfo(c).k,task:k=>tSt(k)};
 const TL={user:'إدارة المستخدمين',auth:'الدخول والخروج',rename:'تعديل اسم كيان',assign:'صلاحيات المتابعة',deny:'إجراء خارج الصلاحية',approval:'دورة اعتماد العقد',ann:'إعلان داخلي',task:'تكليف'};
-const PL={users:'إدارة المستخدمين',log:'سجل الإجراءات',approval:'اعتماد العقود',task:'التكليفات',perms:'صلاحيات المتابعة',msgs:'المراسلات الداخلية',ann:'الإعلانات الإدارية'};
+const PL={users:'إدارة المستخدمين',log:'سجل الإجراءات',approval:'اعتماد العقود',task:'التكليفات',perms:'الصلاحيات',msgs:'المراسلات الداخلية',ann:'الإعلانات الإدارية'};
 const TONE={'نشط':'ok','موقوف':'bad','قيد التنفيذ':'info','سارٍ':'ok','مكتمل':'ok','قيد الاستلام':'info','متعثر':'bad','موقوف':'bad','قيد الفحص':'wa','قيد التدقيق':'wa','معتمدة':'ok','مصروفة':'ok','مرفوضة':'bad','معتمد':'ok','مرفوض':'bad','مفتوحة':'bad','قيد المعالجة':'wa','مغلقة':'ok','متوسطة':'wa','جسيمة':'bad','بانتظار المراجعة':'wa','تمت المراجعة':'ok','جديد':'info','منجز':'ok','متأخر':'bad','عاجل':'bad','مهم':'wa','تنبيه مبكر':'wa','ضمن المهلة':'info','للمتابعة':'wa','تمت المتابعة':'ok'};
 const bd=s=>`<span class="b b-${TONE[s]||'n'}">${esc(s)}</span>`;
 const TYPES={
@@ -1470,15 +1505,17 @@ const ent=id=>byId('entities',id)||{},min=id=>byId('ministries',id)||{},prj=id=>
 
 /* ===== طبقة الصلاحيات ===== */
 const isPriv=u=>u.role!=='staff';
+const hasSc=x=>!!x.wide||S.assignments.some(a=>a.userId===x.id);
 const hasP=(u,p)=>u.role==='staff'&&(u.perms||[]).includes(p);
-const can={create:(u,t)=>isPriv(u)||(hasP(u,'create')&&['payment','co','violation'].includes(t)),status:u=>isPriv(u)||hasP(u,'status'),exp:u=>isPriv(u)||hasP(u,'export'),users:u=>u.role==='gm'||u.role==='mgr',assign:u=>u.role==='mgr',review:u=>u.role==='sec'||u.role==='gm',approve:u=>u.role==='gm'||(u.role==='mgr'&&u.dept==='d1'),docs:u=>isPriv(u)||hasP(u,'docs'),ann:isPriv,task:u=>u.role==='mgr',rename:u=>u.role==='gm'||u.role==='mgr',arc:u=>u.role==='gm'||u.role==='mgr',del:u=>u.role==='gm',viewArc:isPriv};
+const can={create:(u,t)=>isPriv(u)||(hasP(u,'create')&&['payment','co','violation'].includes(t))||(t==='project'&&hasP(u,'project')),status:u=>isPriv(u)||hasP(u,'status'),exp:u=>isPriv(u)||hasP(u,'export'),users:u=>u.role==='gm'||u.role==='mgr',assign:u=>u.role==='mgr',review:u=>u.role==='sec'||u.role==='gm',approve:u=>u.role==='gm'||(u.role==='mgr'&&u.dept==='d1'),docs:u=>isPriv(u)||hasP(u,'docs'),ann:isPriv,task:u=>u.role==='mgr',rename:u=>u.role==='gm'||u.role==='mgr',arc:u=>u.role==='gm'||u.role==='mgr',del:u=>u.role==='gm',viewArc:isPriv};
 const LV={ministry:'الوزارة',entity:'الجهة',project:'المشروع'};
 const lvName=a=>a.level==='ministry'?min(a.targetId).name:a.level==='entity'?ent(a.targetId).name:prj(a.targetId).name;
 function scopeOf(u){
   if(isPriv(u))return null;
   const A=S.assignments.filter(a=>a.userId===u.id),P=new Set(),E=new Set(),M=new Set();
   for(const p of S.projects){const e=ent(p.entityId);
-    if(A.some(a=>(a.level==='project'&&a.targetId===p.id)||(a.level==='entity'&&a.targetId===e.id)||(a.level==='ministry'&&a.targetId===e.ministryId))){P.add(p.id);E.add(e.id);M.add(e.ministryId)}}
+    if(u.wide||A.some(a=>(a.level==='project'&&a.targetId===p.id)||(a.level==='entity'&&a.targetId===e.id)||(a.level==='ministry'&&a.targetId===e.ministryId))){P.add(p.id);E.add(e.id);M.add(e.ministryId)}}
+  if(u.wide){S.entities.forEach(e=>E.add(e.id));S.ministries.forEach(m=>M.add(m.id))}
   for(const a of A){
     if(a.level==='entity'){E.add(a.targetId);M.add(ent(a.targetId).ministryId)}
     if(a.level==='ministry'){M.add(a.targetId);S.entities.filter(e=>e.ministryId===a.targetId).forEach(e=>E.add(e.id))}}
@@ -1633,7 +1670,7 @@ function doPrint(){const u=cur(),ttl=$('#crumbs').textContent.replace(/\s+/g,' '
 /* ===== الواجهات ===== */
 const head=(t,sub,act)=>`<div class="hd"><div><h1>${t}</h1>${sub?`<p class="sub">${sub}</p>`:''}<div class="ctx">${scopeLine()}</div></div><div class="tr">${act||''}</div></div>`;
 function addBtn(t,ctx,lbl){const ok=can.create(cur(),t);ctx=ctx||{};return `<button class="btn${ok?'':' lock'}" data-act="add" data-t="${t}" data-m="${ctx.m||''}" data-e="${ctx.e||''}" data-p="${ctx.p||''}" data-c="${ctx.c||''}"${ok?'':' title="خارج صلاحيات دورك"'}>+ ${lbl||'إضافة '+TYPES[t].l}</button>`}
-const NAV=[['الرئيسية',[['dash','لوحة المتابعة'],['guide','دليل منظومة رصد']]],['التسلسل الهرمي',[['ministry','الوزارات'],['entity','الجهات التابعة'],['project','المشاريع']]],['الملفات التعاقدية',[['contract','العقود'],['approval','اعتماد العقود'],['payment','الدفعات'],['co','أوامر التعديل'],['violation','المخالفات']]],['الرقابة والمتابعة',[['log','سجل الإجراءات'],['perms','صلاحيات المتابعة'],['users','إدارة المستخدمين']]],['التواصل والتكليفات',[['msgs','المراسلات'],['ann','الإعلانات'],['task','التكليفات']]],['المتابعة الإدارية',[['daily','الأعمال اليومية'],['leave','الإجازات والغياب'],['warn','الإنذارات'],['holiday','العطل وتعليق العمل'],['seen','آخر ظهور']]]];
+const NAV=[['الرئيسية',[['dash','لوحة المتابعة'],['guide','دليل منظومة رصد']]],['التسلسل الهرمي',[['ministry','الوزارات'],['entity','الجهات التابعة'],['project','المشاريع']]],['الملفات التعاقدية',[['contract','العقود'],['approval','اعتماد العقود'],['payment','الدفعات'],['co','أوامر التعديل'],['violation','المخالفات']]],['الرقابة والمتابعة',[['log','سجل الإجراءات'],['perms','الصلاحيات'],['users','إدارة المستخدمين']]],['التواصل والتكليفات',[['msgs','المراسلات'],['ann','الإعلانات'],['task','التكليفات']]],['المتابعة الإدارية',[['daily','الأعمال اليومية'],['leave','الإجازات والغياب'],['warn','الإنذارات'],['holiday','العطل وتعليق العمل'],['seen','آخر ظهور']]]];
 function renderChrome(){
   const active=R.v==='list'?R.t:R.v==='project'?'project':R.v;
   $('#nav').innerHTML=NAV.map(([g,items])=>`<div class="navh">${g}</div>`+items.filter(([k])=>(k!=='users'||can.users(cur()))&&(k!=='seen'||can.seen(cur()))).map(([k,l])=>{const c=navCount(k);return `<button data-act="go" data-v="${k}" aria-current="${k===active}" title="${l}"><span class="nl">${ic(IK[k]||k)}<span class="nt">${l}</span></span><span class="c">${c===''?'':typeof c==='number'?num(c):c}</span></button>`}).join('')).join('');
@@ -1715,7 +1752,7 @@ function doLogout(){if(SRV){(async()=>{await SQ;try{await api('logout',{})}catch
 /* ===== إدارة المستخدمين والصلاحيات ===== */
 const uActs=r=>{const a=cur();if(!canMng(a,r))return '<span class="ctx" style="margin:0">—</span>';const self=r.id===a.id;
   return `<div class="uacts acts"><button class="btn s sm" data-act="uedit" data-id="${r.id}">${ic('edit')} تعديل</button><button class="btn s sm" data-act="upw" data-id="${r.id}" aria-label="إعادة تعيين كلمة مرور ${esc(r.name)}" title="إعادة تعيين كلمة المرور">${ic('key')}</button>${self?'':r.status==='نشط'?`<button class="btn s sm" data-act="ust" data-id="${r.id}">${ic('pause')} إيقاف</button>`:`<button class="btn s sm" data-act="ust" data-id="${r.id}">${ic('play')} تفعيل</button>`}</div>`};
-const uScope=r=>{if(r.role!=='staff')return '<span class="ctx" style="margin:0">شامل بحكم الدور</span>';const A=S.assignments.filter(a=>a.userId===r.id);return A.length?A.map(a=>`${LV[a.level]} «${esc(lvName(a))}»`).join('<br>'):bd('بلا نطاق')};
+const uScope=r=>{if(r.role!=='staff')return '<span class="ctx" style="margin:0">شامل بحكم الدور</span>';const A=S.assignments.filter(a=>a.userId===r.id);return r.wide?'كل الجهات':A.length?A.map(a=>`${LV[a.level]} «${esc(lvName(a))}»`).join('<br>'):bd('بلا نطاق')};
 function usersView(){const u=cur();
   if(!can.users(u))return head('إدارة المستخدمين والصلاحيات','')+`<div class="denied"><b>غير مصرح.</b> شاشة إدارة المستخدمين والصلاحيات متاحة للمدير العام ومديري الإدارات الفرعية فقط.</div>`;
   if(!COLS.users)COLS.users=[
@@ -1727,7 +1764,7 @@ function usersView(){const u=cur();
    {h:'آخر دخول',v:r=>r.last?ts(r.last):'<span class="ctx" style="margin:0">لم يدخل بعد</span>',s:r=>r.last||0,n:1},
    {h:'حالة الحساب',v:r=>bd(r.status),s:r=>r.status},
    {h:'الإجراءات',np:1,v:uActs,s:r=>0}];
-  const L=USERS.filter(x=>canMng(u,x)),act=L.filter(x=>x.status==='نشط').length,ns=L.filter(x=>x.role==='staff'&&x.status==='نشط'&&!S.assignments.some(a=>a.userId===x.id)).length;
+  const L=USERS.filter(x=>canMng(u,x)),act=L.filter(x=>x.status==='نشط').length,ns=L.filter(x=>x.role==='staff'&&x.status==='نشط'&&!hasSc(x)).length;
   return head(u.role!=='mgr'?'المستخدمون':`إدارة المستخدمين — ${DN[u.dept]}`,
     u.role!=='mgr'?'إنشاء الحسابات وتوزيع الأدوار والإدارات، وتحديث الصلاحيات ونطاقات المتابعة، وإيقاف الحسابات أو تفعيلها وإعادة تعيين كلمات المرور على مستوى الإدارة العامة كاملة.':`إدارة حسابات الموظفين الفنيين وأعضاء المتابعة في ${DN[u.dept]}: الإنشاء والتعديل، والصلاحيات ونطاق المتابعة، والإيقاف والتفعيل.`,
     `<button class="btn" data-act="unew">${ic('users')} مستخدم جديد</button>`)
@@ -1751,9 +1788,7 @@ function userDlg(id){const a=cur(),x=id?USERS.find(y=>y.id===id):null;
     <label class="fl">حالة الحساب<select name="account_status"${dis}>${['نشط','موقوف'].map(v=>`<option${(x?x.status:'نشط')===v?' selected':''}>${v}</option>`).join('')}</select></label></div>
    ${self?'<p class="ctx">لا يمكنك تغيير دورك أو إدارتك أو إيقاف حسابك بنفسك.</p>':''}
    <div id="u-rolep"></div>
-   <div id="u-staff"><h3 class="uh">مصفوفة الصلاحيات المخصصة</h3><p class="ctx" style="margin:0 0 8px">الاطلاع على بيانات نطاق المتابعة مكفول دائماً. حدّد الصلاحيات الإضافية:</p>
-    <div class="pm">${Object.entries(PERMS).map(([k,l])=>`<label><input type="checkbox" name="perm" value="${k}"${(x?(x.perms||[]):['export']).includes(k)?' checked':''}> ${l}</label>`).join('')}</div>
-    <h3 class="uh">نطاق المتابعة</h3><p class="ctx" style="margin:0 0 8px">اختيار الوزارة يشمل جهاتها ومشاريعها، واختيار الجهة يشمل مشاريعها.</p>${scopeTree(x)}</div>
+   <div id="u-staff"><p class="ctx">${x?`<button type="button" class="btn s" data-act="pmopen" data-id="${x.id}">تحديد صلاحيات الموظف</button>`:'بعد إنشاء الحساب، حدّد ما يستطيع الموظف فعله من صفحة «الصلاحيات».'}</p></div>
    <div class="err" id="uerr" role="alert"></div>
    <div class="tr" style="margin-top:6px"><button class="btn">${x?'حفظ التعديلات':'إنشاء المستخدم'}</button><button type="button" class="btn s" data-act="close">إلغاء</button></div></form>`,true);
   ufSync(ds);$('#usrF [name=full_name]').focus()}
@@ -1787,11 +1822,10 @@ function saveUser(f){const a=cur(),id=f.dataset.id,x=id?USERS.find(y=>y.id===id)
   const R2=role==='tech'||role==='mon'?'staff':role,D2=DEPTS[dept]||(dept==='sec'&&R2==='staff')?dept:undefined;
   if(!err.length)err.push(...uRules(x,R2,D2,st));
   if(err.length){E.innerHTML=err.map(esc).join('<br>');return}
-  const perms=R2==='staff'?fd.getAll('perm').map(String).filter(p=>PERMS[p]):[],sc=R2==='staff'?fd.getAll('sc').map(String).filter(v=>/^(ministry|entity|project):[\w-]+$/.test(v)):[],pl=p=>p.map(k=>PSH[k]).join('، ')||'اطلاع فقط';
+  const perms=R2==='staff'?(x&&x.perms||[]):[],sc=R2==='staff'?fd.getAll('sc').map(String).filter(v=>/^(ministry|entity|project):[\w-]+$/.test(v)):[],pl=p=>p.map(k=>PSH[k]).join('، ')||'اطلاع فقط';
   if(!x){const salt=SRV?'':newSalt(),n={id:'u'+Date.now().toString(36)+rnd(1000),name,username:un,role:R2,kind:R2==='staff'?role:undefined,dept:D2,title:titleFor(role,dept),status:st,...(SRV?{}:{salt,pw:pwHash(salt,pw)}),perms,created:Date.now(),by:me};
     USERS.push(n);addLog('إنشاء مستخدم','user',`${name} (${un}) — ${RL[role]} · ${DN[dept]} · الحساب ${st}`,'',{dept:D2,target:n.id});
-    if(R2==='staff')addLog('تحديث صلاحيات','user',`${name}: ${pl(perms)}`,'',{dept:D2,target:n.id});
-    setScope(n,sc);save();closeModal();render();toast(`أُنشئ حساب ${name} (${un}) ووُثّق في سجل المتابعة.`);return}
+    save();closeModal();render();toast(`أُنشئ حساب ${name} (${un}) ووُثّق في سجل المتابعة.`);return}
   const ch=[],or=rk(x),od=dk(x),rc=or!==role,dc=od!==dept,old=x.name;
   if(x.name!==name)ch.push(`الاسم: ${x.name} ← ${name}`);if(x.username!==un)ch.push(`اسم المستخدم: ${x.username} ← ${un}`);
   if(rc)ch.push(`الدور: ${RL[or]} ← ${RL[role]}`);if(dc)ch.push(`الإدارة: ${DN[od]} ← ${DN[dept]}`);
@@ -1799,7 +1833,7 @@ function saveUser(f){const a=cur(),id=f.dataset.id,x=id?USERS.find(y=>y.id===id)
   if(ch.length)addLog(rc||dc?'تعديل دور أو إدارة':'تعديل بيانات مستخدم','user',`${old}: ${ch.join('؛ ')}`,'',{dept:D2,target:x.id});
   const op=(x.perms||[]).slice().sort().join('،'),np=perms.slice().sort().join('،');x.perms=perms;
   if(op!==np)addLog('تحديث صلاحيات','user',`${name}: ${R2==='staff'?pl(perms):'صلاحيات الدور'}`,'',{dept:D2,target:x.id});
-  setScope(x,sc);
+  if(R2!=='staff'){setScope(x,[]);delete x.wide}
   if(st!==x.status){x.status=st;addLog(st==='نشط'?'تفعيل حساب':'إيقاف حساب','user',`${name} (${un})`,'',{dept:D2,target:x.id})}
   if(pw){x.salt=newSalt();x.pw=pwHash(x.salt,pw);x.fails=0;x.lockUntil=0;addLog('إعادة تعيين كلمة مرور','user',`${name} (${un})`,'',{dept:D2,target:x.id})}
   save();closeModal();render();toast(`حُفظت بيانات ${name}${ch.length||pw||op!==np?' ووُثّقت التعديلات في سجل المتابعة':''}.`)}
@@ -1820,7 +1854,7 @@ function dash(){
   const u=cur(),cs=D.contracts,ys=D.payments,os=D.cos,vs=D.violations;
   const apr=ys.filter(y=>y.status==='معتمدة'||y.status==='مصروفة'),pend=ys.filter(y=>y.status==='قيد التدقيق');
   const vc=s=>vs.filter(v=>v.status===s).length;
-  if(u.role==='staff'&&!D.ministries.length&&!actionQueue().length)return head('لوحة المتابعة','')+`<div class="denied"><b>لا يوجد نطاق متابعة مسند إليك.</b><br>يمنح ${esc(mgrName(u.dept))} (مدير ${DN[u.dept]}) صلاحيات المتابعة من شاشة «صلاحيات المتابعة». الأصل في المنظومة هو المنع، والاطلاع يُمنح صراحةً.</div>`;
+  if(u.role==='staff'&&!D.ministries.length&&!actionQueue().length)return head('لوحة المتابعة','')+`<div class="denied"><b>لم تُحدَّد صلاحياتك بعد.</b><br>يمنح ${esc(mgrName(u.dept))} (مدير ${DN[u.dept]}) صلاحياتك من شاشة «الصلاحيات».</div>`;
   const K=(v,cls,l,val,d,sp)=>`<button class="card kpi ${cls}" data-act="go" data-v="${v}"><span class="l">${l}</span><span class="v"><span>${val}</span>${sp||''}</span><span class="d">${d}</span></button>`;
   const ps=[...D.projects].sort((a,b)=>(b.status==='متعثر')-(a.status==='متعثر')||b.progress-a.progress);
   const lg=[...D.log].sort((a,b)=>b.t-a.t).slice(0,6);
@@ -2100,7 +2134,7 @@ function closePops(){OPENP=null;document.querySelectorAll('.panel:not([hidden])'
 /* البحث الشامل */
 function cmdItems(q){
   q=q.trim().toLowerCase();const u=cur(),L=[],A=(g,ico,t,sub,at)=>L.push({g,ico,t,sub,at});
-  const pages=[['dash','لوحة المتابعة'],['approval','اعتماد العقود'],['log','سجل الإجراءات'],['perms','صلاحيات المتابعة'],['msgs','المراسلات'],['ann','الإعلانات'],['task','التكليفات'],...(can.users(cur())?[['users','إدارة المستخدمين']]:[]),['daily','الأعمال اليومية'],['leave','الإجازات ومبررات الغياب'],['warn','الإنذارات'],['holiday','العطل وتعليق العمل'],...(can.seen(cur())?[['seen','آخر ظهور']]:[]),['guide','دليل منظومة رصد'],...Object.keys(TYPES).map(t=>[t,TYPES[t].pl])];
+  const pages=[['dash','لوحة المتابعة'],['approval','اعتماد العقود'],['log','سجل الإجراءات'],['perms','الصلاحيات'],['msgs','المراسلات'],['ann','الإعلانات'],['task','التكليفات'],...(can.users(cur())?[['users','إدارة المستخدمين']]:[]),['daily','الأعمال اليومية'],['leave','الإجازات ومبررات الغياب'],['warn','الإنذارات'],['holiday','العطل وتعليق العمل'],...(can.seen(cur())?[['seen','آخر ظهور']]:[]),['guide','دليل منظومة رصد'],...Object.keys(TYPES).map(t=>[t,TYPES[t].pl])];
   pages.forEach(([v,l])=>A('الصفحات',IK[v]||v,l,'انتقال',{act:'go',v}));
   D.ministries.forEach(m=>A('الوزارات','ministry',m.name,m.code||'',{act:'drill',t:'entity',m:m.id}));
   D.entities.forEach(e=>A('الجهات التابعة','entity',e.name,min(e.ministryId).name,{act:'drill',t:'project',m:e.ministryId,e:e.id}));
@@ -2136,7 +2170,7 @@ function actionQueue(){
   if(u.role==='gm'||(u.role==='mgr'&&u.dept==='d3')){const ps=D.payments.filter(y=>y.status==='قيد التدقيق');if(ps.length)P(500,'wa',num(ps.length),'دفعة',`دفعات قيد التدقيق بقيمة ${mny(sum(ps,y=>y.amount))}`,'تنتظر قرار الاعتماد أو الرفض','عرض',{act:'listf',t:'payment',s:'قيد التدقيق'})}
   if(u.role==='gm'||(u.role==='mgr'&&u.dept==='d2')){D.violations.filter(v=>v.severity==='جسيمة'&&v.status!=='مغلقة').forEach(v=>P(550,'bad','!','جسيمة',`مخالفة جسيمة: ${v.title||v.kind}`,`${prj(v.projectId).name} · ${v.status}`,'فتح المشروع',{act:'open',id:v.projectId,tab:'violation'}));
     D.projects.filter(p=>p.status==='متعثر').forEach(p=>P(520,'bad',num(p.progress)+'%','إنجاز',`مشروع متعثر: ${p.name}`,ent(p.entityId).name,'فتح الملف',{act:'open',id:p.id}))}
-  if(u.role==='mgr'){const st=AU().filter(x=>x.role==='staff'&&x.dept===u.dept&&!S.assignments.some(a=>a.userId===x.id));if(st.length)P(400,'info',num(st.length),'موظف',`موظفون بلا نطاق متابعة: ${st.map(x=>x.name).join('، ')}`,'امنحهم صلاحيات المتابعة لبدء العمل','منح الصلاحية',{act:'go',v:'perms'})}
+  if(u.role==='mgr'){const st=AU().filter(x=>x.role==='staff'&&x.dept===u.dept&&!hasSc(x));if(st.length)P(400,'info',num(st.length),'موظف',`موظفون لم تُحدَّد صلاحياتهم: ${st.map(x=>x.name).join('، ')}`,'حدّد ما يستطيع كل منهم فعله ليبدأ العمل','تحديد الصلاحيات',{act:'go',v:'perms'})}
   const fl=box('in').filter(m=>(m.flag||{})[me]==='للمتابعة'),un=box('in').filter(m=>!(m.read||{})[me]);
   if(fl.length||un.length)P(350,'info',num(fl.length+un.length),'رسالة',`مراسلات ${un.length?'غير مقروءة':''}${un.length&&fl.length?' و':''}${fl.length?'معلّمة للمتابعة':''}`,(un[0]||fl[0]).subj,'فتح البريد',{act:'nmsg',id:(un[0]||fl[0]).id});
   modQueue(u,P);
@@ -2327,7 +2361,7 @@ function cas(){
 }
 function submitForm(fd){
   const t=F.t,T=TYPES[t],c=F.ctx,r={},err=[];
-  if(!can.create(cur(),t)||(!isPriv(cur())&&!D.projects.some(p=>p.id===c.p))){closeModal();return deny('إنشاء هذا السجل خارج صلاحياتك أو نطاق متابعتك.',`محاولة إنشاء ${T.l}`)}
+  if(!can.create(cur(),t)||(!isPriv(cur())&&(t==='project'?!pmEnt(cur(),c.e):!D.projects.some(p=>p.id===c.p)))){closeModal();return deny('إنشاء هذا السجل خارج صلاحياتك أو نطاق متابعتك.',`محاولة إنشاء ${T.l}`)}
   for(const [k,l,ty,req] of T.f){if(ty==='file')continue;const v=(fd.get(k)||'').toString().trim();if(req&&v==='')err.push(`«${l}» حقل إلزامي`);r[k]=ty==='num'||ty==='sgn'?(v===''?0:+v):v;
     if(ty==='num'&&r[k]<0)err.push(`«${l}» لا يقبل قيمة سالبة`)}
   const need=[[],['m'],['m','e'],['m','e','p'],t==='violation'?['m','e','p']:['m','e','p','c']][T.d];
@@ -2816,7 +2850,7 @@ function leaveDlg(id){const v=S.leaves.find(x=>x.id===id),u=cur();if(!v||!leaveV
 
 /* ========== 5) دليل منظومة رصد ========== */
 const PMX=[['الاطلاع على بيانات الهرم والعقود',1,1,1,'ضمن النطاق الممنوح','ضمن النطاق الممنوح'],
- ['إنشاء الوزارات والجهات والمشاريع والعقود',1,1,1,0,0],
+ ['إنشاء الوزارات والجهات والمشاريع والعقود',1,1,1,'المشاريع بصلاحية','المشاريع بصلاحية'],
  ['إنشاء الدفعات وأوامر التعديل والمخالفات',1,1,1,'بصلاحية «إنشاء»','بصلاحية «إنشاء»'],
  ['تعديل الحالات',1,1,1,'بصلاحية «الحالات»','بصلاحية «الحالات»'],
  ['تعديل الأسماء (إعادة التسمية)',1,0,1,0,0],
@@ -2825,7 +2859,7 @@ const PMX=[['الاطلاع على بيانات الهرم والعقود',1,1,1
  ['قرار اعتماد العقود',1,0,'مدير فحص العقود',0,0],
  ['مراجعة سجل الإجراءات',1,1,0,0,0],
  ['إدارة المستخدمين',1,0,'منسوبو إدارته',0,0],
- ['منح صلاحيات المتابعة',0,0,'منسوبو إدارته',0,0],
+ ['تحديد صلاحيات الموظفين',1,'منسوبو الأمانة','منسوبو إدارته',0,0],
  ['إصدار التكليفات',0,0,'منسوبو إدارته','تنفيذ وتحديث','تنفيذ وتحديث'],
  ['نشر الإعلانات',1,1,1,0,0],
  ['التصدير والطباعة الرسمية',1,1,1,'بصلاحية «التصدير»','بصلاحية «التصدير»'],
@@ -2858,7 +2892,7 @@ function guideView(){const u=cur(),me3=rk(u),M=k=>USERS.find(x=>x.role==='mgr'&&
   <details><summary>من يطّلع على أعمالي اليومية؟</summary><p>مدير إدارتك الفرعية (للاعتماد أو الإعادة مع تعليق)، والأمانة الإدارية، والمدير العام. لا يطّلع عليها زملاؤك.</p></details>
   <details><summary>من يراجع طلب الإجازة؟</summary><p>طلبات الموظفين الفنيين وأعضاء المتابعة يبت فيها مدير الإدارة الفرعية أو الأمانة الإدارية أو المدير العام، وطلبات المدراء يبت فيها المدير العام أو الأمانة الإدارية. يُسجَّل كل قرار في سجل المتابعة.</p></details>
   <details><summary>ماذا يعني الإقرار بالإنذار؟</summary><p>يؤكد الإقرار أنك اطّلعت على الإنذار واستلمته، ولا يعني الموافقة على مضمونه؛ ويمكنك إرفاق رد مكتوب يُحفظ مع الإنذار.</p></details>
-  <details><summary>لماذا لا أرى بعض المشاريع؟</summary><p>يطّلع الموظف الفني وعضو المتابعة على ما يمنحه مدير إدارته من صلاحيات متابعة (وزارة أو جهة أو مشروع) من شاشة «صلاحيات المتابعة».</p></details></section>`;
+  <details><summary>لماذا لا أرى بعض المشاريع؟</summary><p>يطّلع الموظف الفني وعضو المتابعة على ما يمنحه مدير إدارته من شاشة «الصلاحيات»: كل الجهات، أو وزارات وجهات ومشاريع محددة.</p></details></section>`;
 }
 const MODV={daily:dailyView,holiday:holidayView,seen:seenView,warn:warnView,leave:leaveView};
 
@@ -3035,8 +3069,9 @@ const tdLate=t=>Math.max(0,days(t.letter,xDay(t.entryAt)));
 const tdEnt=t=>prj(t.projectId).entityId;
 const tdBadge=t=>{const i=tdInfo(t);return `<span class="b b-${i.tone}">${esc(i.txt)}</span>`+(i.stop?'':`<div class="bar" title="المنقضي ${num(i.el)} من ${num(TD_LIMIT)} يوماً"><i class="${i.tone}" style="width:${Math.min(100,Math.max(0,i.el)/TD_LIMIT*100)}%"></i></div>`)};
 /* من يقيّد العطاء: المدير العام، الأمانة الإدارية، مدراء الإدارات، والعضو الذي منحه مدير إدارته صلاحية فتح العطاءات لجهات محددة */
-const tdCanReg=(u,eId)=>u.role==='gm'||u.role==='sec'||u.role==='mgr'||(u.role==='staff'&&(u.tenderEnt||[]).length>0&&(!eId||(u.tenderEnt||[]).includes(eId)));
-const tdProjects=u=>u.role==='staff'?S.projects.filter(p=>(u.tenderEnt||[]).includes(p.entityId)&&!isArc('project',p)):S.projects.filter(p=>!isArc('project',p));
+const tdCanReg=(u,eId)=>u.role==='gm'||u.role==='sec'||u.role==='mgr'||(u.role==='staff'&&(((u.tenderEnt||[]).length>0&&(!eId||(u.tenderEnt||[]).includes(eId)))||(hasP(u,'tender')&&(!eId||scopeOf(u).E.has(eId)))));
+const pmEnt=(u,e)=>!!u.wide||S.assignments.some(a=>a.userId===u.id&&((a.level==='entity'&&a.targetId===e)||(a.level==='ministry'&&a.targetId===ent(e).ministryId)));
+const tdProjects=u=>u.role==='staff'?S.projects.filter(p=>((u.tenderEnt||[]).includes(p.entityId)||(hasP(u,'tender')&&scopeOf(u).P.has(p.id)))&&!isArc('project',p)):S.projects.filter(p=>!isArc('project',p));
 function tdVis(t,u){if(isPriv(u))return true;const sc=scopeOf(u);return t.entryBy===u.id||t.assignee===u.id||(u.tenderEnt||[]).includes(tdEnt(t))||sc.P.has(t.projectId)}
 const tdCanRefer=u=>u.role==='gm';
 const tdCanDecide=u=>u.role==='mgr'&&u.dept==='d1';
@@ -3082,7 +3117,7 @@ function tenderView(){
   (warn.length?`<div class="alert wa"><span><b>${num(warn.length)} ${warn.length===1?'عطاء بلغ':'عطاءات بلغت'} اليوم ${num(TD_WARN)} من المهلة القانونية دون تهميش وإحالة:</b> ${warn.map(([t,i])=>`${esc(t.no)} (${esc(i.txt)})`).join('، ')}</span>${tdCanRefer(u)?`<button class="btn dg sm" data-act="tdopen" data-id="${warn[0][0].id}">التهميش والإحالة</button>`:''}</div>`:'')+
   `<div class="kpis">${TDST.map(s=>kp(s,n(s),s==='انتهت المهلة القانونية'||s==='مرفوض'?'bad':s==='بانتظار التهميش والإحالة'?'wa':s==='موافق عليه'?'ok':'',{act:'mkf',k:'tender',s})).join('')}</div>`+
   `<section class="pnl" style="margin-bottom:14px"><div class="ph"><span>الخط الزمني للمهلة القانونية — عطاءات بانتظار التهميش والإحالة</span><span class="ctx" style="margin:0">الخط العمودي = اليوم ${num(TD_LIMIT)}</span></div><div class="pb">${tdTimeline(pend)}</div></section>`+
-  (u.role==='mgr'?tpCard(u):u.role==='staff'?`<p class="ctx" style="margin:-4px 0 12px">${ic('lock')} ${(u.tenderEnt||[]).length?`مُنحت صلاحية فتح العطاءات على: ${(u.tenderEnt||[]).map(e=>esc(ent(e).name)).join('، ')}.`:`لم يمنحك ${esc(mgrName(u.dept))} صلاحية فتح العطاءات بعد.`}</p>`:'')+
+  (u.role==='staff'&&!tdCanReg(u)?`<p class="ctx" style="margin:-4px 0 12px">${ic('lock')} فتح العطاءات غير مفعّل لك. يفعّله ${esc(mgrName(u.dept))} من صفحة الصلاحيات.</p>`:'')+
   table('tender',L,{sort:{h:'المهلة القانونية',dir:-1}})}
 
 /* نموذج قيد العطاء */
@@ -3864,6 +3899,41 @@ body.dark .vsw button[aria-pressed=true]:not(#x){background:#A06A2E!important;co
 body.dark .kb .kc:not(#x){background:#24221F!important}body.dark .kb .kd:not(#x){background:#1B1A18!important}
 body.dark .alert>span>b{color:#E3BC8A}
 </style>
+<style id="p11css">
+/* ===== صلاحيات الموظفين ===== */
+.pseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px;max-width:820px}
+.pseg button{min-height:52px;border:1px solid var(--bd);border-radius:var(--ct);background:var(--card);color:var(--nv);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 8px;line-height:1.4}.pseg small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.pseg [aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff}.pseg [aria-pressed=true] small{color:#F3E3CF}
+.plist{padding:0!important;overflow:hidden;max-width:820px}.plist .empty{margin:0;padding:24px}
+.psr{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--bd)}.psr input{flex:1;min-width:0;height:44px}.psr .btn{flex:none}
+.prw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:11px 14px;border:0;border-bottom:1px solid var(--rule);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;min-height:66px}
+.prw[hidden]{display:none}.prw:last-of-type{border-bottom:0}.prw:hover{background:var(--paper)}.prw.on{background:#F7EEE1}
+.prw:focus-visible,.plv button:focus-visible{outline:2px solid var(--pr);outline-offset:-2px}
+.pav{width:40px;height:40px;flex:none;border-radius:50%;background:#F1E5D3;color:#6F4519;display:grid;place-items:center;font-weight:700;font-size:13.5px;letter-spacing:1px}
+.ptx{flex:1;min-width:0}.ptx b{display:block;font-size:15px;line-height:1.5}.ptx small{display:block;color:var(--mut);font-size:13px}
+.prw>.b{flex:none}.pch{flex:none;width:8px;height:8px;border:solid #A8A39A;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.pck{flex:none;width:24px;height:24px;border:2px solid #B9AD9B;border-radius:6px;box-sizing:border-box;display:grid;place-items:center}.on>.pck{background:var(--pr);border-color:var(--pr)}.on>.pck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.pbar{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:820px;box-sizing:border-box;margin-top:12px;padding:10px 14px;background:#211E1A;color:#fff;border-radius:var(--bx)}.pbar .btn{min-height:44px}.pbar .btn:disabled{opacity:.5}
+.pmy{max-width:820px}.pmy h2{font-size:16px;margin:4px 0 8px}.pmy ul{list-style:none;margin:0 0 16px;padding:0}.pmy li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}.pmy li:last-child{border:0}.pmy li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#ECE8E0;color:#6E665C}.pmy li.y i{background:#E3EEDA;color:#2F5719}.pmy li.n b{color:var(--mut);font-weight:500}.pmy small{display:block;color:var(--mut)}
+/* النافذة */
+.pmm form{display:block}.pmm fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}.pmm legend{font-weight:700;font-size:16.5px;padding:0;margin:0 0 10px}
+.pwho{display:flex;gap:12px;align-items:center;margin-bottom:16px}.pwho b{display:block;font-size:17px;line-height:1.5}.pwho small{color:var(--mut)}.pcp{margin-bottom:18px}
+.plv{display:grid;gap:8px}.plv.two{grid-template-columns:1fr 1fr}
+.plv button{display:flex;align-items:flex-start;gap:12px;text-align:start;padding:13px 14px;border:1.5px solid var(--bd);border-radius:var(--bx);background:var(--card);color:var(--nv);font:inherit;cursor:pointer;min-height:64px}
+.plv b{display:block;font-size:15.5px;line-height:1.5}.plv small{display:block;color:var(--mut);font-size:13.5px;line-height:1.6}
+.plv i{flex:none;width:20px;height:20px;margin-top:2px;border:2px solid #B9AD9B;border-radius:50%;box-sizing:border-box}
+.plv [aria-checked=true]{border-color:var(--pr);background:#FBF4EA}.plv [aria-checked=true] i{border:6px solid var(--pr)}
+.pdt{margin-top:10px}.pdt>summary{cursor:pointer;font-weight:600;color:var(--pr);padding:10px 2px;min-height:44px;box-sizing:border-box}
+.psw{border:1px solid var(--bd);border-radius:var(--bx);overflow:hidden}.psw label{position:relative;display:flex;align-items:center;gap:14px;padding:11px 14px;border-bottom:1px solid var(--rule);cursor:pointer}.psw label:last-child{border:0}.psw span{flex:1;min-width:0}.psw b{display:block;font-size:14.5px;line-height:1.5}.psw small{color:var(--mut);font-size:13px}
+.psw input{position:absolute;opacity:0;width:100%!important;height:100%!important;inset:0;margin:0;cursor:pointer}.psw i{flex:none;width:46px;height:27px;border-radius:14px;background:#C9C1B4;position:relative;transition:background .15s}.psw i::after{content:"";position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .15s}.psw input:checked+i{background:var(--pr)}.psw input:checked+i::after{transform:translateX(-19px)}.psw input:focus-visible+i{outline:2px solid var(--pr);outline-offset:2px}
+#pmsc{margin-top:10px}#pmsq{width:100%;box-sizing:border-box;height:46px;margin-bottom:8px}.pno{border:1px dashed var(--bd);border-radius:var(--bx);padding:14px;margin:0}
+.ptr{border:1px solid var(--bd);border-radius:var(--bx);overflow:hidden}.pm1+.pm1{border-top:1px solid var(--bd)}.ptr label{display:flex;gap:12px;align-items:center;padding:9px 14px;min-height:44px;box-sizing:border-box;cursor:pointer}.ptr input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--pr)}.ptr small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.ptr .l1{background:var(--paper);font-weight:700}.ptr .l2{padding-inline-start:30px}.ptr details{padding-inline-start:62px}.ptr summary{color:var(--mut);font-size:13.5px;padding:4px 0 10px;cursor:pointer}.ptr .l3{padding-inline-start:0;font-size:14px}.pm1[hidden],.pm2[hidden]{display:none}.ptr input:disabled+span{color:var(--mut)}
+.pft{position:sticky;bottom:-16px;background:var(--card);border-top:1px solid var(--bd);margin:0 -16px -16px;padding:12px 16px 16px;z-index:2}.pft p{margin:0 0 10px;font-size:14px;line-height:1.7}.pft p:empty,.pft .err:empty{display:none}.pft .err{margin:0 0 10px}.pft .btn{width:100%;min-height:50px}
+@media(max-width:760px){.pseg{grid-template-columns:1fr 1fr}.pbar{position:fixed;inset:auto 10px calc(74px + env(safe-area-inset-bottom,0px));margin:0}main:has(.pbar){padding-bottom:160px}.plv.two button{padding:12px 10px;gap:9px}.pft{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+body.dark .prw.on{background:#2C251B}body.dark .pav{background:#3A2E1E;color:#E3BC8A}body.dark .plv button,body.dark .pseg button{background:#1B1A18;color:#EFEBE4}body.dark .plv [aria-checked=true]{background:#2C251B;border-color:#C9924F}body.dark .plv [aria-checked=true] i{border-color:#C9924F}body.dark .pseg [aria-pressed=true]{background:#A06A2E}body.dark .pft,body.dark .ptr .l1{background:#1B1A18}body.dark .pdt>summary{color:#E3BC8A}body.dark .psw i{background:#4A453D}body.dark .psw input:checked+i{background:#C9924F}body.dark .pmy li i{background:#33302C;color:#C9C2B8}body.dark .pmy li.y i{background:#163A2B;color:#9BC46F}body.dark .pbar{background:#2C2822}
+.pmm .db{overflow-x:hidden}
+</style>
 </head><body>${html}</body></html>`);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('تعذّرت الطباعة في هذا العرض.','err')}setTimeout(()=>f.remove(),2000)},300)}
 function a4Fit(){const w=document.querySelector('#modal .a4wrap');if(!w)return;const k=Math.min(1,(w.clientWidth-34)/794);w.querySelectorAll('.a4').forEach(p=>p.style.zoom=k)}
@@ -4196,7 +4266,7 @@ const HUBS=[
  ['hm','الجهات والمشاريع','project',[['project','المشاريع'],['entity','الجهات التابعة'],['ministry','الوزارات']]],
  ['ht','التواصل والتكليفات','msgs',[['msgs','المراسلات'],['task','التكليفات'],['ann','الإعلانات'],['report','البلاغات']]],
  ['hs','شؤون الموظفين','daily',[['daily','الأعمال اليومية'],['leave','الإجازات والغياب'],['eval','تقييم الأداء'],['warn','الإنذارات'],['holiday','العطل'],['seen','آخر ظهور']]],
- ['hr','التقارير والإدارة','annual',[['annual','الملخص السنوي'],['log','سجل الإجراءات'],['perms','صلاحيات المتابعة'],['users','المستخدمون']]],
+ ['hr','التقارير والإدارة','annual',[['annual','الملخص السنوي'],['log','سجل الإجراءات'],['perms','الصلاحيات'],['users','المستخدمون']]],
  ['guide','الدليل','guide',[['guide','دليل المنظومة']]]];
 /* العدّاد في القائمة لما يحتاج إجراءً فقط، لا لعدد السجلات */
 const XACT=new Set(['approval','tender','msgs','ann','task','report','daily','leave','eval','warn','holiday']);
@@ -4561,6 +4631,84 @@ new MutationObserver(()=>xUp(document)).observe(document.body,{childList:true,su
 {const _p=xPolish;xPolish=function(){_p();const m=$('#main');if(!m)return;
   m.querySelectorAll('.kpi .d').forEach(d=>{if(!d.querySelector('.b')||d.querySelector('.xn'))return;[...d.querySelectorAll('.b')].forEach(b=>{const t=b.nextSibling;if(!t||t.nodeType!==3)return;const n=t.textContent.replace(/\u00a0/g,' ').trim();if(!/^\d[\d,]*$/.test(n))return;const s=document.createElement('span');s.className='xn';b.before(s);s.append(b,' '+n);t.remove()})});
   m.querySelectorAll('.meta b').forEach(b=>{if(!b.children.length&&/\d{4}-\d\d-\d\d ← /.test(b.textContent))b.innerHTML=esc(b.textContent).replace(/(\d{4}-\d\d-\d\d)/g,'<bdi style="white-space:nowrap">$1</bdi>')})}}
+/* =====================================================================
+   صلاحيات الموظفين: يحددها مدير الإدارة لموظفيه من شاشة واحدة
+   ===================================================================== */
+const PMO=[['create','إضافة الدفعات وأوامر التعديل والمخالفات','يسجّلها على العقود التي ضمن نطاقه'],['docs','استلام مستندات العقود وإرفاقها','في دورة اعتماد العقد'],['tender','فتح العطاءات','يقيّد العطاء ويحيله إلى المدير العام'],['project','إضافة المشاريع','على الجهات التي ضمن نطاقه'],['status','تعديل حالات السجلات','مثل نقل المخالفة إلى «مغلقة»'],['export','الطباعة والتصدير','طباعة التقارير وتصديرها إلى Excel']];
+const PLV=[['r','اطلاع فقط','يرى البيانات ضمن نطاقه، ولا يضيف ولا يعدّل',[]],['w','إدخال ومتابعة','يضيف الدفعات والمخالفات والمستندات، ويطبع',['create','docs','export']],['f','صلاحية كاملة','كل ما سبق، مع فتح العطاءات وإضافة المشاريع وتعديل الحالات',PMO.map(x=>x[0])]];
+Object.assign(PSH,{create:'إضافة الدفعات والمخالفات',docs:'استلام المستندات',tender:'فتح العطاءات',project:'إضافة المشاريع'});
+const canPerm=(a,t)=>!!t&&t.role==='staff'&&(a.role==='gm'||a.role==='admin'||(a.role==='mgr'&&t.dept===a.dept)||(a.role==='sec'&&t.dept==='sec'));
+const pmA=x=>S.assignments.filter(a=>a.userId===x.id);
+const pmNew=x=>!hasSc(x)&&!(x.perms||[]).length;
+const pmKey=p=>{const s=[...p].sort().join();const l=PLV.find(l=>[...l[3]].sort().join()===s);return l?l[0]:'c'};
+const pmName=p=>{const k=pmKey(p);return k==='c'?'مخصصة':PLV.find(l=>l[0]===k)[1]};
+const pmScope=x=>{if(x.wide)return 'كل الجهات';const A=pmA(x),n=l=>A.filter(a=>a.level===l).length,W=[];if(n('ministry'))W.push(n('ministry')===1?'وزارة واحدة':n('ministry')===2?'وزارتان':num(n('ministry'))+' وزارات');if(n('entity'))W.push(n('entity')===1?'جهة واحدة':n('entity')===2?'جهتان':num(n('entity'))+' جهات');if(n('project'))W.push(n('project')===1?'مشروع واحد':n('project')===2?'مشروعان':num(n('project'))+' مشاريع');return W.join(' و')||'بلا نطاق'};
+const pmTeam=(u,d)=>AU().filter(x=>canPerm(u,x)&&(!d||x.dept===d)).sort((a,b)=>pmNew(b)-pmNew(a)||a.name.localeCompare(b.name,'ar'));
+const PM={d:'',multi:false,sel:new Set(),f:'all'};
+const pmAv=x=>`<span class="pav" aria-hidden="true">${esc(ini(x.name))}</span>`;
+function pmRow(x){const n=pmNew(x),k=pmKey(x.perms||[]),on=PM.sel.has(x.id);return `<button type="button" class="prw${on?' on':''}" data-act="${PM.multi?'pmsel':'pmopen'}" data-id="${x.id}" data-n="${esc(x.name)}" data-w="${n?1:0}"${PM.multi?` role="checkbox" aria-checked="${on}"`:''}>${PM.multi?'<i class="pck" aria-hidden="true"></i>':pmAv(x)}<span class="ptx"><b>${esc(x.name)}</b><small>${n?esc(x.title||''):esc(pmScope(x))}</small></span><span class="b ${n?'b-wa':k==='r'?'b-n':k==='c'?'b-info':'b-ok'}">${n?'لم تُحدَّد':pmName(x.perms||[])}</span>${PM.multi?'':'<i class="pch" aria-hidden="true"></i>'}</button>`}
+perms=function(){const u=cur();if(u.role==='staff')return pmMine(u);
+  const DP=u.role==='mgr'?[u.dept]:u.role==='sec'?['sec']:[...Object.keys(DEPTS),'sec'];if(!DP.includes(PM.d))PM.d=DP[0];const T=pmTeam(u,PM.d),w=T.filter(pmNew).length;PM.sel.forEach(i=>{if(!T.some(x=>x.id===i))PM.sel.delete(i)});
+  return head('صلاحيات الموظفين',DP.length>1?'حدّد لكل موظف ما يستطيع فعله، وعلى أي الجهات.':`${DN[PM.d]}: حدّد لكل موظف ما يستطيع فعله، وعلى أي الجهات.`,T.length?`<button class="btn s" data-act="pmmulti" aria-pressed="${PM.multi}">${PM.multi?'إلغاء التحديد':'تحديد مجموعة'}</button>`:'')
+  +(DP.length>1?`<div class="pseg" role="group" aria-label="الإدارة">${DP.map(d=>`<button type="button" data-act="pmdept" data-d="${d}" aria-pressed="${d===PM.d}">${esc((DN[d]||d).replace('إدارة ',''))}<small>${num(pmTeam(u,d).length)}</small></button>`).join('')}</div>`:'')
+  +(!T.length?'<div class="card empty">لا يوجد موظفون في هذه الإدارة.</div>':`${w?`<div class="alert wa"><span><b>${w===1?'موظف واحد لم تُحدَّد صلاحياته':w===2?'موظفان لم تُحدَّد صلاحياتهما':num(w)+(w<11?' موظفين':' موظفاً')+' لم تُحدَّد صلاحياتهم'}.</b> لا يرى الموظف أي بيانات قبل تحديدها. يمكنك اختيارهم دفعة واحدة من «تحديد مجموعة».</span></div>`:''}
+  <section class="card plist"><div class="psr"><input type="search" id="pmq" placeholder="ابحث باسم الموظف" aria-label="بحث باسم الموظف">${PM.multi?`<button type="button" class="btn s" data-act="pmall">${PM.sel.size===T.length?'إلغاء الكل':'اختيار الكل'}</button>`:''}</div>${T.map(pmRow).join('')}<p class="empty" id="pmno" hidden>لا يوجد موظف بهذا الاسم.</p></section>`)
+  +(PM.multi?`<div class="pbar"><b>${PM.sel.size?PM.sel.size===1?'موظف واحد':PM.sel.size===2?'موظفان':num(PM.sel.size)+(PM.sel.size<11?' موظفين':' موظفاً'):'اختر الموظفين'}</b><button type="button" class="btn" data-act="pmgo"${PM.sel.size?'':' disabled'}>تحديد الصلاحيات</button></div>`:'')};
+const pmYes=(ok,t,d)=>`<li class="${ok?'y':'n'}"><i aria-hidden="true">${ok?'✓':'–'}</i><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span></li>`;
+function pmMine(u){const p=u.perms||[],m=mgrName(u.dept);return head('صلاحياتي',`يحددها ${esc(m)}.`)+(pmNew(u)?`<div class="alert wa"><span><b>لم تُحدَّد صلاحياتك بعد.</b> راجع ${esc(m)} لتحديدها.</span></div>`:'')
+  +`<section class="card pmy"><h2>ما تستطيع فعله</h2><ul>${pmYes(hasSc(u),'الاطلاع على البيانات ضمن نطاقك')}${PMO.map(([k,t,d])=>pmYes(p.includes(k),t,d)).join('')}</ul><h2>نطاقك</h2><p>${u.wide?'كل الجهات والمشاريع.':pmA(u).length?pmA(u).map(a=>`<span class="chip">${LV[a.level]}: ${esc(lvName(a))}</span>`).join(' '):'لا توجد جهات محددة لك.'}</p></section>`}
+/* ---------- نافذة التحديد ---------- */
+function pmDlg(ids){const u=cur(),X=ids.map(i=>U(i)).filter(x=>canPerm(u,x));if(!X.length)return deny('تحديد صلاحيات هذا الموظف من اختصاص مدير إدارته.','محاولة تحديد صلاحيات');
+  const one=X.length===1?X[0]:null,fresh=!one||pmNew(one);PM.e={ids:X.map(x=>x.id),lv:fresh?'':pmKey(one.perms||[]),p:new Set(one&&!fresh?one.perms:[]),wide:fresh?null:!!one.wide,sc:new Set(one?pmA(one).map(a=>a.level+':'+a.targetId):[])};
+  if(one&&!fresh&&(one.tenderEnt||[]).length)PM.e.p.add('tender'),PM.e.lv=pmKey([...PM.e.p]);
+  const src=AU().filter(x=>x.role==='staff'&&canPerm(u,x)&&!pmNew(x)&&!PM.e.ids.includes(x.id));
+  dlg(one?'صلاحيات الموظف':`صلاحيات ${X.length===2?'موظفَين':num(X.length)+(X.length<11?' موظفين':' موظفاً')}`,`<form id="pmF" novalidate><div class="pwho">${one?`${pmAv(one)}<span><b>${esc(one.name)}</b><small>${esc(one.title||'')} · ${esc(DN[one.dept]||'')}</small></span>`:`<span><b>${X.slice(0,3).map(x=>esc(x.name)).join('، ')}${X.length>3?` و${num(X.length-3)} آخرون`:''}</b><small>تحل الصلاحيات الجديدة محل السابقة لكل من اخترتهم.</small></span>`}</div>
+   ${src.length?`<label class="fl pcp">نسخ صلاحيات موظف آخر<select id="pmcp"><option value="">اختر موظفاً لنسخ صلاحياته</option>${src.map(x=>`<option value="${x.id}">${esc(x.name)} — ${pmName(x.perms||[])}، ${esc(pmScope(x))}</option>`).join('')}</select></label>`:''}
+   <fieldset><legend>1. ما الذي يستطيع فعله؟</legend><div class="plv" role="radiogroup" aria-label="مستوى الصلاحية">${PLV.map(l=>`<button type="button" role="radio" data-act="pmlv" data-k="${l[0]}"><i></i><span><b>${l[1]}</b><small>${l[2]}</small></span></button>`).join('')}</div>
+   <details class="pdt"><summary>تخصيص الصلاحيات واحدة واحدة</summary><div class="psw">${PMO.map(([k,t,d])=>`<label><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" data-pm="${k}"><i aria-hidden="true"></i></label>`).join('')}</div></details></fieldset>
+   <fieldset><legend>2. على أي الجهات؟</legend><div class="plv two" role="radiogroup" aria-label="النطاق"><button type="button" role="radio" data-act="pmwd" data-w="1"><i></i><span><b>كل الجهات</b><small>يشمل ما يضاف لاحقاً</small></span></button><button type="button" role="radio" data-act="pmwd" data-w="0"><i></i><span><b>جهات محددة</b><small>تختارها من القائمة</small></span></button></div><div id="pmsc"></div></fieldset>
+   <div class="pft"><p id="pmsum" aria-live="polite"></p><div class="err" id="pmerr" role="alert"></div><button class="btn">حفظ الصلاحيات</button></div></form>`,true);
+  $('#modal').classList.add('pmm');pmTree();pmSync()}
+function pmTree(){const b=$('#pmsc'),e=PM.e;if(e.wide!==false){b.innerHTML='';return}const M=S.ministries.filter(m=>!isArc('ministry',m));
+  if(!M.length){b.innerHTML='<p class="ctx pno">لم تُسجَّل وزارات أو جهات بعد. اختر «كل الجهات»، أو أضف الجهات أولاً.</p>';return}
+  const E=m=>S.entities.filter(x=>x.ministryId===m.id&&!isArc('entity',x)),PJ=x=>S.projects.filter(p=>p.entityId===x.id&&!isArc('project',p)),ck=(v,t,c,s)=>`<label class="${c}"><input type="checkbox" data-sc="${v}"><span>${esc(t)}${s?`<small>${s}</small>`:''}</span></label>`;
+  b.innerHTML=`${M.length+S.entities.length>8?'<input type="search" id="pmsq" placeholder="ابحث عن وزارة أو جهة أو مشروع" aria-label="بحث في الجهات">':''}<div class="ptr">${M.map(m=>`<div class="pm1">${ck('ministry:'+m.id,m.name,'l1','الوزارة كاملة')}${E(m).map(x=>{const L=PJ(x),op=L.some(p=>e.sc.has('project:'+p.id));return `<div class="pm2">${ck('entity:'+x.id,x.name,'l2')}${L.length?`<details${op?' open':''}><summary>${L.length===1?'مشروع واحد':L.length===2?'مشروعان':num(L.length)+' مشاريع'}</summary>${L.map(p=>ck('project:'+p.id,p.name,'l3')).join('')}</details>`:''}</div>`}).join('')}</div>`).join('')}</div>`}
+function pmSync(){const e=PM.e,f=$('#pmF');if(!f)return;
+  f.querySelectorAll('[data-act=pmlv]').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===e.lv));f.querySelectorAll('[data-act=pmwd]').forEach(b=>b.setAttribute('aria-checked',e.wide===(b.dataset.w==='1')));
+  f.querySelectorAll('[data-pm]').forEach(i=>i.checked=e.p.has(i.dataset.pm));if(e.lv==='c')f.querySelector('.pdt').open=true;
+  f.querySelectorAll('[data-sc]').forEach(i=>{const v=i.dataset.sc;let up=false;const w=i.closest('.pm1');if(v[0]!=='m')up=e.sc.has(w.querySelector('.l1 input').dataset.sc);if(!up&&v[0]==='p')up=e.sc.has(i.closest('.pm2').querySelector('.l2 input').dataset.sc);i.checked=up||e.sc.has(v);i.disabled=up});
+  const n=e.ids.length>1,W=PMO.filter(x=>e.p.has(x[0])).map(x=>PSH[x[0]]),sc=e.wide?'كل الجهات':e.wide===false?(e.sc.size?pmScopeOf(e.sc):''):'';
+  $('#pmsum').innerHTML=e.lv&&sc?`<b>${n?'يستطيعون':'يستطيع'}:</b> الاطلاع${W.length?'، و'+W.join('، و'):' فقط'} — على <b>${sc}</b>.`:'';$('#pmerr').textContent=''}
+const pmScopeOf=s=>{const c={ministry:0,entity:0,project:0};s.forEach(v=>c[v.split(':')[0]]++);const w=(n,a,b,p)=>n?[n===1?a:n===2?b:num(n)+' '+p]:[];return [...w(c.ministry,'وزارة واحدة','وزارتين','وزارات'),...w(c.entity,'جهة واحدة','جهتين','جهات'),...w(c.project,'مشروع واحد','مشروعين','مشاريع')].join(' و')};
+function pmSave(){const u=cur(),e=PM.e,X=e.ids.map(i=>USERS.find(x=>x.id===i)).filter(x=>canPerm(u,x)),bad=m=>{$('#pmerr').textContent=m};
+  if(!e.lv)return bad('اختر مستوى الصلاحية أولاً.');if(e.wide===null)return bad('حدّد الجهات: كل الجهات، أو جهات محددة.');
+  /* ما تشمله الوزارة أو الجهة المختارة لا يُسجَّل مرتين */
+  const sc=e.wide?[]:[...e.sc].filter(v=>{const [l,i]=v.split(':');if(l==='ministry')return !!min(i).id;const x=l==='entity'?ent(i):ent(prj(i).entityId);return !!x.id&&!e.sc.has('ministry:'+x.ministryId)&&!(l==='project'&&e.sc.has('entity:'+x.id))});
+  if(!e.wide&&!sc.length)return bad('اختر جهة واحدة على الأقل.');
+  const P=PMO.map(x=>x[0]).filter(k=>e.p.has(k));let n=0;
+  X.forEach(x=>{const A=pmA(x),had=new Set(A.map(a=>a.level+':'+a.targetId)),same=[...(x.perms||[])].sort().join()===[...P].sort().join()&&!!x.wide===e.wide&&had.size===sc.length&&sc.every(v=>had.has(v))&&!(x.tenderEnt||[]).length;if(same)return;n++;
+    x.perms=P.slice();if(e.wide)x.wide=1;else delete x.wide;if((x.tenderEnt||[]).length)x.tenderEnt=[];
+    const want=new Set(sc);S.assignments=S.assignments.filter(a=>a.userId!==x.id||want.has(a.level+':'+a.targetId));sc.forEach(v=>{if(had.has(v))return;const [level,targetId]=v.split(':');S.assignments.push({id:'a'+(++S.seq),userId:x.id,level,targetId,by:me,date:today()})});
+    addLog('تحديد صلاحيات','user',`${x.name}: ${pmName(P)}${pmKey(P)==='c'?' ('+P.map(k=>PSH[k]).join('، ')+')':''} — ${e.wide?'كل الجهات':pmScopeOf(new Set(sc))}`,'',{dept:x.dept,target:x.id})});
+  PM.multi=false;PM.sel.clear();save();closeModal();render();toast(!n?'لم يتغير شيء.':n===1?`حُددت صلاحيات ${X[0].name}.`:`حُددت صلاحيات ${n===2?'موظفَين':num(n)+(n<11?' موظفين':' موظفاً')}.`)}
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||!me)return;const a=b.dataset.act,e=PM.e;
+  if(a==='pmopen')pmDlg([b.dataset.id]);
+  else if(a==='pmmulti'){PM.multi=!PM.multi;PM.sel.clear();render()}
+  else if(a==='pmdept'){PM.d=b.dataset.d;PM.sel.clear();render()}
+  else if(a==='pmsel'){const i=b.dataset.id,q=$('#pmq').value,y=scrollY;PM.sel.has(i)?PM.sel.delete(i):PM.sel.add(i);render();$('#pmq').value=q;pmFil();scrollTo(0,y);const r=document.querySelector(`.prw[data-id="${i}"]`);if(r)r.focus({preventScroll:true})}
+  else if(a==='pmall'){const T=pmTeam(cur(),PM.d);PM.sel.size===T.length?PM.sel.clear():T.forEach(x=>PM.sel.add(x.id));render()}
+  else if(a==='pmgo')pmDlg([...PM.sel]);
+  else if(a==='pmlv'&&e){e.lv=b.dataset.k;e.p=new Set(PLV.find(l=>l[0]===e.lv)[3]);pmSync()}
+  else if(a==='pmwd'&&e){e.wide=b.dataset.w==='1';pmTree();pmSync()}});
+document.addEventListener('change',ev=>{const t=ev.target,e=PM.e;if(!e||!t.closest||!t.closest('#pmF'))return;
+  if(t.dataset.pm){t.checked?e.p.add(t.dataset.pm):e.p.delete(t.dataset.pm);e.lv=pmKey([...e.p]);pmSync()}
+  else if(t.dataset.sc){const v=t.dataset.sc;t.checked?e.sc.add(v):e.sc.delete(v);if(t.checked){const box=v[0]==='m'?t.closest('.pm1'):v[0]==='e'?t.closest('.pm2'):null;if(box)box.querySelectorAll('[data-sc]').forEach(i=>i!==t&&e.sc.delete(i.dataset.sc))}pmSync()}
+  else if(t.id==='pmcp'&&t.value){const x=U(t.value);e.p=new Set(x.perms||[]);if((x.tenderEnt||[]).length)e.p.add('tender');e.lv=pmKey([...e.p]);e.wide=!!x.wide;e.sc=new Set(pmA(x).map(a=>a.level+':'+a.targetId));pmTree();pmSync()}});
+const pmN=v=>String(v).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+function pmFil(){const q=pmN(($('#pmq')||{}).value||'');let n=0;document.querySelectorAll('.prw').forEach(r=>{const h=!!q&&!pmN(r.dataset.n).includes(q);r.hidden=h;if(!h)n++});const z=$('#pmno');if(z)z.hidden=!!n}
+document.addEventListener('input',ev=>{if(ev.target.id==='pmq')pmFil();if(ev.target.id==='pmsq'){const q=pmN(ev.target.value);document.querySelectorAll('.pm1').forEach(m=>{const top=!q||pmN(m.querySelector('.l1').textContent).includes(q);let any=top;m.querySelectorAll('.pm2').forEach(x=>{const h=!top&&!pmN(x.textContent).includes(q);x.hidden=h;if(!h)any=true});m.hidden=!any})}});
+document.addEventListener('submit',ev=>{if(ev.target.id==='pmF'){ev.preventDefault();pmSave()}});
 
 applyUI();
 if(SRV)(async()=>{try{sLoad(await api('state'))}catch(e){me=null;if(e.net)LMSG=e.message}render()})();else render();
