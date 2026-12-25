@@ -1246,6 +1246,7 @@ body.dark .prw.on{background:#2C251B}body.dark .pav{background:#3A2E1E;color:#E3
 .rgd>div{display:flex;flex-wrap:wrap;gap:6px}
 .rgd>div button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px 4px 12px;border:1px solid var(--bd);border-radius:var(--ct);background:none;color:inherit;font:inherit;cursor:pointer}
 @media(max-width:760px){.rgd>div{display:grid;grid-template-columns:1fr 1fr}.rgd>div button{justify-content:space-between;min-width:0}.rgd .b{white-space:normal;text-align:start}}
+.rgb{margin-bottom:12px;align-items:center}
 </style>
 </head>
 <body>
@@ -1617,15 +1618,17 @@ const fd=(h,k,fmt,n)=>({h,v:r=>fmt?fmt(r[k],r):esc(r[k]),s:r=>r[k]??'',n});
 const stCol=t=>({h:'الحالة',v:r=>stc(t,r),s:r=>STL[t].indexOf(r.status)});
 const prCol={h:'المشروع',v:r=>pLink(r.projectId),s:r=>prj(r.projectId).name||''};
 const ctCol={h:'العقد',v:r=>cNo(r.contractId),s:r=>con(r.contractId).no||'',n:1};
+const rgCnt=(w,id,k)=>rgAll(k).filter(r=>w==='e'?r.eid===id:ent(r.eid).ministryId===id).length;
+const rgCol=(w,k)=>({h:k==='c'?'موضوعات العقود':'موضوعات المشروعات',v:r=>{const n=rgCnt(w,r.id,k);return n?`<button class="lk" data-act="rgfil" data-k="${k}" data-${w}="${r.id}">${num(n)}</button>`:'0'},s:r=>rgCnt(w,r.id,k),n:1});
 const COLS={
  ministry:[{h:'الوزارة',v:r=>lk('drill',`data-t="entity" data-m="${r.id}"`,r.name),s:r=>r.name},fd('الرمز','code'),
   {h:'الجهات التابعة',v:r=>num(D.entities.filter(e=>e.ministryId===r.id).length),s:r=>D.entities.filter(e=>e.ministryId===r.id).length,n:1},
   {h:'المشاريع',v:r=>num(prOfM(r.id).length),s:r=>prOfM(r.id).length,n:1},
-  {h:'القيمة التعاقدية',v:r=>mnyS(cvL(prOfM(r.id)),c=>c.value),s:r=>cvP(prOfM(r.id)),n:1}],
+  {h:'القيمة التعاقدية',v:r=>mnyS(cvL(prOfM(r.id)),c=>c.value),s:r=>cvP(prOfM(r.id)),n:1},rgCol('m','c'),rgCol('m','p')],
  entity:[{h:'الجهة التابعة',v:r=>lk('drill',`data-t="project" data-m="${r.ministryId}" data-e="${r.id}"`,r.name),s:r=>r.name},fd('النوع','kind'),
   {h:'الوزارة',v:r=>esc(min(r.ministryId).name),s:r=>min(r.ministryId).name},
   {h:'المشاريع',v:r=>num(prOfE(r.id).length),s:r=>prOfE(r.id).length,n:1},
-  {h:'الميزانيات المعتمدة',v:r=>mny(sum(prOfE(r.id),p=>p.budget)),s:r=>sum(prOfE(r.id),p=>p.budget),n:1}],
+  {h:'الميزانيات المعتمدة',v:r=>mny(sum(prOfE(r.id),p=>p.budget)),s:r=>sum(prOfE(r.id),p=>p.budget),n:1},rgCol('e','c'),rgCol('e','p')],
  project:[{h:'المشروع',v:r=>pLink(r.id),s:r=>r.name},{h:'الجهة التابعة',v:r=>esc(ent(r.entityId).name),s:r=>ent(r.entityId).name},
   {h:'الوزارة',v:r=>esc(min(ent(r.entityId).ministryId).name),s:r=>min(ent(r.entityId).ministryId).name},
   fd('الميزانية','budget',mny,1),{h:'القيمة التعاقدية',v:r=>mnyS(cvL([r]),c=>c.value),s:r=>cvP([r]),n:1},
@@ -1737,7 +1740,7 @@ function renderChrome(){
   else if(R.v==='project'){const p=prj(R.id),e=ent(p.entityId);c.push(`<button data-act="go" data-v="ministry">الوزارات</button>`,`<button data-act="drill" data-t="entity" data-m="${e.ministryId}">${esc(min(e.ministryId).name)}</button>`,`<button data-act="drill" data-t="project" data-m="${e.ministryId}" data-e="${e.id}">${esc(e.name)}</button>`,`<b>${esc(p.name)}</b>`)}
   $('#crumbs').innerHTML=c.join('<span>/</span>');
   const BN=[['dash','الرئيسية'],['tender','العطاءات'],['','إنشاء'],['contract','العقود']];
-  $('#bnav').innerHTML=BN.map(([k,l])=>{if(!k)return `<button class="fab" data-act="qc" aria-label="إنشاء جديد">${ic('plus')}<span>${l}</span></button>`;const c=k==='msgs'?unreadIn():k==='task'?navCount('task'):k==='contract'?(+navCount('approval')||0):k==='tender'?(+navCount('tender')||0):k==='approval'?D.contracts.filter(x=>apInfo(x).late).length:0;return `<button data-act="go" data-v="${k}" aria-current="${k===active}">${ic(IK[k]||k)}<span>${l}</span>${c?`<span class="bdg">${num(c)}</span>`:''}</button>`}).join('')+`<button data-act="navopen">${ic('more')}<span>المزيد</span></button>`;
+  $('#bnav').innerHTML=BN.map(([k,l])=>{if(k==='contract'&&!S.contracts.length&&rgAll('c').length)k='rgc';if(!k)return `<button class="fab" data-act="qc" aria-label="إنشاء جديد">${ic('plus')}<span>${l}</span></button>`;const c=k==='msgs'?unreadIn():k==='task'?navCount('task'):k==='contract'?(+navCount('approval')||0):k==='tender'?(+navCount('tender')||0):k==='approval'?D.contracts.filter(x=>apInfo(x).late).length:0;return `<button data-act="go" data-v="${k}" aria-current="${k===active}">${ic(IK[k]||k)}<span>${l}</span>${c?`<span class="bdg">${num(c)}</span>`:''}</button>`}).join('')+`<button data-act="navopen">${ic('more')}<span>المزيد</span></button>`;
   const nn=notifs().filter(x=>!seenN().includes(x.k)).length,bc=$('#bellc');bc.hidden=!nn;bc.textContent=num(nn);$('#bell').setAttribute('aria-label',`الإشعارات${nn?'، '+num(nn)+' جديدة':''}`);
 }
 
@@ -1923,10 +1926,10 @@ function dash(){
    ${Q.length>7?`<div class="ctx" style="padding:10px 18px;margin:0">و${num(Q.length-7)} بنود أخرى أقل أولوية.</div>`:''}</section>
 </div>
   <div class="kpis">
-   ${K('ministry','','الوزارات والجهات المشمولة',`${num(D.ministries.length)} <small>وزارات</small>`,`${num(D.entities.length)} جهة تابعة`)}
-   ${K('project','','المشاريع وقيمتها التعاقدية',`${num(D.projects.length)} <small>مشروع</small>`,`القيمة التعاقدية ${mnyS(cs,c=>c.value)} · الميزانيات ${mny(sum(D.projects,p=>p.budget))}`)}
-   ${K('contract','ok','العقود',`${num(cs.length)} <small>عقد</small>`,`${bd('سارٍ')} ${num(cs.filter(c=>c.status==='سارٍ').length)} &nbsp; ${bd('قيد الفحص')} ${num(cs.filter(c=>c.status==='قيد الفحص').length)}`,spark(mser(cs,'start'),'var(--ok)'))}
-   ${K('payment','wa','الدفعات المعتمدة',mnyS(apr,y=>y.amount),`مقابل ${mnyS(pend,y=>y.amount)} قيد المراجعة (${num(pend.length)} دفعة)`,spark(mser(apr.filter(y=>curOf(y)==='LYD'),'date','amount'),'var(--wa)'))}
+   ${K('ministry','','القطاعات والجهات المشمولة',`${num(D.ministries.length)} <small>${D.ministries.length>2&&D.ministries.length<11?'قطاعات':'قطاعاً'}</small>`,`${num(D.entities.length)} جهة تابعة`)}
+   ${rgK('p',cs)||K('project','','المشاريع وقيمتها التعاقدية',`${num(D.projects.length)} <small>مشروع</small>`,`القيمة التعاقدية ${mnyS(cs,c=>c.value)} · الميزانيات ${mny(sum(D.projects,p=>p.budget))}`)}
+   ${rgK('c',cs)||K('contract','ok','العقود',`${num(cs.length)} <small>عقد</small>`,`${bd('سارٍ')} ${num(cs.filter(c=>c.status==='سارٍ').length)} &nbsp; ${bd('قيد الفحص')} ${num(cs.filter(c=>c.status==='قيد الفحص').length)}`,spark(mser(cs,'start'),'var(--ok)'))}
+   ${rgK('y',ys)||K('payment','wa','الدفعات المعتمدة',mnyS(apr,y=>y.amount),`مقابل ${mnyS(pend,y=>y.amount)} قيد المراجعة (${num(pend.length)} دفعة)`,spark(mser(apr.filter(y=>curOf(y)==='LYD'),'date','amount'),'var(--wa)'))}
    ${K('co','','أوامر التعديل المسجلة',`${num(os.length)} <small>أمر</small>`,`صافي الأثر المعتمد ${mnyS(os.filter(o=>o.status==='معتمد'),o=>o.value)} · بانتظار القرار ${num(os.filter(o=>o.status==='مقترح'||o.status==='قيد الفحص').length)}`)}
    ${K('violation','bad','المخالفات المرصودة',`${num(vs.length)} <small>مخالفة</small>`,`${bd('مفتوحة')} ${num(vc('مفتوحة'))} ${bd('قيد المعالجة')} ${num(vc('قيد المعالجة'))} ${bd('مغلقة')} ${num(vc('مغلقة'))}`,spark(mser(vs,'date'),'var(--bad)'))}
    ${apK(K)}${taskK(K)}
@@ -4036,6 +4039,7 @@ body.dark .prw.on{background:#2C251B}body.dark .pav{background:#3A2E1E;color:#E3
 .rgd>div{display:flex;flex-wrap:wrap;gap:6px}
 .rgd>div button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px 4px 12px;border:1px solid var(--bd);border-radius:var(--ct);background:none;color:inherit;font:inherit;cursor:pointer}
 @media(max-width:760px){.rgd>div{display:grid;grid-template-columns:1fr 1fr}.rgd>div button{justify-content:space-between;min-width:0}.rgd .b{white-space:normal;text-align:start}}
+.rgb{margin-bottom:12px;align-items:center}
 </style>
 </head><body>${html}</body></html>`);d.close();
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('تعذّرت الطباعة في هذا العرض.','err')}setTimeout(()=>f.remove(),2000)},300)}
@@ -4818,7 +4822,7 @@ document.addEventListener('submit',ev=>{if(ev.target.id==='pmF'){ev.preventDefau
 /* =====================================================================
    1.8 — الإجراءات الفعلية، تعدد الأعضاء، الشركات، والسجل العام
    ===================================================================== */
-Object.assign(TONE,{'موافقة':'ok','موافقة مشروطة':'ok','نواقص':'wa','يحفظ':'n','محفوظ':'n','تعذر الموافقة':'bad','قيد الإجراء':'info','في إدارة المشروعات':'info','إحالة للدفعات':'ok','إحالة لفحص العقود':'ok','إحالة لمكتب وكيل الهيئة':'ok','عرض على المدير العام':'wa','تشكيل لجنة':'info','تم إعداد تقرير':'ok','للدراسة والرأي':'info','غير محدد':'n','مسودة':'n','أُعيد للاستكمال':'wa','بانتظار مدير الإدارة':'info','بانتظار المدير العام':'info','معتمد نهائياً':'ok'});
+Object.assign(TONE,{'شكوى':'wa','موافقة':'ok','موافقة مشروطة':'ok','نواقص':'wa','يحفظ':'n','محفوظ':'n','تعذر الموافقة':'bad','قيد الإجراء':'info','في إدارة المشروعات':'info','إحالة للدفعات':'ok','إحالة لفحص العقود':'ok','إحالة لمكتب وكيل الهيئة':'ok','عرض على المدير العام':'wa','تشكيل لجنة':'info','تم إعداد تقرير':'ok','للدراسة والرأي':'info','غير محدد':'n','مسودة':'n','أُعيد للاستكمال':'wa','بانتظار مدير الإدارة':'info','بانتظار المدير العام':'info','معتمد نهائياً':'ok'});
 /* ---------- اختيار الأعضاء ---------- */
 const mPick=(n,L,sel)=>`<div class="mpk"><input type="search" class="mpq" placeholder="ابحث عن عضو…" aria-label="بحث في الأعضاء"><div class="mpl">${[...L].sort((a,b)=>sel.includes(b.id)-sel.includes(a.id)).map(x=>`<label><input type="checkbox" name="${n}" value="${esc(x.id)}"${sel.includes(x.id)?' checked':''}><span>${esc(x.name)}<small>${esc(x.title||'')}${x.dept?' · '+esc(DN[x.dept]||''):''}</small></span></label>`).join('')||'<p class="ctx">لا يوجد أعضاء متاحون.</p>'}</div></div>`;
 document.addEventListener('input',ev=>{const q=ev.target;if(!q.classList||!q.classList.contains('mpq'))return;const v=pmN(q.value);q.parentNode.querySelectorAll('.mpl label').forEach(l=>{l.hidden=!!v&&!pmN(l.textContent).includes(v)})});
@@ -4847,8 +4851,9 @@ MODV.company=()=>head('الشركات المنفذة','تُستكمل القائ
 /* ---------- السجل العام ---------- */
 const RGA={c:['قيد الإجراء','موافقة','موافقة مشروطة','نواقص','يحفظ','تعذر الموافقة'],p:['قيد الإجراء','في إدارة المشروعات','إحالة للدفعات','إحالة لفحص العقود','إحالة لمكتب وكيل الهيئة','عرض على المدير العام','تشكيل لجنة','تم إعداد تقرير','للدراسة والرأي','غير محدد']};
 const RGT={c:'سجل العقود',p:'سجل المشروعات'},RGD={c:'d1',p:'d2'},rgAL=k=>k==='c'?'آخر إجراء':'الموقف',rgOL=k=>k==='c'?'تاريخ التصرف':'تاريخ تسليم الموقف';
-const rgF=k=>[['ref','رقم إشاري'+(k==='c'?' وارد':''),'t'],...(k==='c'?[['arc','وارد المحفوظات','t'],['letter','تاريخ الرسالة','d']]:[['cno','رقم العقد','t']]),['co','الشركة المنفذة','co'],['nat','جنسية الشركة','t'],['val','القيمة الأصلية للعقد','n'],...(k==='p'?[['val2','القيمة بعد الأمر التعديلي','n']]:[]),['cur','العملة','cur'],['recv','تاريخ الاستلام','d'],...(k==='p'?[['place','موقع المشروع','t']]:[])];
-const RGL={ref:'الرقم الإشاري',arc:'وارد المحفوظات',letter:'تاريخ الرسالة',subj:'الموضوع',co:'الشركة',nat:'الجنسية',cno:'رقم العقد',val:'القيمة',val2:'القيمة بعد التعديل',cur:'العملة',recv:'تاريخ الاستلام',out:'تاريخ الإجراء',act:'الإجراء',act0:'إجراء الإدارة',act1:'آخر إجراء',place:'الموقع',note:'الملاحظات',mem:'الأعضاء',memx:'أعضاء خارج الكشف',eid:'الجهة'};
+const rgF=k=>[['ref','رقم إشاري'+(k==='c'?' وارد':''),'t'],...(k==='c'?[['arc','وارد المحفوظات','t'],['letter','تاريخ الرسالة','d']]:[['cno','رقم العقد','t']]),['co','الشركة المنفذة','co'],['nat','جنسية الشركة','t'],['val','القيمة الأصلية للعقد','n'],...(k==='p'?[['val2','القيمة بعد الأمر التعديلي','n']]:[]),['cur','العملة','cur'],['via','مصدر الوارد','via'],['recv','تاريخ الاستلام','d'],...(k==='p'?[['place','موقع المشروع','t']]:[])];
+const RGV=['الفروع','المدير العام','إدارة أخرى','إدارة فحص العقود','إدارة مراجعة الدفعات','شكوى'];
+const RGL={via:'مصدر الوارد',ref:'الرقم الإشاري',arc:'وارد المحفوظات',letter:'تاريخ الرسالة',subj:'الموضوع',co:'الشركة',nat:'الجنسية',cno:'رقم العقد',val:'القيمة',val2:'القيمة بعد التعديل',cur:'العملة',recv:'تاريخ الاستلام',out:'تاريخ الإجراء',act:'الإجراء',act0:'إجراء الإدارة',act1:'آخر إجراء',place:'الموقع',note:'الملاحظات',mem:'الأعضاء',memx:'أعضاء خارج الكشف',eid:'الجهة'};
 const rgVis=(u,r)=>u.role!=='staff'||!!u.wide||(r.mem||[]).includes(u.id)||r.by===u.id||(!!r.eid&&scopeOf(u).E.has(r.eid));
 const rgCan=(u,k)=>u.role==='gm'||u.role==='sec'||(u.dept===RGD[k]&&(u.role==='mgr'||hasP(u,'create')));
 const rgAll=k=>{const u=cur(),sc=u.role==='staff'&&!u.wide?scopeOf(u).E:null;return S.regs.filter(r=>r.k===k&&(!sc||(r.mem||[]).includes(u.id)||r.by===u.id||(r.eid&&sc.has(r.eid))))};
@@ -4860,20 +4865,20 @@ const rgCols=k=>[{h:'م',v:r=>num(r.sn),s:r=>r.sn||0,n:1},{h:'رقم إشاري'
   {h:'القطاع',v:r=>esc(min(ent(r.eid).ministryId).name||'—'),s:r=>min(ent(r.eid).ministryId).name||''},{h:'الجهة المالكة',v:r=>esc(ent(r.eid).name||'—'),s:r=>ent(r.eid).name||''},{h:'الموضوع',v:r=>`<span class="rgs">${esc(r.subj)}</span>`,s:r=>r.subj},
   {h:rgAL(k),v:r=>bd(r.act),s:r=>RGA[k].indexOf(r.act)},{h:'الأعضاء',v:r=>rgNames(r).map(esc).join('<br>')||'—',s:r=>rgNames(r)[0]||''},
   {h:'الشركة المنفذة',v:r=>esc(r.co||'—'),s:r=>r.co||''},{h:'جنسية الشركة',v:r=>esc(r.nat||'—'),s:r=>r.nat||''},{h:'القيمة الأصلية',v:r=>rgVal(r.val,r.cur),s:r=>r.val===null||r.val===undefined?-1:r.val,n:1},...(k==='p'?[{h:'القيمة بعد التعديل',v:r=>rgVal(r.val2,r.cur),s:r=>r.val2||-1,n:1}]:[]),
-  {h:'تاريخ الاستلام',v:r=>esc(r.recv||'—'),s:r=>r.recv||'',n:1},{h:rgOL(k),v:r=>esc(r.out||'—'),s:r=>r.out||'',n:1},...(k==='p'?[{h:'إجراء الإدارة',v:r=>esc(r.act0||'—'),s:r=>r.act0||''}]:[]),
+  {h:'مصدر الوارد',v:r=>esc(r.via||'—'),s:r=>r.via||''},{h:'تاريخ الاستلام',v:r=>esc(r.recv||'—'),s:r=>r.recv||'',n:1},{h:rgOL(k),v:r=>esc(r.out||'—'),s:r=>r.out||'',n:1},...(k==='p'?[{h:'إجراء الإدارة',v:r=>esc(r.act0||'—'),s:r=>r.act0||''}]:[]),
   {h:'ملاحظات',v:r=>`<span class="rgs">${esc(r.note||'—')}</span>`,s:r=>r.note||''}];
 for(const k of ['c','p']){const t='rg'+k;COLS[t]=rgCols(k);LVL[t]=2;STL[t]=RGA[k];STF[t]=r=>r.act;PL[t]=RGT[k];XM[t]={t:'الموضوع',m:['رقم إشاري','الجهة المالكة'],s:rgAL(k),o:'rgopen'};
   XF[t]={l:'كل الأعضاء',ok:u=>u.role!=='staff'||!!u.wide,f:(r,x)=>x[0]==='~'?(r.memx||[]).includes(x.slice(1)):(r.mem||[]).includes(x),n:x=>x[0]==='~'?x.slice(1):U(x).name,o:L=>{const a=new Set(),b=new Set();L.forEach(r=>{(r.mem||[]).forEach(x=>a.add(x));(r.memx||[]).forEach(x=>b.add('~'+x))});return [...[...a].map(x=>[x,U(x).name]),...[...b].map(x=>[x,x.slice(1)])].sort((p,q)=>String(p[1]).localeCompare(q[1],'ar'))}};
-  MODV[t]=()=>{const u=cur(),L=rgAll(k),may=rgCan(u,k),n={};if(!FL[t])FL[t]={q:'',m:'',e:'',p:'',s:'',d:''};if(!FL[t].hc)Object.assign(FL[t],{hc:['القطاع','وارد المحفوظات','جنسية الشركة','القيمة بعد التعديل','إجراء الإدارة','ملاحظات']});L.forEach(r=>n[r.act]=(n[r.act]||0)+1);
+  MODV[t]=()=>{const u=cur(),L=rgAll(k),may=rgCan(u,k),n={};if(!FL[t])FL[t]={q:'',m:'',e:'',p:'',s:'',d:''};if(!FL[t].hc)Object.assign(FL[t],{hc:['القطاع','وارد المحفوظات','جنسية الشركة','القيمة بعد التعديل','إجراء الإدارة','مصدر الوارد','ملاحظات']});L.forEach(r=>n[r.act]=(n[r.act]||0)+1);
     return head(RGT[k],k==='c'?'كل موضوع ورد إلى إدارة فحص العقود: بيانات وروده، والأعضاء المكلفون، وآخر إجراء اتُّخذ فيه.':'كل مشروع تتابعه إدارة متابعة تنفيذ المشروعات: عقده، والأعضاء المكلفون، وموقفه الحالي.',may?`<button class="btn" data-act="rgnew" data-k="${k}">+ قيد موضوع</button>`:'')
     +`<div class="kpis">${kp('إجمالي السجل',L.length,'',{act:'rgfil',k,s:''})}${RGA[k].filter(a=>n[a]).map(a=>kp(a,n[a],{ok:'ok',wa:'wa',bad:'bad'}[TONE[a]]||'',{act:'rgfil',k,s:a})).join('')}</div>`+table(t,L,{sort:{h:'م',dir:-1}})}}
 {const _h=H;H=function(t,r){return r&&/^rg/.test(t)?{m:ent(r.eid).ministryId,e:r.eid}:_h(t,r)}}
-{const _s=searchText;searchText=function(t,r){return /^rg/.test(t)?[r.sn,r.ref,r.arc,r.cno,r.subj,r.co,r.nat,r.note,r.act,r.val,ent(r.eid).name,...rgNames(r)].join(' ').toLowerCase():t==='company'?(r.name+' '+r.nat).toLowerCase():_s(t,r)}}
+{const _s=searchText;searchText=function(t,r){return /^rg/.test(t)?[r.sn,r.ref,r.arc,r.cno,r.subj,r.co,r.nat,r.note,r.act,r.val,r.via,ent(r.eid).name,...rgNames(r)].join(' ').toLowerCase():t==='company'?(r.name+' '+r.nat).toLowerCase():_s(t,r)}}
 const rgHist=r=>(r.hist||[]).slice().reverse().map(h=>`<li><b>${h.a?esc(h.a):h.d?h.d.filter(d=>d[0]==='act').map(d=>'الإجراء: '+esc(d[2]))[0]||'تعديل بيانات':'متابعة'}</b>${h.x?`<div class="mbody">${esc(h.x)}</div>`:''}${(h.d||[]).filter(d=>d[0]!=='act').map(d=>`<div class="ctx">${esc(RGL[d[0]]||d[0])}: ${d[1]?`${esc(d[1])} ← `:''}${esc(d[0]==='cur'?CURL[d[2]]||'—':d[2]||'—')}</div>`).join('')}<div class="ctx">${h.uid?esc(U(h.uid).name||'')+' · ':''}${ts(h.t)}</div></li>`).join('');
 function rgDlg(id){const r=S.regs.find(x=>x.id===id),u=cur();if(!r||!rgVis(u,r))return deny('هذا الموضوع خارج نطاق اطلاعك.','محاولة فتح موضوع من السجل');
   const k=r.k,M=(l,v)=>v&&v!=='—'?`<div><span>${l}</span><b>${v}</b></div>`:'',may=rgCan(u,k),mine=(r.mem||[]).includes(u.id),e=ent(r.eid),V2=S.visits.filter(v=>v.regId===r.id&&vsVis(u,v));
-  dlg(`${RGT[k]} — ${num(r.sn)}`,`<p class="rgt">${esc(r.subj)}</p><div class="tr" style="margin-bottom:10px">${bd(r.act)}${r.out?`<span class="ctx" style="margin:0">${rgOL(k)} ${esc(r.out)}</span>`:r.act==='قيد الإجراء'&&r.recv?`<span class="ctx" style="margin:0">منذ ${dayW(Math.max(0,days(r.recv,today())))} من الاستلام</span>`:''}</div>
-   <div class="meta">${M('الرقم الإشاري',esc(nLt(r.ref)))}${M('وارد المحفوظات',esc(nLt(r.arc)))}${M('تاريخ الرسالة',esc(r.letter))}${M('رقم العقد',esc(nLt(r.cno)))}${M('القطاع',esc(min(e.ministryId).name||''))}${M('الجهة المالكة',esc(e.name||''))}${M('الشركة المنفذة',esc(r.co))}${M('جنسية الشركة',esc(r.nat))}${M('القيمة الأصلية',rgVal(r.val,r.cur))}${M('القيمة بعد الأمر التعديلي',rgVal(r.val2,r.cur))}${M('تاريخ الاستلام',esc(r.recv))}${M('موقع المشروع',esc(r.place))}${M('الإجراء المتخذ من الإدارة',esc(r.act0))}${M('آخر إجراء متخذ',esc(r.act1))}</div>
+  dlg(`${RGT[k]} — ${num(r.sn)}`,`<p class="rgt">${esc(r.subj)}</p><div class="tr" style="margin-bottom:10px">${bd(r.act)}${r.via==='شكوى'?bd('شكوى'):''}${r.out?`<span class="ctx" style="margin:0">${rgOL(k)} ${esc(r.out)}</span>`:r.act==='قيد الإجراء'&&r.recv?`<span class="ctx" style="margin:0">منذ ${dayW(Math.max(0,days(r.recv,today())))} من الاستلام</span>`:''}</div>
+   <div class="meta">${M('الرقم الإشاري',esc(nLt(r.ref)))}${M('وارد المحفوظات',esc(nLt(r.arc)))}${M('تاريخ الرسالة',esc(r.letter))}${M('رقم العقد',esc(nLt(r.cno)))}${M('القطاع',esc(min(e.ministryId).name||''))}${M('الجهة المالكة',esc(e.name||''))}${M('الشركة المنفذة',esc(r.co))}${M('جنسية الشركة',esc(r.nat))}${M('القيمة الأصلية',rgVal(r.val,r.cur))}${M('القيمة بعد الأمر التعديلي',rgVal(r.val2,r.cur))}${M('مصدر الوارد',esc(r.via))}${M('تاريخ الاستلام',esc(r.recv))}${M('موقع المشروع',esc(r.place))}${M('الإجراء المتخذ من الإدارة',esc(r.act0))}${M('آخر إجراء متخذ',esc(r.act1))}</div>
    <div class="sec2"><h2>الأعضاء المكلفون</h2><p style="margin:4px 0">${rgNames(r).map(n=>`<span class="chip">${esc(n)}</span>`).join(' ')||'<span class="ctx">لم يُكلَّف عضو بعد.</span>'}</p></div>
    ${r.note?`<div class="sec2"><h2>ملاحظات السجل</h2><div class="mbody">${esc(r.note)}</div></div>`:''}
    ${may?`<form id="rgaF" data-id="${r.id}" class="sec2"><h2>تسجيل إجراء</h2><div class="fg" style="margin-top:8px"><label class="fl">${rgAL(k)} *<select name="act">${RGA[k].map(a=>`<option${a===r.act?' selected':''}>${a}</option>`).join('')}</select></label><label class="fl">${rgOL(k)}<input type="date" name="out" value="${esc(r.out||today())}"></label><label class="fl w">بيان الإجراء أو ملاحظة المتابعة<textarea name="x" rows="2"></textarea></label></div><div class="err" id="rgaerr"></div><button class="btn">حفظ الإجراء</button></form>`
@@ -4886,12 +4891,12 @@ function rgForm(k,r){const u=cur();if(!rgCan(u,k))return deny('القيد وال
   dlg(r?`تعديل موضوع — ${num(r.sn)}`:`قيد موضوع في ${RGT[k]}`,`<form id="rgF" data-k="${k}" data-id="${r?r.id:''}" novalidate><div class="fg">
    <label class="fl w">وصف الموضوع *<textarea name="subj" rows="3">${esc(x.subj||'')}</textarea></label>
    <label class="fl w">الجهة المالكة *<select name="eid"><option value="">اختر الجهة</option>${MS.map(m=>`<optgroup label="${esc(m.name||'')}">${E.filter(e=>e.ministryId===m.id).map(e=>`<option value="${e.id}"${e.id===x.eid?' selected':''}>${esc(e.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-   ${rgF(k).map(([f,l,ty])=>`<label class="fl">${l}${ty==='cur'?`<select name="cur"><option value="">غير محددة</option>${Object.entries(CURL).map(([c,n])=>`<option value="${c}"${c===(r?x.cur:'LYD')?' selected':''}>${n}</option>`).join('')}</select>`:`<input name="${f}"${ty==='d'?' type="date"':ty==='n'?' type="number" min="0" step="any" inputmode="decimal"':ty==='co'?' list="coL" autocomplete="off"':''} value="${esc(x[f]===null||x[f]===undefined?(f==='recv'&&!r?today():''):x[f])}">`}</label>`).join('')}
+   ${rgF(k).map(([f,l,ty])=>`<label class="fl">${l}${ty==='cur'?`<select name="cur"><option value="">غير محددة</option>${Object.entries(CURL).map(([c,n])=>`<option value="${c}"${c===(r?x.cur:'LYD')?' selected':''}>${n}</option>`).join('')}</select>`:ty==='via'?`<select name="via"><option value="">غير محدد</option>${RGV.map(n=>`<option${n===x.via?' selected':''}>${n}</option>`).join('')}</select>`:`<input name="${f}"${ty==='d'?' type="date"':ty==='n'?' type="number" min="0" step="any" inputmode="decimal"':ty==='co'?' list="coL" autocomplete="off"':''} value="${esc(x[f]===null||x[f]===undefined?(f==='recv'&&!r?today():''):x[f])}">`}</label>`).join('')}
    <div class="fl w">الأعضاء المكلفون (حتى أربعة)${mPick('mem',AU().filter(y=>y.dept&&(y.role==='staff'||y.role==='mgr')).sort((a,b)=>(b.dept===RGD[k])-(a.dept===RGD[k])).concat((x.mem||[]).map(U).filter(y=>y.id&&y.status!=='نشط')),x.mem||[])}</div>
    ${(x.memx||[]).length?`<div class="fl w">أسماء وردت في السجل وليست في كشف الموظفين<div class="xchk">${x.memx.map(n=>`<label><input type="checkbox" name="memx" value="${esc(n)}" checked> ${esc(n)}</label>`).join('')}</div></div>`:''}
    <label class="fl w">ملاحظات<textarea name="note" rows="2">${esc(x.note||'')}</textarea></label></div>${coList()}<div class="err" id="rgerr"></div><div class="tr"><button class="btn">${r?'حفظ التعديل':'قيد الموضوع'}</button><button type="button" class="btn s" data-act="close">إلغاء</button></div></form>`,true)}
 /* يطبَّق محلياً ثم يعيد الخادم النسخة المعتمدة بالاسم والوقت */
-function rgPut(r,ch,x){const nmz=(f,v)=>f==='mem'?(v||[]).map(i=>U(i).name).join('، '):f==='eid'?ent(v).name||'':Array.isArray(v)?v.join('، '):v===null||v===undefined?'':String(v),d=Object.keys(ch).filter(f=>JSON.stringify(ch[f])!==JSON.stringify(r[f])).map(f=>[f,nmz(f,r[f]),nmz(f,ch[f])]);if(!d.length&&!x)return false;
+function rgPut(r,ch,x){const nmz=(f,v)=>f==='mem'?(v||[]).map(i=>U(i).name).join('، '):f==='eid'?ent(v).name||'':Array.isArray(v)?v.join('، '):v===null||v===undefined?'':String(v),d=Object.keys(ch).filter(f=>JSON.stringify(ch[f])!==JSON.stringify(r[f]===undefined?'':r[f])).map(f=>[f,nmz(f,r[f]),nmz(f,ch[f])]);if(!d.length&&!x)return false;
   Object.assign(r,ch);r.hist=[...(r.hist||[]),{uid:me,t:Date.now(),...(d.length?{d}:{}),...(x?{x}:{})}];addLog(d.some(q=>q[0]==='act')?'إجراء في السجل':d.length?'تعديل في السجل':'ملاحظة في السجل','reg',`${RGT[r.k]} ${r.sn} — ${r.ref||r.cno||''}${d.some(q=>q[0]==='act')?' — '+r.act:''}`,'',{dept:cur().dept||undefined});save();return true}
 document.addEventListener('submit',ev=>{const f=ev.target;if(!me||(f.id!=='rgF'&&f.id!=='rgaF'))return;ev.preventDefault();const fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),u=cur(),r=S.regs.find(x=>x.id===f.dataset.id);
   if(f.id==='rgaF'){if(!r)return;const x=g('x'),full=rgCan(u,r.k);if(!full&&x.length<3){$('#rgaerr').textContent='اكتب الملاحظة.';return}
@@ -4901,10 +4906,18 @@ document.addEventListener('submit',ev=>{const f=ev.target;if(!me||(f.id!=='rgF'&
   coAdd(ch.co,ch.nat);if(r){if(!rgPut(r,ch,'')){closeModal();return}render();rgDlg(r.id);toast('حُفظ التعديل.');return}
   const n={id:'rg'+(++S.seq),k,sn:S.regs.reduce((m,x)=>x.k===k?Math.max(m,x.sn||0):m,0)+1,out:'',act:'قيد الإجراء',act0:'',act1:'',memx:[],by:me,t:Date.now(),hist:[{uid:me,t:Date.now(),a:'قيد الموضوع'}],...ch};S.regs.push(n);addLog('قيد موضوع','reg',`${RGT[k]} ${n.sn} — ${n.ref||''}`,'',{dept:u.dept||undefined});save();render();closeModal();toast(`قُيّد الموضوع في ${RGT[k]} برقم ${n.sn}.`)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||!me)return;const a=b.dataset.act;if(a==='rgopen')rgDlg(b.dataset.id);else if(a==='rgnew')rgForm(b.dataset.k);else if(a==='rgedit'){const r=S.regs.find(x=>x.id===b.dataset.id);if(r)rgForm(r.k,r)}
-  else if(a==='rgfil'){const k='rg'+b.dataset.k,hc=(FL[k]||{}).hc;FL[k]={q:'',m:'',e:'',p:'',s:b.dataset.s||'',d:'',x:b.dataset.x||'',hc};if(R.t!==k){R={v:'list',t:k};scrollTo(0,0)}render()}
+  else if(a==='rgfil'){const k='rg'+b.dataset.k,hc=(FL[k]||{}).hc;FL[k]={q:'',m:b.dataset.m||'',e:b.dataset.e||'',p:'',s:b.dataset.s||'',d:'',x:b.dataset.x||'',hc};if(R.t!==k){R={v:'list',t:k};scrollTo(0,0)}closeModal();render()}
   else if(a==='cofil'){const n=b.dataset.n,k=S.regs.some(r=>r.co===n&&r.k==='c')?'rgc':S.regs.some(r=>r.co===n)?'rgp':'contract';MODV[k]&&MODV[k]();R={v:'list',t:k};FL[k]=Object.assign(FL[k]||{m:'',e:'',p:'',s:'',d:''},{q:n,s:'',m:'',e:'',x:'',pg:0});render();scrollTo(0,0)}});
 /* الملخص السنوي: السجل بسنة ورود الموضوع أو استلامه */
 const rgAnn=(Y,card)=>['c','p'].map(k=>{const L=S.regs.filter(r=>r.k===k&&(r.letter||r.recv||'').slice(0,4)===Y);return L.length?card(`${ic('log')} ${RGT[k]}`,[['الموضوعات المستلمة',num(L.length)],...RGA[k].map(a=>[a,num(L.filter(r=>r.act===a).length)]).filter(x=>x[1]!=='0')]):''}).join('');
+/* بطاقات الرئيسية: تُحسب من السجل، ويُذكر إلى جانبها ما سُجّل بملف كامل في المنظومة */
+function rgK(k,L){const P=rgAll('p'),C=rgAll('c'),K=(at,cls,l,v,d)=>`<button class="card kpi ${cls}" ${nAt(at)}><span class="l">${l}</span><span class="v"><span>${v}</span></span><span class="d">${d}</span></button>`,n=(A,a)=>A.filter(r=>r.act===a).length;
+  const vl=A=>{const z=A.filter(r=>!r.val).length;return `${mnyS(A.filter(r=>r.val),r=>r.val)}${z?` · ${num(z)} بلا قيمة في السجل`:''}`};
+  if(k==='p'){if(!P.length)return '';return K({act:'rgfil',k:'p'},'','المشاريع وقيمتها التعاقدية',`${num(P.length)} <small>مشروع</small>`,vl(P)+(D.projects.length?` · ${num(D.projects.length)} بملف كامل`:''))}
+  if(k==='c'){if(!C.length)return '';return K({act:'rgfil',k:'c'},'ok','موضوعات العقود وقيمتها',`${num(C.length)} <small>موضوع</small>`,vl(C)+(L.length?` · ${num(L.length)} بملف كامل`:''))}
+  if(L.length||!n(P,'إحالة للدفعات'))return '';return K({act:'rgfil',k:'p',s:'إحالة للدفعات'},'wa','مشروعات محالة للدفعات',`${num(n(P,'إحالة للدفعات'))} <small>مشروع</small>`,'مبالغ الدفعات تظهر هنا بعد تسجيلها')}
+{const _t=table;table=function(t,rows,opt){const h=_t(t,rows,opt),k={contract:'c',project:'p',payment:'p'}[t];if(!k||S[{contract:'contracts',project:'projects',payment:'payments'}[t]].length)return h;const f=FL[t]||{},s=t==='payment'?'إحالة للدفعات':'',N=rgAll(k).filter(r=>(!s||r.act===s)&&(!f.e||r.eid===f.e)&&(!f.m||ent(r.eid).ministryId===f.m)).length;
+  return N?`<div class="alert in rgb"><span><b>${num(N)} ${t==='contract'?'موضوع عقد':'مشروع'}${s?' محال للدفعات':''} في السجل${f.e?' — '+esc(ent(f.e).name):''}.</b> هذه الصفحة لما يُفتح له ملف كامل في المنظومة.</span><button class="btn sm" data-act="rgfil" data-k="${k}" data-s="${s}" data-e="${f.e||''}" data-m="${f.m||''}">عرض السجل</button></div>`+h:h}}
 /* ملخص السجل في الرئيسية */
 {const _d=dash;dash=function(){const h=_d(),B=['c','p'].map(k=>{const L=rgAll(k);if(!L.length)return '';const n={};L.forEach(r=>n[r.act]=(n[r.act]||0)+1);return `<section class="card rgd"><h2>${RGT[k]} <button class="lk" data-act="rgfil" data-k="${k}">${num(L.length)}</button></h2><div>${RGA[k].filter(a=>n[a]).map(a=>`<button data-act="rgfil" data-k="${k}" data-s="${a}">${bd(a)}<b>${num(n[a])}</b></button>`).join('')}</div></section>`}).join('');
   if(!B)return h;const i=h.search(/<div class="[^"]*\bkpis\b/);return i<0?h+`<div class="rgds">${B}</div>`:h.slice(0,i)+`<div class="rgds">${B}</div>`+h.slice(i)}}
@@ -4926,6 +4939,7 @@ SCO.push('companies','regs','visits');
   for(let i=0;i<26;i++){const k=i<14?'c':'p',M=k==='c'?A1:A2,e=S.entities[i%S.entities.length],c=S.companies[i%S.companies.length],a=k==='c'?['موافقة مشروطة','نواقص','موافقة','قيد الإجراء','موافقة مشروطة','يحفظ','تعذر الموافقة'][i%7]:['في إدارة المشروعات','إحالة للدفعات','قيد الإجراء','في إدارة المشروعات','إحالة لفحص العقود'][i%5],o=a!=='قيد الإجراء';
     S.regs.push({id:'rg'+i,k,sn:k==='c'?i+1:i-13,ref:`60 - ${1200+i*7}`,arc:k==='c'?`79 - ${300+i}`:'',letter:k==='c'?ago(60-i*3):'',cno:k==='p'?`2025-${40+i}`:'',eid:e.id,subj:W[i%6],co:c.name,nat:c.nat,val:i%6===5?null:1250000*(i+1)+430.5,val2:null,cur:i%9===4?'EUR':i%9===7?'USD':'LYD',recv:ago(58-i*2),out:o?ago(40-i):'',act:a,act0:'',act1:'',place:'',note:i%4?'':'يُراجع الاعتماد المالي قبل الإحالة.',mem:[...new Set([M[i%M.length],...(i%3?[]:[M[(i+1)%M.length]])])].filter(Boolean),memx:[],by:'u1',t:T-9*864e5,hist:[{uid:'u1',t:T-9*864e5,a:'قيد الموضوع'}]})}
   if(typeof vsDemo==='function')vsDemo();save()}}
+XM.entity.m=['#موضوعات العقود','#موضوعات المشروعات'];XM.ministry.m=['#موضوعات العقود','#موضوعات المشروعات'];
 /* =====================================================================
    1.8 — تقرير الزيارة الميدانية (النموذج المعتمد بالإدارة: 39 بنداً)
    ===================================================================== */
